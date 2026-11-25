@@ -160,7 +160,7 @@ namespace CapaLogicaNegocio.Ventas
             string total = Convert.ToDecimal(cab["PrecioTotal"]).ToString("N2", cultura);
             string etiqueta = Idioma.Texto("PrecioTotal").ToUpper();
             sb.AppendLine(etiqueta + new string(' ', Math.Max(1, ancho - etiqueta.Length - total.Length - 2)) + "$ " + total);
-            sb.AppendLine(Idioma.Texto("FormaPago") + ": " + cab["FormaPago"]);
+            sb.AppendLine(Idioma.Texto("FormaPago") + ": " + Idioma.Valor(Convert.ToString(cab["FormaPago"])));
             if (Convert.ToString(cab["Instrucciones"]).Length > 0)
             {
                 sb.AppendLine(Idioma.Texto("Instrucciones") + ": " + cab["Instrucciones"]);

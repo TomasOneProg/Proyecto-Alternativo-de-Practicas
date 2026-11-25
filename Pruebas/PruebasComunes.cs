@@ -19,6 +19,8 @@ namespace Pruebas
             List<Caso> c = new List<Caso>();
             Action<string, string, Action> add = (id, nombre, accion) => c.Add(new Caso { Id = id, Nombre = nombre, Accion = accion });
 
+            PruebasIdioma.Agregar(add);
+
             // ---- ValidadorCuit
             add("PU-CMN-001", "CUIT valido (20-12345678-6) se acepta", () =>
                 Afirmar.Verdadero(ValidadorCuit.EsValido("20123456786"), "deberia ser valido"));

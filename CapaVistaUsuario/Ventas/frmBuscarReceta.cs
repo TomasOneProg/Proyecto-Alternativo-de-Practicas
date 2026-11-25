@@ -219,6 +219,7 @@ namespace CapaVistaUsuario.Ventas
             string nombre = Convert.ToString(dgvResultados.CurrentRow.Cells["Nombre"].Value);
             using (frmReceta f = new frmReceta(id, nombre, true))
             {
+                CV_Escalado.Ampliar(f);
                 f.ShowDialog(this);
             }
         }

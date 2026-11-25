@@ -488,11 +488,11 @@ namespace CapaAccesoDatos.Ventas
         {
             if (items == null || items.Count == 0)
             {
-                throw new ArgumentException("El pedido debe tener al menos un platillo.");
+                throw new ArgumentException(Idioma.Texto("Msg_PedidoSinPlatillos"));
             }
             if (items.Any(i => i.Cantidad <= 0))
             {
-                throw new ArgumentException("La cantidad de cada platillo debe ser mayor a 0.");
+                throw new ArgumentException(Idioma.Texto("Msg_CantidadPlatillo"));
             }
         }
 
@@ -546,7 +546,7 @@ namespace CapaAccesoDatos.Ventas
                 object r = cmd.ExecuteScalar();
                 if (r == null)
                 {
-                    throw new InvalidOperationException("El pedido " + idPedido + " no existe.");
+                    throw new InvalidOperationException(string.Format(Idioma.Texto("Msg_PedidoNoExiste"), idPedido));
                 }
                 return Convert.ToString(r);
             }

@@ -17,12 +17,14 @@ namespace CapaVistaUsuario
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             CV_ExcepcionBitacora.ConfigurarManejadoresGlobales();
+            CV_Traductor.Activar();     // traduce todas las ventanas al idioma elegido
            // Application.Run(new CapaVistaUsuario.frmLoguin());
 
             // Ingreso -> sistema. Si el usuario elige "Cerrar sesion" se vuelve a la pantalla de ingreso.
             while (true)
             {
                 CapaVistaUsuario.frmLoguin frm = new CapaVistaUsuario.frmLoguin();
+                CV_Escalado.Ampliar(frm);
                 frm.ShowDialog();
                 if (frm.DialogResult != DialogResult.OK)
                 {

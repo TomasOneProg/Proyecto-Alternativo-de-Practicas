@@ -40,8 +40,9 @@ namespace CapaVistaUsuario
 
         private void AbrirRecuperacion()
         {
-            using (Loguin.frmRecuperarPassword f = new Loguin.frmRecuperarPassword(txtUsuario.Text == "USUARIO" ? "" : txtUsuario.Text))
+            using (Loguin.frmRecuperarPassword f = new Loguin.frmRecuperarPassword(txtUsuario.Text == Idioma.Texto("Ui_PhUsuario") ? "" : txtUsuario.Text))
             {
+                CV_Escalado.Ampliar(f);
                 f.ShowDialog(this);
             }
         }
@@ -69,6 +70,7 @@ namespace CapaVistaUsuario
                 {
                     using (Loguin.frmCambioPassword cambio = new Loguin.frmCambioPassword { Forzado = true })
                     {
+                        CV_Escalado.Ampliar(cambio);
                         cambio.ShowDialog(this);
                     }
                     UserCache.Limpiar();
@@ -107,8 +109,8 @@ namespace CapaVistaUsuario
         private void btnCancelar_Click(object sender, EventArgs e)
         {
             //pregunto si desea cerrar, dando la opción de cancelar la operación
-            DialogResult resultado = MessageBox.Show("Esta seguro de CERRAR el sistema?",
-                                "FINALIZAR SISTEMA",
+            DialogResult resultado = MessageBox.Show(Idioma.Texto("Msg_ConfirmCerrarSistema"),
+                                Idioma.Texto("Titulo_FinalizarSistema"),
                                 MessageBoxButtons.OKCancel,
                                 MessageBoxIcon.Asterisk,
                                 MessageBoxDefaultButton.Button2);
@@ -128,7 +130,7 @@ namespace CapaVistaUsuario
 
         private void txtUsuario_Enter(object sender, EventArgs e)
         {
-            if (txtUsuario.Text == "USUARIO")
+            if (txtUsuario.Text == Idioma.Texto("Ui_PhUsuario"))
             {
                 txtUsuario.Text = "";
                 txtUsuario.ForeColor = Color.LightGray;
@@ -141,7 +143,7 @@ namespace CapaVistaUsuario
         {
             if (txtUsuario.Text == "")
             {
-                txtUsuario.Text = "USUARIO";
+                txtUsuario.Text = Idioma.Texto("Ui_PhUsuario");
                 txtUsuario.ForeColor = Color.DimGray;
                 txtUsuario.BackColor = Color.Black;
                 PnlUser.BackColor = Color.Black;
@@ -151,7 +153,7 @@ namespace CapaVistaUsuario
 
         private void txtPassword_Enter(object sender, EventArgs e)
         {
-            if (txtPassword.Text == "PASSWORD")
+            if (txtPassword.Text == Idioma.Texto("Ui_PhPassword"))
             {
                 txtPassword.Text = "";
                 txtPassword.ForeColor = Color.LightGray;
@@ -165,7 +167,7 @@ namespace CapaVistaUsuario
         {
             if (txtPassword.Text == "")
             {
-                txtPassword.Text = "PASSWORD";
+                txtPassword.Text = Idioma.Texto("Ui_PhPassword");
                 txtPassword.ForeColor = Color.DimGray;
                 txtPassword.UseSystemPasswordChar = false;
                 txtPassword.BackColor = Color.Black;
@@ -259,9 +261,9 @@ namespace CapaVistaUsuario
 
             clsLogicaLoguin BuscarUsuario = new clsLogicaLoguin();
             if (txtUsuario.Text == "" || txtPassword.Text == "" ||
-                txtUsuario.Text == "USUARIO" || txtPassword.Text == "PASSWORD")
+                txtUsuario.Text == Idioma.Texto("Ui_PhUsuario") || txtPassword.Text == Idioma.Texto("Ui_PhPassword"))
             {
-                MessageBox.Show("Debe completar todos los campos");
+                MessageBox.Show(Idioma.Texto("Msg_CompletarCampos"));
             }
             else 
             {
@@ -273,7 +275,7 @@ namespace CapaVistaUsuario
                         // Si el usuario no exise 
                         UserCache.Apellido = txtUsuario.Text + " (Usuario no encontrado)";
                         CL_clsBitacora Guardar = new CL_clsBitacora("Ingreso al Sistema", "Usuario Inexistente", "frmLoguin");
-                        MessageBox.Show("Usuario inexistente");
+                        MessageBox.Show(Idioma.Texto("Msg_UsuarioInexistente"));
                         // ----------------------- OK
                     }
                     else
@@ -309,8 +311,8 @@ namespace CapaVistaUsuario
                     else
                     {
                         CL_clsBitacora Guardar = new CL_clsBitacora("Ingreso al Sistema", "Ingreso Bloqueado", "frmLoguin");
-                        MessageBox.Show("El usuario " + UserCache.Apellido.ToUpper() + " " + UserCache.Nombres.ToUpper() + " se encuentra BLOQUEADO.\n \n " +
-                            "Comuniquese con el ADMINISTRADOR del sistema.");
+                        MessageBox.Show(string.Format(Idioma.Texto("Msg_UsuarioBloqueado"),
+                            UserCache.Apellido.ToUpper() + " " + UserCache.Nombres.ToUpper()));
                     }
 
 

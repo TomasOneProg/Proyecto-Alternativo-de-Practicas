@@ -143,8 +143,8 @@ namespace CapaVistaUsuario
 
         private void btnEliminar_Click(object sender, EventArgs e)
         {
-            var resultado = MessageBox.Show("esta seguro de ELIMINAR defilitivamente a la persona?",
-                                                        "ELIMINAR PERSONA",
+            var resultado = MessageBox.Show(Idioma.Texto("Msg_ConfirmEliminarPersona"),
+                                                        Idioma.Texto("Titulo_EliminarPersona"),
                                                         MessageBoxButtons.OKCancel,
                                                         MessageBoxIcon.Question);
             if (resultado == DialogResult.OK )

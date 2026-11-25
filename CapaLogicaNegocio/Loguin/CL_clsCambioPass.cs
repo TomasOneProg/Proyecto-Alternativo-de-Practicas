@@ -30,12 +30,12 @@ namespace CapaLogicaNegocio.Loguin
                 }
                 else
                 {
-                    throw new Exception("Las nuevas contraseñas ingresadas no coinciden.");
+                    throw new Exception(Idioma.Texto("Msg_PassNoCoinciden"));
                 }
             }
             else
             {
-                throw new Exception("La contraseña ingresada es incorrecta.");
+                throw new Exception(Idioma.Texto("Msg_PassIncorrecta"));
             }
             return true;
         }

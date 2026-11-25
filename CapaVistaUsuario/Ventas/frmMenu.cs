@@ -112,6 +112,7 @@ namespace CapaVistaUsuario.Ventas
                 cmbCat.DataSource = categorias;
                 dlg.Controls.AddRange(new Control[] { lblPct, txtPct, lblCat, cmbCat, ok, cancel });
 
+                CV_Escalado.Ampliar(dlg);
                 while (dlg.ShowDialog(this) == DialogResult.OK)
                 {
                     decimal pct;
@@ -160,6 +161,7 @@ namespace CapaVistaUsuario.Ventas
         {
             using (frmBuscarReceta f = new frmBuscarReceta())
             {
+                CV_Escalado.Ampliar(f);
                 f.ShowDialog(this);
             }
         }
@@ -175,6 +177,7 @@ namespace CapaVistaUsuario.Ventas
             using (frmReceta receta = new frmReceta(Convert.ToInt32(lblID.Text), txtNombre.Text,
                 PermisosSistema.SoloLectura(PermisosSistema.Menu)))
             {
+                CV_Escalado.Ampliar(receta);
                 receta.ShowDialog(this);
             }
         }

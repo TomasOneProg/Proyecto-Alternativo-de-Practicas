@@ -1,3 +1,4 @@
+using CapaComun;
 using System;
 using System.Configuration;
 using System.Net;
@@ -33,7 +34,7 @@ namespace CapaComun
             string host = Valor("SmtpHost", "SISTEMA_SMTP_HOST");
             if (host.Length == 0)
             {
-                throw new InvalidOperationException("El envio de correo no esta configurado.");
+                throw new InvalidOperationException(Idioma.Texto("Msg_CorreoSinConfigurar"));
             }
 
             int puerto;

@@ -30,6 +30,7 @@
   <ItemGroup>
     <Compile Include="Program.cs" />
     <Compile Include="PruebasComunes.cs" />
+    <Compile Include="PruebasIdioma.cs" />
     <Compile Include="PruebasNegocio.cs" />
   </ItemGroup>
   <ItemGroup>

@@ -9,7 +9,7 @@ namespace CapaComun
      Clase comun a todas las capas: centraliza las traducciones en una tabla
      de recursos por idioma y permite cambiar el idioma activo en tiempo de ejecucion.
     */
-    public static class Idioma
+    public static partial class Idioma
     {
         public const string Espanol = "es";
         public const string Ingles = "en";
@@ -88,6 +88,13 @@ namespace CapaComun
                 ["Msg_CobroOk"] = "El pedido se cobró correctamente.",
                 ["Caja_Titulo"] = "Caja",
                 ["Ayuda_Titulo"] = "Ayuda",
+                ["Ventana"] = "Ventana",
+                ["Ventana_Completa"] = "Pantalla completa",
+                ["Ventana_Columnas"] = "Dos columnas",
+                ["Ventana_Filas"] = "Dos filas",
+                ["Ventana_Tres"] = "Tres ventanas",
+                ["Ventana_Cuatro"] = "Cuatro ventanas",
+                ["Msg_MaximoVentanas"] = "Se pueden tener hasta 4 ventanas abiertas. Cierre una para abrir otra.",
                 ["Caja_MontoInicial"] = "Monto inicial:",
                 ["Caja_Abrir"] = "Abrir caja",
                 ["Caja_Cerrar"] = "Cerrar caja",
@@ -419,6 +426,13 @@ namespace CapaComun
                 ["Msg_CobroOk"] = "The order was charged successfully.",
                 ["Caja_Titulo"] = "Cash register",
                 ["Ayuda_Titulo"] = "Help",
+                ["Ventana"] = "Window",
+                ["Ventana_Completa"] = "Full area",
+                ["Ventana_Columnas"] = "Two columns",
+                ["Ventana_Filas"] = "Two rows",
+                ["Ventana_Tres"] = "Three windows",
+                ["Ventana_Cuatro"] = "Four windows",
+                ["Msg_MaximoVentanas"] = "You can have up to 4 windows open. Close one to open another.",
                 ["Caja_MontoInicial"] = "Opening amount:",
                 ["Caja_Abrir"] = "Open register",
                 ["Caja_Cerrar"] = "Close register",
@@ -750,6 +764,13 @@ namespace CapaComun
                 ["Msg_CobroOk"] = "O pedido foi cobrado com sucesso.",
                 ["Caja_Titulo"] = "Caixa",
                 ["Ayuda_Titulo"] = "Ajuda",
+                ["Ventana"] = "Janela",
+                ["Ventana_Completa"] = "Tela inteira",
+                ["Ventana_Columnas"] = "Duas colunas",
+                ["Ventana_Filas"] = "Duas linhas",
+                ["Ventana_Tres"] = "Três janelas",
+                ["Ventana_Cuatro"] = "Quatro janelas",
+                ["Msg_MaximoVentanas"] = "É possível ter até 4 janelas abertas. Feche uma para abrir outra.",
                 ["Caja_MontoInicial"] = "Valor inicial:",
                 ["Caja_Abrir"] = "Abrir caixa",
                 ["Caja_Cerrar"] = "Fechar caixa",
@@ -1017,6 +1038,9 @@ namespace CapaComun
             }
         };
 
+        /// <summary>Se dispara al cambiar de idioma; informa cual era el anterior.</summary>
+        public static event System.Action<string> Cambiado;
+
         // Cambia el idioma activo y la cultura del hilo actual
         public static void Establecer(string idioma)
         {
@@ -1024,11 +1048,16 @@ namespace CapaComun
             {
                 idioma = Espanol;
             }
+            string anterior = Actual;
             Actual = idioma;
 
             CultureInfo cultura = new CultureInfo(idioma);
             Thread.CurrentThread.CurrentCulture = cultura;
             Thread.CurrentThread.CurrentUICulture = cultura;
+            if (anterior != Actual)
+            {
+                Cambiado?.Invoke(anterior);
+            }
         }
 
         // Devuelve el texto traducido para la clave en el idioma activo.

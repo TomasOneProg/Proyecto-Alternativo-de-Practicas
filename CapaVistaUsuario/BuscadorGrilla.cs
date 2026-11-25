@@ -55,6 +55,13 @@ namespace CapaVistaUsuario
             Controls.Add(lblBuscar);
             Controls.Add(txtBuscar);
 
+            // Si cambia la letra, la caja se corre para no tapar la etiqueta.
+            lblBuscar.SizeChanged += (s, e) =>
+            {
+                int izquierda = lblBuscar.Right + 6;
+                txtBuscar.SetBounds(izquierda, txtBuscar.Top, Width - izquierda, txtBuscar.Height);
+            };
+
             grilla.DataSourceChanged += (s, e) => Aplicar();
         }
 
@@ -101,9 +108,12 @@ namespace CapaVistaUsuario
             }
 
             // Convert(..., String) permite buscar tambien en columnas numericas (NroDoc, Cantidad, etc.).
-            string patron = "'%" + EscaparLike(texto) + "%'";
+            // Los valores fijos se muestran traducidos: se busca tambien el valor que esta guardado.
+            string[] buscados = new[] { texto }.Concat(Idioma.ValoresQueContienen(texto)).Distinct().ToArray();
             vista.RowFilter = string.Join(" OR ",
-                existentes.Select(c => "Convert([" + c + "], 'System.String') LIKE " + patron));
+                from c in existentes
+                from b in buscados
+                select "Convert([" + c + "], 'System.String') LIKE '%" + EscaparLike(b) + "%'");
         }
 
         // Escapa los caracteres que tienen significado especial en el filtro de un DataView para buscar el texto literal.

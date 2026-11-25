@@ -96,6 +96,10 @@
     <Compile Include="BuscadorGrilla.cs" />
     <Compile Include="CV_Ticket.cs" />
     <Compile Include="CV_Ayuda.cs" />
+    <Compile Include="CV_AyudaIdiomas.cs" />
+    <Compile Include="CV_Escalado.cs" />
+    <Compile Include="CV_Ventanas.cs" />
+    <Compile Include="CV_Traductor.cs" />
     <Compile Include="frmAyuda.cs">
       <SubType>Form</SubType>
     </Compile>

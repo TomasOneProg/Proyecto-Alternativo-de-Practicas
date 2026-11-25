@@ -36,6 +36,7 @@ namespace CapaVistaUsuario.Administrador
         private void btmlocalidadplus_Click(object sender, EventArgs e)
         {
             Administrador.ABMsUbicaciones.frmABMLocalidad fAux = new Administrador.ABMsUbicaciones.frmABMLocalidad();
+            CV_Escalado.Ampliar(fAux);
             fAux.Show();
         }
 
@@ -43,12 +44,14 @@ namespace CapaVistaUsuario.Administrador
         {
 
             Administrador.ABMsUbicaciones.frmABMPartido fAux = new Administrador.ABMsUbicaciones.frmABMPartido();
+            CV_Escalado.Ampliar(fAux);
             fAux.Show();
         }
 
         private void btmprovinciaplus_Click(object sender, EventArgs e)
         {
             Administrador.ABMsUbicaciones.frmABMProvincia fAux = new Administrador.ABMsUbicaciones.frmABMProvincia();
+            CV_Escalado.Ampliar(fAux);
             fAux.Show();
         }
 

@@ -1,3 +1,4 @@
+using CapaComun;
 namespace CapaVistaUsuario
 {
     /// <summary>Un tema de la ayuda en linea.</summary>
@@ -14,11 +15,22 @@ namespace CapaVistaUsuario
 
     /// <summary>
     /// Contenido de la ayuda en linea (menu Ayuda o tecla F1). Es el mismo contenido del manual de usuario del
-    /// documento del proyecto; esta en español porque es el idioma de trabajo del restaurante.
+    /// documento del proyecto.
+    /// El texto en español esta aca; las traducciones, en CV_AyudaIdiomas.cs (mantener los mismos temas).
     /// </summary>
-    public static class CV_Ayuda
+    public static partial class CV_Ayuda
     {
-        public static readonly TemaAyuda[] Temas =
+        /// <summary>Los temas en el idioma activo.</summary>
+        public static TemaAyuda[] Temas
+        {
+            get
+            {
+                return Idioma.Actual == Idioma.Ingles ? TemasEn
+                    : Idioma.Actual == Idioma.Portugues ? TemasPt : TemasEs;
+            }
+        }
+
+        private static readonly TemaAyuda[] TemasEs =
         {
             new TemaAyuda
             {

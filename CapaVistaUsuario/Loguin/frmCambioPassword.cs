@@ -52,10 +52,7 @@ namespace CapaVistaUsuario.Loguin
                     Close();
                     return;
                 }
-                MessageBox.Show("Cambio de contraseña exitoso!! \n" +
-                    "EL SISTEMA SE CERRARA, VUELVA A INGRESAR CON LA NUEVA CONTRASEÑA. \n \n" +
-                    "MAntenga la nueva contraseña en privado \n" +
-                    "y no se la entregue a nadie.", "CAMBIO EXITOSO",
+                MessageBox.Show(Idioma.Texto("Msg_CambioPassExitoso"), Idioma.Texto("Titulo_CambioExitoso"),
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Exclamation);
 
@@ -64,7 +61,7 @@ namespace CapaVistaUsuario.Loguin
             }
             catch (Exception ex)
             {
-                CV_ExcepcionBitacora.RegistrarYMostrar(ex, Name, "ERROR EN CAMBIO");
+                CV_ExcepcionBitacora.RegistrarYMostrar(ex, Name, Idioma.Texto("Titulo_ErrorCambio"));
             }
         }
 

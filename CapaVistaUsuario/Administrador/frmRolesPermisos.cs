@@ -63,6 +63,23 @@ namespace CapaVistaUsuario.Administrador
             lstPermisos.Location = new Point(290, 32);
             lstPermisos.Size = new Size(398, 300);
             lstPermisos.CheckOnClick = true;
+            // Los nombres de roles y permisos se muestran en el idioma activo.
+            lstPermisos.FormattingEnabled = true;
+            lstPermisos.Format += (s, e) => e.Value = Idioma.Valor(Convert.ToString(e.ListItem));
+            lstRoles.FormattingEnabled = true;
+            lstRoles.Format += (s, e) =>
+            {
+                DataRowView rol = e.ListItem as DataRowView;
+                if (rol != null) e.Value = Idioma.Valor(Convert.ToString(rol["Grupo"])) + "  (" + rol["Usuarios"] + ")";
+            };
+            Action<string> alCambiarIdioma = anterior =>
+            {
+                lstRoles.FormattingEnabled = false;     // vuelve a armar la lista
+                lstRoles.FormattingEnabled = true;
+                lstPermisos.Invalidate();
+            };
+            Idioma.Cambiado += alCambiarIdioma;
+            Disposed += (s, e) => Idioma.Cambiado -= alCambiarIdioma;
 
             lblAyuda.Location = new Point(290, 340);
             lblAyuda.Size = new Size(398, 50);

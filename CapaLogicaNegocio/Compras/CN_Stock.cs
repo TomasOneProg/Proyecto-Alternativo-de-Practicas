@@ -1,3 +1,4 @@
+using CapaComun;
 using System;
 using System.Data;
 using CapaAccesoDatos.Compras;
@@ -63,11 +64,11 @@ namespace CapaLogicaNegocio.Compras
         {
             if (StockMinimo < 0 || StockMaximo < 0)
             {
-                throw new InvalidOperationException("El stock minimo y maximo no pueden ser negativos.");
+                throw new InvalidOperationException(Idioma.Texto("Msg_StockNegativo"));
             }
             if (StockMaximo > 0 && StockMaximo < StockMinimo)
             {
-                throw new InvalidOperationException("El stock maximo no puede ser menor que el minimo.");
+                throw new InvalidOperationException(Idioma.Texto("Msg_StockMaxMenor"));
             }
         }
 

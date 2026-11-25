@@ -47,6 +47,9 @@
     <Compile Include="CorreoSmtp.cs" />
     <Compile Include="ValidadorCuit.cs" />
     <Compile Include="Idioma.cs" />
+    <Compile Include="IdiomaTraductor.cs" />
+    <Compile Include="IdiomaFrases.cs" />
+    <Compile Include="IdiomaValores.cs" />
     <Compile Include="ItemPedido.cs" />
     <Compile Include="StockInsuficienteException.cs" />
     <Compile Include="PermisosSistema.cs" />

@@ -29,7 +29,7 @@ namespace CapaLogicaNegocio.Loguin
                     {
                         encontrado = true;
                         clsVerificCache.ListVerifCache[i].intentos++; //suma 1
-                        result = "Contraseña Erronea";
+                        result = Idioma.Texto("Msg_PasswordErronea");
 
                         // Al tercer intento fallido se desactiva el usuario en la base; solo un administrador puede reactivarlo.
                         if(clsVerificCache.ListVerifCache[i].intentos == 3)
@@ -39,7 +39,7 @@ namespace CapaLogicaNegocio.Loguin
                             //Registra Bloqueo en Bitacora
                             CL_clsBitacora Guardar = new CL_clsBitacora("Ingreso al Sistema", "Usuario Bloqueado", "frmLoguin");
                             // Mensaje de Usuario bloqueado
-                            result = "Intentos excedido, El usuario se encuentra bloqueado";
+                            result = Idioma.Texto("Msg_IntentosExcedidos");
                         }
                     
                     
@@ -53,7 +53,7 @@ namespace CapaLogicaNegocio.Loguin
                         Usuario = User,
                         intentos = 1
                     });
-                result = "Contraseña Erronea";
+                result = Idioma.Texto("Msg_PasswordErronea");
                 // Mensaje de Inicio erroneo
 
 

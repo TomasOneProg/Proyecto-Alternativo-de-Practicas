@@ -68,6 +68,7 @@ namespace CapaVistaUsuario.Compras
             }
             using (frmHistorialStock historial = new frmHistorialStock(idProducto, nombre))
             {
+                CV_Escalado.Ampliar(historial);
                 historial.ShowDialog(this);
             }
         }

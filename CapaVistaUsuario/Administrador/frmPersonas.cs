@@ -59,7 +59,7 @@ namespace CapaVistaUsuario
             //Las siguientes lineas llenan los TextBox con los datos del DataGridView
             if (dgvPersonas.SelectedRows.Count > 0)
             {
-                grpPersonas.Text = "Identificacion Persona Nº " + dgvPersonas.Rows[dgvPersonas.SelectedRows[0].Index].Cells["IdPersona"].Value.ToString();
+                grpPersonas.Text = string.Format(Idioma.Texto("Ui_IdentificacionPersona"), dgvPersonas.Rows[dgvPersonas.SelectedRows[0].Index].Cells["IdPersona"].Value.ToString());
                 txtApellido.Text = dgvPersonas.Rows[dgvPersonas.SelectedRows[0].Index].Cells["Apellido"].Value.ToString();
                 txtNombres.Text = dgvPersonas.Rows[dgvPersonas.SelectedRows[0].Index].Cells["Nombres"].Value.ToString();
                 cmbTipoDoc.SelectedValue = dgvPersonas.Rows[dgvPersonas.SelectedRows[0].Index].Cells["IdTDoc"].Value;
@@ -168,8 +168,8 @@ namespace CapaVistaUsuario
 
         private void btnEliminar_Click(object sender, EventArgs e)
         {
-            var resultado = MessageBox.Show("esta seguro de ELIMINAR defilitivamente a la persona?",
-                                                        "ELIMINAR PERSONA",
+            var resultado = MessageBox.Show(Idioma.Texto("Msg_ConfirmEliminarPersona"),
+                                                        Idioma.Texto("Titulo_EliminarPersona"),
                                                         MessageBoxButtons.OKCancel,
                                                         MessageBoxIcon.Question);
             if (resultado == DialogResult.OK )

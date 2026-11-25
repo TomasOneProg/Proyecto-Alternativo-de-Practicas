@@ -32,9 +32,31 @@ namespace CapaVistaUsuario
         /// <summary>true si el usuario eligio "Cerrar sesion": al cerrarse vuelve a la pantalla de ingreso.</summary>
         public bool CerrarSesionSolicitada { get; private set; }
 
+        // Menu "Ventana": division del area gris entre las ventanas abiertas.
+        private readonly ToolStripMenuItem ventanaToolStripMenuItem = new ToolStripMenuItem { Name = "ventanaToolStripMenuItem" };
+        private readonly ToolStripMenuItem completaToolStripMenuItem = new ToolStripMenuItem();
+        private readonly ToolStripMenuItem columnasToolStripMenuItem = new ToolStripMenuItem();
+        private readonly ToolStripMenuItem filasToolStripMenuItem = new ToolStripMenuItem();
+        private readonly ToolStripMenuItem tresToolStripMenuItem = new ToolStripMenuItem();
+        private readonly ToolStripMenuItem cuatroToolStripMenuItem = new ToolStripMenuItem();
+        private CV_Ventanas ventanas;
+
         public frmPrincipal()
         {
             InitializeComponent();
+
+            ventanas = new CV_Ventanas(this);
+            completaToolStripMenuItem.Click += (s, e) => ventanas.PantallaCompleta();
+            columnasToolStripMenuItem.Click += (s, e) => ventanas.DosColumnas();
+            filasToolStripMenuItem.Click += (s, e) => ventanas.DosFilas();
+            tresToolStripMenuItem.Click += (s, e) => ventanas.TresVentanas();
+            cuatroToolStripMenuItem.Click += (s, e) => ventanas.CuatroVentanas();
+            ventanaToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[]
+            {
+                completaToolStripMenuItem, columnasToolStripMenuItem, filasToolStripMenuItem,
+                tresToolStripMenuItem, cuatroToolStripMenuItem
+            });
+            menuStrip1.Items.Add(ventanaToolStripMenuItem);
 
             // Cierre de sesion, mantenimiento de usuarios y roles/permisos (menu Mantenimiento > Usuarios).
             cerrarSesionToolStripMenuItem.Click += cerrarSesionToolStripMenuItem_Click;
@@ -70,6 +92,7 @@ namespace CapaVistaUsuario
         {
             using (frmAyuda f = new frmAyuda())
             {
+                CV_Escalado.Ampliar(f);
                 f.ShowDialog(this);
             }
         }
@@ -124,8 +147,7 @@ namespace CapaVistaUsuario
                 return;
             }
             Administrador.frmGestionUsuarios fAux = new Administrador.frmGestionUsuarios();
-            fAux.MdiParent = this;
-            fAux.Show();
+            ventanas.Abrir(fAux);
         }
 
         private void rolesPermisosToolStripMenuItem_Click(object sender, EventArgs e)
@@ -136,8 +158,7 @@ namespace CapaVistaUsuario
                 return;
             }
             Administrador.frmRolesPermisos fAux = new Administrador.frmRolesPermisos();
-            fAux.MdiParent = this;
-            fAux.Show();
+            ventanas.Abrir(fAux);
         }
 
         private void GuardarIdiomaElegido(string idioma)
@@ -156,24 +177,21 @@ namespace CapaVistaUsuario
         {
             if (!VerificarPermiso(PermisosSistema.Caja)) return;
             Ventas.frmCaja fAux = new Ventas.frmCaja();
-            fAux.MdiParent = this;
-            fAux.Show();
+            ventanas.Abrir(fAux);
         }
 
         private void buscarRecetaToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (!VerificarPermiso(PermisosSistema.Menu)) return;
             Ventas.frmBuscarReceta fAux = new Ventas.frmBuscarReceta();
-            fAux.MdiParent = this;
-            fAux.Show();
+            ventanas.Abrir(fAux);
         }
 
         private void elaboracionToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (!VerificarPermiso(PermisosSistema.Elaboracion)) return;
             Ventas.frmElaboracion fAux = new Ventas.frmElaboracion();
-            fAux.MdiParent = this;
-            fAux.Show();
+            ventanas.Abrir(fAux);
         }
 
         // Copia de respaldo de la base de datos (solo quien administra el sistema).
@@ -257,11 +275,6 @@ namespace CapaVistaUsuario
             asignarRolToolStripMenuItem.Visible = PermisosSistema.PuedeAsignarRoles();
 
             estadisticasToolStripMenuItem.Visible = PermisosSistema.PuedeVerEstadisticas();
-
-            if (!string.IsNullOrEmpty(UserCache.NombreGrupo))
-            {
-                lblSesion.Text += " | " + Idioma.Texto("Rol") + ": " + UserCache.NombreGrupo;
-            }
         }
 
         private bool VerificarPermiso(string permiso)
@@ -278,7 +291,17 @@ namespace CapaVistaUsuario
         private void AplicarIdioma()
         {
             lblSesion.Text = Idioma.Texto("Sesion") + " " + UserCache.Apellido + " " + UserCache.Nombres;
+            if (!string.IsNullOrEmpty(UserCache.NombreGrupo))
+            {
+                lblSesion.Text += " | " + Idioma.Texto("Rol") + ": " + Idioma.Valor(UserCache.NombreGrupo);
+            }
 
+            ventanaToolStripMenuItem.Text = Idioma.Texto("Ventana");
+            completaToolStripMenuItem.Text = Idioma.Texto("Ventana_Completa");
+            columnasToolStripMenuItem.Text = Idioma.Texto("Ventana_Columnas");
+            filasToolStripMenuItem.Text = Idioma.Texto("Ventana_Filas");
+            tresToolStripMenuItem.Text = Idioma.Texto("Ventana_Tres");
+            cuatroToolStripMenuItem.Text = Idioma.Texto("Ventana_Cuatro");
             mantenimientoToolStripMenuItem.Text = Idioma.Texto("Mantenimiento");
             usuariosToolStripMenuItem.Text = Idioma.Texto("Usuarios");
             cambioDePasswordToolStripMenuItem.Text = Idioma.Texto("CambioPassword");
@@ -321,8 +344,7 @@ namespace CapaVistaUsuario
                 return;
             }
             Ventas.frmEstadisticas fAux = new Ventas.frmEstadisticas();
-            fAux.MdiParent = this;
-            fAux.Show();
+            ventanas.Abrir(fAux);
         }
 
         private void asignarRolToolStripMenuItem_Click(object sender, EventArgs e)
@@ -333,8 +355,7 @@ namespace CapaVistaUsuario
                 return;
             }
             Administrador.frmAsignarRol fAux = new Administrador.frmAsignarRol();
-            fAux.MdiParent = this;
-            fAux.Show();
+            ventanas.Abrir(fAux);
         }
 
         private void bitacoraToolStripMenuItem_Click(object sender, EventArgs e)
@@ -345,48 +366,42 @@ namespace CapaVistaUsuario
                 return;
             }
             Administrador.frmBitacora fAux = new Administrador.frmBitacora();
-            fAux.MdiParent = this;
-            fAux.Show();
+            ventanas.Abrir(fAux);
         }
 
         private void proveedoresToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (!VerificarPermiso(PermisosSistema.Proveedores)) return;
             Compras.frmProveedores fAux = new Compras.frmProveedores();
-            fAux.MdiParent = this;
-            fAux.Show();
+            ventanas.Abrir(fAux);
         }
 
         private void productosToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (!VerificarPermiso(PermisosSistema.Productos)) return;
             Compras.frmProducto fAux = new Compras.frmProducto();
-            fAux.MdiParent = this;
-            fAux.Show();
+            ventanas.Abrir(fAux);
         }
 
         private void stockComprasToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (!VerificarPermiso(PermisosSistema.Stock)) return;
             Compras.frmStock fAux = new Compras.frmStock();
-            fAux.MdiParent = this;
-            fAux.Show();
+            ventanas.Abrir(fAux);
         }
 
         private void menuToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (!VerificarPermiso(PermisosSistema.Menu)) return;
             Ventas.frmMenu fAux = new Ventas.frmMenu();
-            fAux.MdiParent = this;
-            fAux.Show();
+            ventanas.Abrir(fAux);
         }
 
         private void pedidosToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (!VerificarPermiso(PermisosSistema.Pedidos)) return;
             Ventas.frmFacturacion fAux = new Ventas.frmFacturacion();
-            fAux.MdiParent = this;
-            fAux.Show();
+            ventanas.Abrir(fAux);
         }
 
         private void espanolToolStripMenuItem_Click(object sender, EventArgs e)
@@ -413,8 +428,7 @@ namespace CapaVistaUsuario
         private void cambioDePasswordToolStripMenuItem_Click_1(object sender, EventArgs e)
         {
             Loguin.frmCambioPassword fAux = new Loguin.frmCambioPassword();
-            fAux.MdiParent = this;
-            fAux.Show();
+            ventanas.Abrir(fAux);
         }
 
         private void salirToolStripMenuItem_Click(object sender, EventArgs e)
@@ -432,8 +446,8 @@ namespace CapaVistaUsuario
             if (CerrarSesionSolicitada) return;   // ya se confirmo en "Cerrar sesion"
 
             //pregunto si desea cerrar, dando la opción de cancelar la operación
-            DialogResult resultado = MessageBox.Show("Esta seguro de CERRAR el sistema?",
-                                "FINALIZAR SISTEMA",
+            DialogResult resultado = MessageBox.Show(Idioma.Texto("Msg_ConfirmCerrarSistema"),
+                                Idioma.Texto("Titulo_FinalizarSistema"),
                                 MessageBoxButtons.OKCancel,
                                 MessageBoxIcon.Asterisk,
                                 MessageBoxDefaultButton.Button2);
@@ -449,16 +463,14 @@ namespace CapaVistaUsuario
             if (!VerificarPermiso(PermisosSistema.Personal)) return;
             frmPersonas fAux = new frmPersonas();
             //Loguin.frmCambioPassword fAux = new Loguin.frmCambioPassword();
-            fAux.MdiParent = this;
-            fAux.Show();
+            ventanas.Abrir(fAux);
         }
 
         private void ubicacionesToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (!VerificarPermiso(PermisosSistema.Ubicaciones)) return;
             Administrador.frmUbicaciones fAux = new Administrador.frmUbicaciones();
-            fAux.MdiParent = this;
-            fAux.Show();
+            ventanas.Abrir(fAux);
             //Hmmm que delicia
         }
 
@@ -470,8 +482,7 @@ namespace CapaVistaUsuario
                 return;
             }
             Administrador.frmRegistrarUsuario fAux = new Administrador.frmRegistrarUsuario();
-            fAux.MdiParent = this;
-            fAux.Show();
+            ventanas.Abrir(fAux);
         }
     }
 }

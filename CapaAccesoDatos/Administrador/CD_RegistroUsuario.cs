@@ -1,3 +1,4 @@
+using CapaComun;
 using System;
 using System.Data;
 using CapaAccesoDatos;
@@ -83,13 +84,13 @@ namespace CapaAccesoDatos.Administrador
                     idPersona = InsertarYObtenerId(ejecutar, sqlPersonal);
                     if (idPersona <= 0)
                     {
-                        throw new InvalidOperationException("No se pudo obtener el IdPersona generado.");
+                        throw new InvalidOperationException(Idioma.Texto("Msg_SinIdPersona"));
                     }
                 }
 
                 if (ExisteUsuarioPorPersona(idPersona))
                 {
-                    throw new InvalidOperationException("Esta persona ya tiene un usuario de acceso en el sistema.");
+                    throw new InvalidOperationException(Idioma.Texto("Msg_PersonaConUsuario"));
                 }
 
                 string fechaAlta = DateTime.Today.ToString("yyyyMMdd");
@@ -100,7 +101,7 @@ namespace CapaAccesoDatos.Administrador
                 int idUsuario = InsertarYObtenerId(ejecutar, sqlUsuario);
                 if (idUsuario <= 0)
                 {
-                    throw new InvalidOperationException("No se pudo obtener el IdUsuario generado.");
+                    throw new InvalidOperationException(Idioma.Texto("Msg_SinIdUsuario"));
                 }
 
                 // El digito verificador de Usuarios incluye al usuario recien creado.
