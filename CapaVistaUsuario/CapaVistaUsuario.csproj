@@ -93,7 +93,9 @@
     </Compile>
     <Compile Include="Administrador\CV_Botonera.cs" />
     <Compile Include="Administrador\CV_Utiles.cs" />
-    <Compile Include="BuscadorGrilla.cs" />
+    <Compile Include="BuscadorGrilla.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="CV_Ticket.cs" />
     <Compile Include="CV_Ayuda.cs" />
     <Compile Include="CV_AyudaIdiomas.cs" />
