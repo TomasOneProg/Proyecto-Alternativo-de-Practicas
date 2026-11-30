@@ -120,6 +120,9 @@
     <Compile Include="Administrador\frmRolesPermisos.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Ventas\frmControlrecetas.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Ventas\frmReceta.cs">
       <SubType>Form</SubType>
     </Compile>
