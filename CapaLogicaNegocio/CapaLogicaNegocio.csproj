@@ -64,6 +64,7 @@
     <Compile Include="Ventas\CN_Estadisticas.cs" />
     <Compile Include="Ventas\CN_Pedido.cs" />
     <Compile Include="Ventas\CN_Receta.cs" />
+    <Compile Include="Ventas\CN_ControlRecetas.cs" />
     <Compile Include="Ventas\CN_Caja.cs" />
     <Compile Include="Administrador\CN_Backup.cs" />
     <Compile Include="Loguin\CN_IdiomaUsuario.cs" />
