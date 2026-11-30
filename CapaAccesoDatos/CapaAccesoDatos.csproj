@@ -58,6 +58,7 @@
     <Compile Include="Ventas\CD_Estadisticas.cs" />
     <Compile Include="Ventas\CD_Pedido.cs" />
     <Compile Include="Ventas\CD_Receta.cs" />
+    <Compile Include="Ventas\CD_ControlRecetas.cs" />
     <Compile Include="Ventas\CD_Caja.cs" />
     <Compile Include="CD_clsBitacora.cs" />
     <Compile Include="clsEjecutarComando.cs" />
