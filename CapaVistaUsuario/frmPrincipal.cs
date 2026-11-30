@@ -23,6 +23,7 @@ namespace CapaVistaUsuario
         private readonly ToolStripMenuItem cajaToolStripMenuItem = new ToolStripMenuItem { Name = "cajaToolStripMenuItem" };
         private readonly ToolStripMenuItem buscarRecetaToolStripMenuItem = new ToolStripMenuItem { Name = "buscarRecetaToolStripMenuItem" };
         private readonly ToolStripMenuItem recetasToolStripMenuItem = new ToolStripMenuItem { Name = "recetasToolStripMenuItem" };
+        private readonly ToolStripMenuItem ubicacionesToolStripMenuItem = new ToolStripMenuItem { Name = "ubicacionesToolStripMenuItem" };
 
         private readonly ToolStripMenuItem ayudaToolStripMenuItem = new ToolStripMenuItem { Name = "ayudaToolStripMenuItem", ShortcutKeys = Keys.F1 };
 

@@ -203,7 +203,7 @@ namespace CapaVistaUsuario.Ventas
             }
             int id = Convert.ToInt32(dgvRecetas.CurrentRow.Cells["IdReceta"].Value);
             string nombre = Convert.ToString(dgvRecetas.CurrentRow.Cells["Nombre"].Value);
-            if (MessageBox.Show("¿Desea eliminar la receta "" + nombre + ""?", Text,
+            if (MessageBox.Show("¿Desea eliminar la receta \"" + nombre + "\"?", Text,
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
             try
             {
