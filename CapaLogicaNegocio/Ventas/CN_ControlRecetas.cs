@@ -22,11 +22,10 @@ namespace CapaLogicaNegocio.Ventas
             if (ingredientes == null || ingredientes.Count < 1 || ingredientes.Count > 30)
                 throw new InvalidOperationException("Seleccione entre 1 y 30 ingredientes.");
 
-            HashSet<int> unicos = new HashSet<int>();
             foreach (int id in ingredientes)
             {
-                if (id <= 0 || !unicos.Add(id))
-                    throw new InvalidOperationException("Seleccione productos válidos y no repita ingredientes.");
+                if (id <= 0)
+                    throw new InvalidOperationException("Seleccione productos válidos.");
             }
 
             DataTable productos = datos.ProductosDisponibles();
