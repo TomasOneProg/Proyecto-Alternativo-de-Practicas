@@ -197,7 +197,7 @@ namespace CapaVistaUsuario.Ventas
             dgvMenu.AllowUserToAddRows = false;
 
             AplicarIdioma();
-            btnReceta.Text = Idioma.Texto("Btn_Receta");
+            btnReceta.Text = "Administrar recetas";
             btnDisponibilidad.Text = Idioma.Texto("Menu_CambiarDisponibilidad");
             btnPrecios.Text = Idioma.Texto("Menu_ActualizarPrecios");
             btnBuscarReceta.Text = Idioma.Texto("BuscarReceta_Titulo");
@@ -256,6 +256,10 @@ namespace CapaVistaUsuario.Ventas
         private void MostrarMenu()
         {
             dgvMenu.DataSource = Men.MostrarMenu();
+            if (dgvMenu.Columns.Contains("Ingredientes")) dgvMenu.Columns["Ingredientes"].Visible = false;
+            if (dgvMenu.Columns.Contains("IdStock")) dgvMenu.Columns["IdStock"].Visible = false;
+            if (dgvMenu.Columns.Contains("IdReceta")) dgvMenu.Columns["IdReceta"].Visible = false;
+            if (dgvMenu.Columns.Contains("NombreReceta")) dgvMenu.Columns["NombreReceta"].HeaderText = "Receta";
         }
 
         // Obligatorios en rojo y precio / tiempo numericos (0 o mas).
