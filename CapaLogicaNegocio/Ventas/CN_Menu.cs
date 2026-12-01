@@ -14,14 +14,13 @@ namespace CapaLogicaNegocio.Ventas
         public string Nombre { get; set; }
         public string Descripcion { get; set; }
         public string Categoria { get; set; }
-        public string Ingredientes { get; set; }
+        public int IdReceta { get; set; }
         public decimal Precio { get; set; }
         public string Region { get; set; }
         public string Temporada { get; set; }
-        public string Popularidad { get; set; }
+        public int Popularidad { get; set; }
         public int TiempoPreparacion { get; set; }
         public string TipoEvento { get; set; }
-        public int IdStock { get; set; }
         #endregion
 
         #region METODOS
@@ -79,14 +78,13 @@ namespace CapaLogicaNegocio.Ventas
             menu.Nombre = Nombre;
             menu.Descripcion = Descripcion;
             menu.Categoria = Categoria;
-            menu.Ingredientes = Ingredientes;
+            menu.IdReceta = IdReceta;
             menu.Precio = Precio;
             menu.Region = Region;
             menu.Temporada = Temporada;
             menu.Popularidad = Popularidad;
             menu.TiempoPreparacion = TiempoPreparacion;
             menu.TipoEvento = TipoEvento;
-            menu.IdStock = IdStock;
         }
         #endregion
     }
