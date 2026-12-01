@@ -95,7 +95,7 @@ namespace CapaVistaUsuario.Ventas
             this.lblIngredientes.Name = "lblIngredientes";
             this.lblIngredientes.Text = "Ingredientes";
             // 
-            // txtIngredientes
+            // cmbReceta
             // 
             this.cmbReceta.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbReceta.Location = new System.Drawing.Point(120, 275);
@@ -110,7 +110,7 @@ namespace CapaVistaUsuario.Ventas
             this.lblPopularidad.Name = "lblPopularidad";
             this.lblPopularidad.Text = "Popularidad";
             // 
-            // txtPopularidad
+            // pnlPopularidad
             // 
             this.pnlPopularidad.Location = new System.Drawing.Point(120, 303);
             this.pnlPopularidad.Name = "pnlPopularidad";
@@ -152,7 +152,7 @@ namespace CapaVistaUsuario.Ventas
             this.lblTemporada.Name = "lblTemporada";
             this.lblTemporada.Text = "Temporada";
             // 
-            // txtTemporada
+            // cmbTemporada
             // 
             this.cmbTemporada.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbTemporada.Location = new System.Drawing.Point(390, 275);
