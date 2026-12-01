@@ -16,10 +16,21 @@ namespace CapaVistaUsuario.Ventas
         private Button btnDisponibilidad;
         private Button btnPrecios;
         private Button btnBuscarReceta;
+        private readonly CN_ControlRecetas catalogoRecetas = new CN_ControlRecetas();
+        private readonly Button[] estrellas = new Button[5];
+        private int popularidadSeleccionada = 0;
 
         public frmMenu()
         {
             InitializeComponent();
+            for (int i = 0; i < estrellas.Length; i++)
+            {
+                int valor = i + 1;
+                estrellas[i] = new Button { Name = "btnEstrella" + valor, Text = "☆", FlatStyle = FlatStyle.Flat,
+                    Location = new System.Drawing.Point(i * 29, 0), Size = new System.Drawing.Size(28, 25), Tag = valor };
+                estrellas[i].Click += (s, e) => EstablecerPopularidad((int)((Button)s).Tag);
+                pnlPopularidad.Controls.Add(estrellas[i]);
+            }
             BuscadorGrilla.Agregar(dgvMenu, "Nombre", "Categoria", "TipoEvento", "Temporada");
 
             // La receta (ingredientes del platillo) se abre desde un boton junto a los campos.
@@ -232,10 +243,16 @@ namespace CapaVistaUsuario.Ventas
 
         private void CargarCombos()
         {
-            new CN_LlenarCombos(cmbStock, "Stock", "IdStock", "NumeroLote");
+            cmbReceta.DataSource = catalogoRecetas.Listar();
+            cmbReceta.DisplayMember = "Nombre";
+            cmbReceta.ValueMember = "IdReceta";
+            cmbReceta.SelectedIndex = -1;
+            cmbTemporada.Items.Clear();
+            cmbTemporada.Items.AddRange(new object[] { "Invierno", "Otoño", "Verano", "Primavera" });
+            cmbTemporada.SelectedIndex = -1;
         }
 
-        private void MostrarMenu()
+        private void EstablecerPopularidad(int valor)\n        {\n            popularidadSeleccionada = valor;\n            for (int i = 0; i < estrellas.Length; i++) estrellas[i].Text = i < valor ? "★" : "☆";\n        }\n\n        private void MostrarMenu()
         {
             dgvMenu.DataSource = Men.MostrarMenu();
         }
@@ -274,14 +291,14 @@ namespace CapaVistaUsuario.Ventas
             Men.Nombre = txtNombre.Text.Trim();
             Men.Descripcion = txtDescripcion.Text.Trim();
             Men.Categoria = txtCategoria.Text.Trim();
-            Men.Ingredientes = txtIngredientes.Text.Trim();
+            Men.IdReceta = cmbReceta.SelectedValue == null ? 0 : Convert.ToInt32(cmbReceta.SelectedValue);
             Men.Precio = Convert.ToDecimal(txtPrecio.Text.Trim());
             Men.Region = txtRegion.Text.Trim();
             Men.Temporada = txtTemporada.Text.Trim();
             Men.Popularidad = txtPopularidad.Text.Trim();
             Men.TiempoPreparacion = Convert.ToInt32(txtTiempo.Text.Trim());
             Men.TipoEvento = txtTipoEvento.Text.Trim();
-            Men.IdStock = cmbStock.SelectedValue == null ? 0 : Convert.ToInt32(cmbStock.SelectedValue);
+
         }
         #endregion
 
@@ -290,7 +307,7 @@ namespace CapaVistaUsuario.Ventas
         {
             CV_Utiles.DesbloquearControles(this);
             CV_Utiles.LimpiarControles(this);
-            cmbStock.SelectedIndex = -1;
+            cmbReceta.SelectedIndex = -1;\n            cmbTemporada.SelectedIndex = -1;\n            EstablecerPopularidad(0);
             txtPrecio.Text = "0";
             txtTiempo.Text = "0";
             lblID.Text = "0";
@@ -402,7 +419,7 @@ namespace CapaVistaUsuario.Ventas
             txtNombre.Text = f.Cells["Nombre"].Value.ToString();
             txtDescripcion.Text = f.Cells["Descripcion"].Value.ToString();
             txtCategoria.Text = f.Cells["Categoria"].Value.ToString();
-            txtIngredientes.Text = f.Cells["Ingredientes"].Value.ToString();
+            if (f.Cells["IdReceta"].Value != DBNull.Value && f.Cells["IdReceta"].Value != null) cmbReceta.SelectedValue = Convert.ToInt32(f.Cells["IdReceta"].Value);\n            else cmbReceta.SelectedIndex = -1;
             txtPrecio.Text = f.Cells["Precio"].Value.ToString();
             txtRegion.Text = f.Cells["Region"].Value.ToString();
             txtTemporada.Text = f.Cells["Temporada"].Value.ToString();
