@@ -105,9 +105,9 @@ GO
 SET IDENTITY_INSERT dbo.Menu ON;
 MERGE dbo.Menu AS t
 USING (VALUES
-    (1, N'Bife con guarnicion', N'Lomo a la plancha',     N'Plato principal', N'Lomo, papas',      CAST(12000 AS DECIMAL(18,2)), N'Argentina', N'Todo el ano', N'Alta',  25, N'General',    2),
-    (2, N'Papas fritas',        N'Porcion de papas fritas', N'Guarnicion',    N'Papa, aceite',     CAST(4500 AS DECIMAL(18,2)),  N'Argentina', N'Todo el ano', N'Media', 15, N'General',    3),
-    (3, N'Gaseosa cola',        N'Botella 2.25L para compartir', N'Bebida',   N'Gaseosa',          CAST(3000 AS DECIMAL(18,2)),  N'Argentina', N'Verano',      N'Alta',   2, N'Cumpleanos', 1)
+    (1, N'Bife con guarnicion', N'Lomo a la plancha',     N'Plato principal', N'Lomo, papas',      CAST(12000 AS DECIMAL(18,2)), N'Argentina', N'Invierno', 5,  25, N'General',    2),
+    (2, N'Papas fritas',        N'Porcion de papas fritas', N'Guarnicion',    N'Papa, aceite',     CAST(4500 AS DECIMAL(18,2)),  N'Argentina', N'Otoño', 3, 15, N'General',    3),
+    (3, N'Gaseosa cola',        N'Botella 2.25L para compartir', N'Bebida',   N'Gaseosa',          CAST(3000 AS DECIMAL(18,2)),  N'Argentina', N'Verano',      5,   2, N'Cumpleanos', 1)
 ) AS s (IdMenu, Nombre, Descripcion, Categoria, Ingredientes, Precio, Region, Temporada, Popularidad, TiempoPreparacion, TipoEvento, IdStock)
    ON t.IdMenu = s.IdMenu
 WHEN NOT MATCHED BY TARGET THEN
