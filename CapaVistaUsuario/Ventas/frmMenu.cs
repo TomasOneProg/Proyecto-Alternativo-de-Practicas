@@ -177,7 +177,7 @@ namespace CapaVistaUsuario.Ventas
             }
         }
 
-        // La receta se carga en una ventana aparte, que se abre para el platillo elegido.
+        // Abre el catalogo centralizado de recetas.
         private void btnReceta_Click(object sender, EventArgs e)
         {
             if (Convert.ToInt32(lblID.Text) == 0)
@@ -185,11 +185,11 @@ namespace CapaVistaUsuario.Ventas
                 MessageBox.Show(Idioma.Texto("Msg_SeleccioneRegistro"));
                 return;
             }
-            using (frmReceta receta = new frmReceta(Convert.ToInt32(lblID.Text), txtNombre.Text,
-                PermisosSistema.SoloLectura(PermisosSistema.Menu)))
+            using (frmControlrecetas receta = new frmControlrecetas())
             {
                 CV_Escalado.Ampliar(receta);
                 receta.ShowDialog(this);
+                CargarCombos();
             }
         }
 
