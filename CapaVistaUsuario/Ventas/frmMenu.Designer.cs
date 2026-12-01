@@ -23,24 +23,22 @@ namespace CapaVistaUsuario.Ventas
             this.lblDescripcion = new System.Windows.Forms.Label();
             this.txtDescripcion = new System.Windows.Forms.TextBox();
             this.lblIngredientes = new System.Windows.Forms.Label();
-            this.txtIngredientes = new System.Windows.Forms.TextBox();
+            this.cmbReceta = new System.Windows.Forms.ComboBox();
             this.lblPopularidad = new System.Windows.Forms.Label();
-            this.txtPopularidad = new System.Windows.Forms.TextBox();
+            this.pnlPopularidad = new System.Windows.Forms.Panel();
             this.lblCategoria = new System.Windows.Forms.Label();
             this.txtCategoria = new System.Windows.Forms.TextBox();
             this.lblRegion = new System.Windows.Forms.Label();
             this.txtRegion = new System.Windows.Forms.TextBox();
             this.lblTemporada = new System.Windows.Forms.Label();
-            this.txtTemporada = new System.Windows.Forms.TextBox();
+            this.cmbTemporada = new System.Windows.Forms.ComboBox();
             this.lblTipoEvento = new System.Windows.Forms.Label();
             this.txtTipoEvento = new System.Windows.Forms.TextBox();
             this.lblPrecio = new System.Windows.Forms.Label();
             this.txtPrecio = new System.Windows.Forms.TextBox();
             this.lblTiempo = new System.Windows.Forms.Label();
             this.txtTiempo = new System.Windows.Forms.TextBox();
-            this.lblStock = new System.Windows.Forms.Label();
-            this.cmbStock = new System.Windows.Forms.ComboBox();
-            this.lblID = new System.Windows.Forms.Label();
+                        this.lblID = new System.Windows.Forms.Label();
             this.pnlBotones = new System.Windows.Forms.Panel();
             this.btnAgregar = new System.Windows.Forms.Button();
             this.btnModificar = new System.Windows.Forms.Button();
@@ -99,10 +97,11 @@ namespace CapaVistaUsuario.Ventas
             // 
             // txtIngredientes
             // 
-            this.txtIngredientes.Location = new System.Drawing.Point(120, 275);
-            this.txtIngredientes.Name = "txtIngredientes";
-            this.txtIngredientes.Size = new System.Drawing.Size(160, 20);
-            this.txtIngredientes.TabIndex = 3;
+            this.cmbReceta.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbReceta.Location = new System.Drawing.Point(120, 275);
+            this.cmbReceta.Name = "cmbReceta";
+            this.cmbReceta.Size = new System.Drawing.Size(160, 21);
+            this.cmbReceta.TabIndex = 3;
             // 
             // lblPopularidad
             // 
@@ -113,10 +112,10 @@ namespace CapaVistaUsuario.Ventas
             // 
             // txtPopularidad
             // 
-            this.txtPopularidad.Location = new System.Drawing.Point(120, 305);
-            this.txtPopularidad.Name = "txtPopularidad";
-            this.txtPopularidad.Size = new System.Drawing.Size(160, 20);
-            this.txtPopularidad.TabIndex = 4;
+            this.pnlPopularidad.Location = new System.Drawing.Point(120, 303);
+            this.pnlPopularidad.Name = "pnlPopularidad";
+            this.pnlPopularidad.Size = new System.Drawing.Size(160, 26);
+            this.pnlPopularidad.TabIndex = 4;
             // 
             // lblCategoria
             // 
@@ -155,10 +154,11 @@ namespace CapaVistaUsuario.Ventas
             // 
             // txtTemporada
             // 
-            this.txtTemporada.Location = new System.Drawing.Point(390, 275);
-            this.txtTemporada.Name = "txtTemporada";
-            this.txtTemporada.Size = new System.Drawing.Size(160, 20);
-            this.txtTemporada.TabIndex = 7;
+            this.cmbTemporada.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbTemporada.Location = new System.Drawing.Point(390, 275);
+            this.cmbTemporada.Name = "cmbTemporada";
+            this.cmbTemporada.Size = new System.Drawing.Size(160, 21);
+            this.cmbTemporada.TabIndex = 7;
             // 
             // lblTipoEvento
             // 
@@ -204,21 +204,6 @@ namespace CapaVistaUsuario.Ventas
             this.txtTiempo.TabIndex = 10;
             this.txtTiempo.Text = "0";
             // 
-            // lblStock
-            // 
-            this.lblStock.AutoSize = true;
-            this.lblStock.Location = new System.Drawing.Point(570, 278);
-            this.lblStock.Name = "lblStock";
-            this.lblStock.Text = "Stock (lote)";
-            // 
-            // cmbStock
-            // 
-            this.cmbStock.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbStock.FormattingEnabled = true;
-            this.cmbStock.Location = new System.Drawing.Point(650, 275);
-            this.cmbStock.Name = "cmbStock";
-            this.cmbStock.Size = new System.Drawing.Size(120, 21);
-            this.cmbStock.TabIndex = 11;
             // 
             // lblID
             // 
@@ -319,23 +304,21 @@ namespace CapaVistaUsuario.Ventas
             this.ClientSize = new System.Drawing.Size(784, 421);
             this.Controls.Add(this.pnlBotones);
             this.Controls.Add(this.lblID);
-            this.Controls.Add(this.cmbStock);
-            this.Controls.Add(this.lblStock);
             this.Controls.Add(this.txtTiempo);
             this.Controls.Add(this.lblTiempo);
             this.Controls.Add(this.txtPrecio);
             this.Controls.Add(this.lblPrecio);
             this.Controls.Add(this.txtTipoEvento);
             this.Controls.Add(this.lblTipoEvento);
-            this.Controls.Add(this.txtTemporada);
+            this.Controls.Add(this.cmbTemporada);
             this.Controls.Add(this.lblTemporada);
             this.Controls.Add(this.txtRegion);
             this.Controls.Add(this.lblRegion);
             this.Controls.Add(this.txtCategoria);
             this.Controls.Add(this.lblCategoria);
-            this.Controls.Add(this.txtPopularidad);
+            this.Controls.Add(this.pnlPopularidad);
             this.Controls.Add(this.lblPopularidad);
-            this.Controls.Add(this.txtIngredientes);
+            this.Controls.Add(this.cmbReceta);
             this.Controls.Add(this.lblIngredientes);
             this.Controls.Add(this.txtDescripcion);
             this.Controls.Add(this.lblDescripcion);
@@ -359,23 +342,22 @@ namespace CapaVistaUsuario.Ventas
         private System.Windows.Forms.Label lblDescripcion;
         private System.Windows.Forms.TextBox txtDescripcion;
         private System.Windows.Forms.Label lblIngredientes;
-        private System.Windows.Forms.TextBox txtIngredientes;
+        private System.Windows.Forms.ComboBox cmbReceta;
         private System.Windows.Forms.Label lblPopularidad;
-        private System.Windows.Forms.TextBox txtPopularidad;
+        private System.Windows.Forms.Panel pnlPopularidad;
         private System.Windows.Forms.Label lblCategoria;
         private System.Windows.Forms.TextBox txtCategoria;
         private System.Windows.Forms.Label lblRegion;
         private System.Windows.Forms.TextBox txtRegion;
         private System.Windows.Forms.Label lblTemporada;
-        private System.Windows.Forms.TextBox txtTemporada;
+        private System.Windows.Forms.ComboBox cmbTemporada;
         private System.Windows.Forms.Label lblTipoEvento;
         private System.Windows.Forms.TextBox txtTipoEvento;
         private System.Windows.Forms.Label lblPrecio;
         private System.Windows.Forms.TextBox txtPrecio;
         private System.Windows.Forms.Label lblTiempo;
         private System.Windows.Forms.TextBox txtTiempo;
-        private System.Windows.Forms.Label lblStock;
-        private System.Windows.Forms.ComboBox cmbStock;
+
         private System.Windows.Forms.Label lblID;
         private System.Windows.Forms.Panel pnlBotones;
         private System.Windows.Forms.Button btnAgregar;
