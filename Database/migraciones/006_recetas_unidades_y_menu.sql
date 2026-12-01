@@ -72,6 +72,9 @@ ALTER TABLE dbo.Menu ADD CONSTRAINT FK_Menu_Recetas FOREIGN KEY (IdReceta) REFER
 GO
 UPDATE dbo.Menu
 SET Popularidad = CASE
+    WHEN LOWER(LTRIM(RTRIM(Popularidad))) = N'alta' THEN N'5'
+    WHEN LOWER(LTRIM(RTRIM(Popularidad))) = N'media' THEN N'3'
+    WHEN LOWER(LTRIM(RTRIM(Popularidad))) = N'baja' THEN N'1'
     WHEN TRY_CONVERT(INT, Popularidad) BETWEEN 1 AND 5 THEN CONVERT(NVARCHAR(50), TRY_CONVERT(INT, Popularidad))
     ELSE NULL END;
 GO
