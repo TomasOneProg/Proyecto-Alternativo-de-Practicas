@@ -64,7 +64,7 @@ ALTER TABLE dbo.Recetas ADD
     [Tipo Unidad de 29] NVARCHAR(20) NULL,
     [Cantidad Requerida 29] DECIMAL(18,3) NULL,
     [Tipo Unidad de 30] NVARCHAR(20) NULL,
-    [Cantidad Requerida 30] DECIMAL(18,3) NULL;;
+    [Cantidad Requerida 30] DECIMAL(18,3) NULL;
 GO
 ALTER TABLE dbo.Menu ADD IdReceta INT NULL;
 GO
