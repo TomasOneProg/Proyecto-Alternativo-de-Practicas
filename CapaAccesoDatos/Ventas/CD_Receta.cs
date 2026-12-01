@@ -70,7 +70,7 @@ namespace CapaAccesoDatos.Ventas
                 sSql += " AND EXISTS (SELECT 1 FROM RecetaIngrediente r WHERE r.IdMenu = m.IdMenu AND r.IdProducto = " + idProducto + ")";
             if (!string.IsNullOrWhiteSpace(region)) sSql += " AND m.Region LIKE N'%" + t(region) + "%'";
             if (!string.IsNullOrWhiteSpace(categoria)) sSql += " AND m.Categoria LIKE N'%" + t(categoria) + "%'";
-            if (!string.IsNullOrWhiteSpace(popularidad)) sSql += " AND m.Popularidad LIKE N'%" + t(popularidad) + "%'";
+            if (!string.IsNullOrWhiteSpace(popularidad)) sSql += " AND m.Popularidad = TRY_CONVERT(INT, N'" + t(popularidad) + "')";
             if (!string.IsNullOrWhiteSpace(temporada)) sSql += " AND m.Temporada LIKE N'%" + t(temporada) + "%'";
             if (!string.IsNullOrWhiteSpace(tipoEvento)) sSql += " AND m.TipoEvento LIKE N'%" + t(tipoEvento) + "%'";
             if (precioMin.HasValue) sSql += " AND m.Precio >= " + precioMin.Value.ToString(CultureInfo.InvariantCulture);
