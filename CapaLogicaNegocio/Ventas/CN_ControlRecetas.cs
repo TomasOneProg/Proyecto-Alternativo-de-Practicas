@@ -5,38 +5,33 @@ using CapaAccesoDatos.Ventas;
 
 namespace CapaLogicaNegocio.Ventas
 {
-    /// <summary>Reglas de negocio para el catalogo independiente de recetas.</summary>
+    /// <summary>Reglas de negocio del catalogo de recetas.</summary>
     public class CN_ControlRecetas
     {
         private readonly CD_ControlRecetas datos = new CD_ControlRecetas();
-
         public DataTable Listar() { return datos.Listar(); }
         public DataTable ProductosDisponibles() { return datos.ProductosDisponibles(); }
 
-        public void Insertar(string nombre, IList<int> ingredientes)
+        public void Insertar(string nombre, IList<int> ingredientes, IList<string> unidades, IList<decimal> cantidades)
         {
-            if (string.IsNullOrWhiteSpace(nombre))
-                throw new InvalidOperationException("Escriba el nombre de la receta.");
-            if (nombre.Trim().Length > 120)
-                throw new InvalidOperationException("El nombre no puede superar los 120 caracteres.");
+            if (string.IsNullOrWhiteSpace(nombre) || nombre.Trim().Length > 120)
+                throw new InvalidOperationException("Escriba un nombre de receta de hasta 120 caracteres.");
             if (ingredientes == null || ingredientes.Count < 1 || ingredientes.Count > 30)
                 throw new InvalidOperationException("Seleccione entre 1 y 30 ingredientes.");
-
-            foreach (int id in ingredientes)
-            {
-                if (id <= 0)
-                    throw new InvalidOperationException("Seleccione productos válidos.");
-            }
-
+            if (unidades == null || cantidades == null || unidades.Count != ingredientes.Count || cantidades.Count != ingredientes.Count)
+                throw new InvalidOperationException("Complete la unidad y cantidad de cada ingrediente.");
+            string[] validas = { "gr", "Kg", "Ml", "L", "Unidad", "Porciones", "Pack", "Bulto", "Pedazos" };
             DataTable productos = datos.ProductosDisponibles();
-            foreach (int id in ingredientes)
+            for (int i = 0; i < ingredientes.Count; i++)
             {
-                DataRow[] encontrados = productos.Select("IdProducto = " + id);
-                if (encontrados.Length == 0)
-                    throw new InvalidOperationException("Uno de los productos seleccionados ya no está disponible.");
+                if (ingredientes[i] <= 0 || productos.Select("IdProducto = " + ingredientes[i]).Length == 0)
+                    throw new InvalidOperationException("Seleccione un producto válido para el ingrediente " + (i + 1) + ".");
+                if (Array.IndexOf(validas, unidades[i]) < 0)
+                    throw new InvalidOperationException("Seleccione una unidad válida para el ingrediente " + (i + 1) + ".");
+                if (cantidades[i] <= 0)
+                    throw new InvalidOperationException("La cantidad requerida del ingrediente " + (i + 1) + " debe ser mayor que cero.");
             }
-
-            datos.Insertar(nombre.Trim(), new List<int>(ingredientes).ToArray());
+            datos.Insertar(nombre.Trim(), ingredientes, unidades, cantidades);
         }
 
         public void Eliminar(int idReceta)
