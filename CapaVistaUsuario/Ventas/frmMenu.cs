@@ -223,7 +223,7 @@ namespace CapaVistaUsuario.Ventas
             this.Text = Idioma.Texto("Menu_Titulo");
             lblNombre.Text = Idioma.Texto("Nombre");
             lblDescripcion.Text = Idioma.Texto("Descripcion");
-            lblIngredientes.Text = Idioma.Texto("Ingredientes");
+            lblIngredientes.Text = "Receta";
             lblPopularidad.Text = Idioma.Texto("Popularidad");
             lblCategoria.Text = Idioma.Texto("Categoria");
             lblRegion.Text = Idioma.Texto("Region");
@@ -231,7 +231,6 @@ namespace CapaVistaUsuario.Ventas
             lblTipoEvento.Text = Idioma.Texto("TipoEvento");
             lblPrecio.Text = Idioma.Texto("Precio");
             lblTiempo.Text = Idioma.Texto("Tiempo");
-            lblStock.Text = Idioma.Texto("Stock");
             btnAgregar.Text = Idioma.Texto("Btn_Agregar");
             btnModificar.Text = Idioma.Texto("Btn_Modificar");
             btnGuardar.Text = Idioma.Texto("Btn_Guardar");
@@ -252,7 +251,13 @@ namespace CapaVistaUsuario.Ventas
             cmbTemporada.SelectedIndex = -1;
         }
 
-        private void EstablecerPopularidad(int valor)\n        {\n            popularidadSeleccionada = valor;\n            for (int i = 0; i < estrellas.Length; i++) estrellas[i].Text = i < valor ? "★" : "☆";\n        }\n\n        private void MostrarMenu()
+        private void EstablecerPopularidad(int valor)
+        {
+            popularidadSeleccionada = valor;
+            for (int i = 0; i < estrellas.Length; i++) estrellas[i].Text = i < valor ? "★" : "☆";
+        }
+
+        private void MostrarMenu()
         {
             dgvMenu.DataSource = Men.MostrarMenu();
         }
@@ -261,8 +266,8 @@ namespace CapaVistaUsuario.Ventas
         private bool DatosValidos()
         {
             // Opcionales: Popularidad, Region, Temporada y Tipo de evento.
-            if (!obligatorios.Validar(txtNombre, txtDescripcion, txtIngredientes, txtCategoria,
-                txtPrecio, txtTiempo, cmbStock))
+            if (!obligatorios.Validar(txtNombre, txtDescripcion, cmbReceta, txtCategoria,
+                txtPrecio, txtTiempo))
             {
                 return false;
             }
@@ -294,8 +299,8 @@ namespace CapaVistaUsuario.Ventas
             Men.IdReceta = cmbReceta.SelectedValue == null ? 0 : Convert.ToInt32(cmbReceta.SelectedValue);
             Men.Precio = Convert.ToDecimal(txtPrecio.Text.Trim());
             Men.Region = txtRegion.Text.Trim();
-            Men.Temporada = txtTemporada.Text.Trim();
-            Men.Popularidad = txtPopularidad.Text.Trim();
+            Men.Temporada = Convert.ToString(cmbTemporada.SelectedItem ?? "");
+            Men.Popularidad = popularidadSeleccionada;
             Men.TiempoPreparacion = Convert.ToInt32(txtTiempo.Text.Trim());
             Men.TipoEvento = txtTipoEvento.Text.Trim();
 
@@ -307,7 +312,9 @@ namespace CapaVistaUsuario.Ventas
         {
             CV_Utiles.DesbloquearControles(this);
             CV_Utiles.LimpiarControles(this);
-            cmbReceta.SelectedIndex = -1;\n            cmbTemporada.SelectedIndex = -1;\n            EstablecerPopularidad(0);
+            cmbReceta.SelectedIndex = -1;
+            cmbTemporada.SelectedIndex = -1;
+            EstablecerPopularidad(0);
             txtPrecio.Text = "0";
             txtTiempo.Text = "0";
             lblID.Text = "0";
@@ -419,17 +426,15 @@ namespace CapaVistaUsuario.Ventas
             txtNombre.Text = f.Cells["Nombre"].Value.ToString();
             txtDescripcion.Text = f.Cells["Descripcion"].Value.ToString();
             txtCategoria.Text = f.Cells["Categoria"].Value.ToString();
-            if (f.Cells["IdReceta"].Value != DBNull.Value && f.Cells["IdReceta"].Value != null) cmbReceta.SelectedValue = Convert.ToInt32(f.Cells["IdReceta"].Value);\n            else cmbReceta.SelectedIndex = -1;
+            if (f.Cells["IdReceta"].Value != DBNull.Value && f.Cells["IdReceta"].Value != null) cmbReceta.SelectedValue = Convert.ToInt32(f.Cells["IdReceta"].Value);
+            else cmbReceta.SelectedIndex = -1;
             txtPrecio.Text = f.Cells["Precio"].Value.ToString();
             txtRegion.Text = f.Cells["Region"].Value.ToString();
-            txtTemporada.Text = f.Cells["Temporada"].Value.ToString();
-            txtPopularidad.Text = f.Cells["Popularidad"].Value.ToString();
+            cmbTemporada.SelectedItem = Convert.ToString(f.Cells["Temporada"].Value);
+            EstablecerPopularidad(f.Cells["Popularidad"].Value == DBNull.Value ? 0 : Convert.ToInt32(f.Cells["Popularidad"].Value));
             txtTiempo.Text = f.Cells["TiempoPreparacion"].Value.ToString();
             txtTipoEvento.Text = f.Cells["TipoEvento"].Value.ToString();
-            if (f.Cells["IdStock"].Value != DBNull.Value && f.Cells["IdStock"].Value != null)
-            {
-                cmbStock.SelectedValue = Convert.ToInt32(f.Cells["IdStock"].Value);
-            }
+
         }
     }
 }
