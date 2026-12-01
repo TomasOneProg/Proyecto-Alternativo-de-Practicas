@@ -87,6 +87,7 @@ namespace CapaVistaUsuario.Ventas
                     Idioma.Texto("Menu_Titulo"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                 MostrarMenu();
                 CV_Utiles.LimpiarControles(this);
+                EstablecerPopularidad(0);
                 lblID.Text = "0";
             }
             catch (Exception ex)
