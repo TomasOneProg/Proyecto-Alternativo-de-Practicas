@@ -60,7 +60,7 @@ namespace CapaAccesoDatos.Ventas
             System.Func<string, string> t = v => (v ?? "").Trim().Replace("'", "''").Replace("[", "[[]").Replace("%", "[%]");
             string sSql =
                 "SELECT m.IdMenu, m.Nombre, ISNULL(m.Categoria, N'') AS Categoria, ISNULL(m.Region, N'') AS Region, " +
-                "ISNULL(m.Temporada, N'') AS Temporada, ISNULL(m.Popularidad, N'') AS Popularidad, ISNULL(m.TipoEvento, N'') AS TipoEvento, " +
+                "ISNULL(m.Temporada, N'') AS Temporada, ISNULL(CONVERT(NVARCHAR(1), m.Popularidad), N'') AS Popularidad, ISNULL(m.TipoEvento, N'') AS TipoEvento, " +
                 "m.Precio, m.TiempoPreparacion AS Tiempo, m.Disponible, " +
                 "ISNULL((SELECT STRING_AGG(CAST(p.Nombre AS NVARCHAR(MAX)), N', ') WITHIN GROUP (ORDER BY r.EsPrincipal DESC, p.Nombre) " +
                 "FROM RecetaIngrediente r INNER JOIN Producto p ON p.IdProducto = r.IdProducto WHERE r.IdMenu = m.IdMenu), N'') AS Ingredientes " +
