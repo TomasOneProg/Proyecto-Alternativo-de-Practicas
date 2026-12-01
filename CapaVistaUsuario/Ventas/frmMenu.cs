@@ -180,11 +180,6 @@ namespace CapaVistaUsuario.Ventas
         // Abre el catalogo centralizado de recetas.
         private void btnReceta_Click(object sender, EventArgs e)
         {
-            if (Convert.ToInt32(lblID.Text) == 0)
-            {
-                MessageBox.Show(Idioma.Texto("Msg_SeleccioneRegistro"));
-                return;
-            }
             using (frmControlrecetas receta = new frmControlrecetas())
             {
                 CV_Escalado.Ampliar(receta);
