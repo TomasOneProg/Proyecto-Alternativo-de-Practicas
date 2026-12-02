@@ -13,12 +13,9 @@ namespace CapaAccesoDatos.Ventas
     {
         public DataTable Listar()
         {
-            string sql = "SELECT IdReceta, Nombre, " +
-                string.Join(" + ", Enumerable.Range(1, 30).Select(i => "CASE WHEN Ingrediente" + i + " IS NOT NULL THEN 1 ELSE 0 END")) +
-                " AS CantidadIngredientes FROM dbo.Recetas ORDER BY Nombre";
-            return new clsEjecutarComando().Ejecutar(sql);
+            return new clsEjecutarComando().Ejecutar(
+                "SELECT IdReceta, Nombre, CantidadIngredientes FROM dbo.Recetas ORDER BY Nombre");
         }
-
 
         public DataTable Detalle(int idReceta)
         {
@@ -45,8 +42,8 @@ namespace CapaAccesoDatos.Ventas
 
         public void Insertar(string nombre, IList<int> ingredientes, IList<string> unidades, IList<decimal> cantidades)
         {
-            StringBuilder columnas = new StringBuilder("Nombre");
-            StringBuilder valores = new StringBuilder("N'" + nombre.Replace("'", "''") + "'");
+            StringBuilder columnas = new StringBuilder("Nombre, CantidadIngredientes");
+            StringBuilder valores = new StringBuilder("N'" + nombre.Replace("'", "''") + "', " + ingredientes.Count);
             for (int i = 1; i <= 30; i++)
             {
                 columnas.Append(", Ingrediente").Append(i)
