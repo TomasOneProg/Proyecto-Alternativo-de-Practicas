@@ -19,6 +19,24 @@ namespace CapaAccesoDatos.Ventas
             return new clsEjecutarComando().Ejecutar(sql);
         }
 
+
+        public DataTable Detalle(int idReceta)
+        {
+            StringBuilder sql = new StringBuilder();
+            for (int i = 1; i <= 30; i++)
+            {
+                if (i > 1) sql.Append(" UNION ALL ");
+                sql.Append("SELECT ").Append(i).Append(" AS Numero, p.Nombre AS Producto, ")
+                    .Append("r.[Tipo Unidad de ").Append(i).Append("] AS Unidad, ")
+                    .Append("r.[Cantidad Requerida ").Append(i).Append("] AS Cantidad ")
+                    .Append("FROM dbo.Recetas r LEFT JOIN dbo.Producto p ON p.IdProducto = r.Ingrediente").Append(i)
+                    .Append(" WHERE r.IdReceta = ").Append(idReceta)
+                    .Append(" AND r.Ingrediente").Append(i).Append(" IS NOT NULL");
+            }
+            sql.Append(" ORDER BY Numero");
+            return new clsEjecutarComando().Ejecutar(sql.ToString());
+        }
+
         public DataTable ProductosDisponibles()
         {
             return new clsEjecutarComando().Ejecutar(
