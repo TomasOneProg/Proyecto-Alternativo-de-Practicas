@@ -69,7 +69,7 @@ namespace CapaVistaUsuario.Ventas
             dgvRecetas.Name = "dgvRecetas";
             dgvRecetas.Location = new Point(690, 18);
             dgvRecetas.Size = new Size(470, 245);
-            dgvRecetas.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvRecetas.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             dgvRecetas.ReadOnly = true;
             dgvRecetas.AllowUserToAddRows = false;
             dgvRecetas.AllowUserToDeleteRows = false;
