@@ -19,6 +19,7 @@ namespace CapaVistaUsuario.Ventas
         private readonly TextBox[] txtCantidades = new TextBox[30];
         private readonly Label[] lblIngredientes = new Label[30];
         private readonly DataGridView dgvRecetas = new DataGridView();
+        private readonly DataGridView dgvDetalle = new DataGridView();
         private readonly Button btnGuardar = new Button();
         private readonly Button btnAgregar = new Button();
         private readonly Button btnEliminar = new Button();
@@ -67,7 +68,7 @@ namespace CapaVistaUsuario.Ventas
 
             dgvRecetas.Name = "dgvRecetas";
             dgvRecetas.Location = new Point(690, 18);
-            dgvRecetas.Size = new Size(470, 640);
+            dgvRecetas.Size = new Size(570, 245);
             dgvRecetas.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvRecetas.ReadOnly = true;
             dgvRecetas.AllowUserToAddRows = false;
@@ -76,6 +77,20 @@ namespace CapaVistaUsuario.Ventas
             dgvRecetas.RowHeadersVisible = false;
             dgvRecetas.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvRecetas.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvRecetas.SelectionChanged += (s, e) => CargarDetalleSeleccionado();
+
+            Label lblDetalle = new Label { Text = "Ingredientes de la receta seleccionada", AutoSize = true, Location = new Point(690, 275) };
+            dgvDetalle.Name = "dgvDetalleIngredientes";
+            dgvDetalle.Location = new Point(690, 298);
+            dgvDetalle.Size = new Size(570, 360);
+            dgvDetalle.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvDetalle.ReadOnly = true;
+            dgvDetalle.AllowUserToAddRows = false;
+            dgvDetalle.AllowUserToDeleteRows = false;
+            dgvDetalle.MultiSelect = false;
+            dgvDetalle.RowHeadersVisible = false;
+            dgvDetalle.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvDetalle.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
 
             btnGuardar.Name = "btnGuardarRecetaNueva";
             btnGuardar.Text = "Guardar Receta Nueva";
@@ -96,7 +111,7 @@ namespace CapaVistaUsuario.Ventas
             btnEliminar.Click += (s, e) => EliminarReceta();
 
             Controls.AddRange(new Control[] { lblNombre, txtNombre, lblCantidad, cmbCantidadIngredientes,
-                pnlIngredientes, dgvRecetas, btnGuardar, btnAgregar, btnEliminar });
+                pnlIngredientes, dgvRecetas, lblDetalle, dgvDetalle, btnGuardar, btnAgregar, btnEliminar });
 
             CargarProductos();
             CargarRecetas();
@@ -147,6 +162,32 @@ namespace CapaVistaUsuario.Ventas
             if (dgvRecetas.Columns.Contains("IdReceta")) dgvRecetas.Columns["IdReceta"].HeaderText = "ID";
             if (dgvRecetas.Columns.Contains("Nombre")) dgvRecetas.Columns["Nombre"].HeaderText = "Receta";
             if (dgvRecetas.Columns.Contains("CantidadIngredientes")) dgvRecetas.Columns["CantidadIngredientes"].HeaderText = "Ingredientes";
+            CargarDetalleSeleccionado();
+        }
+
+
+        private void CargarDetalleSeleccionado()
+        {
+            if (dgvRecetas.CurrentRow == null || !dgvRecetas.Columns.Contains("IdReceta"))
+            {
+                dgvDetalle.DataSource = null;
+                return;
+            }
+            try
+            {
+                int id = Convert.ToInt32(dgvRecetas.CurrentRow.Cells["IdReceta"].Value);
+                dgvDetalle.DataSource = recetas.Detalle(id);
+                if (dgvDetalle.Columns.Contains("Numero")) dgvDetalle.Columns["Numero"].HeaderText = "N°";
+                if (dgvDetalle.Columns.Contains("Producto")) dgvDetalle.Columns["Producto"].HeaderText = "Ingrediente";
+                if (dgvDetalle.Columns.Contains("Unidad")) dgvDetalle.Columns["Unidad"].HeaderText = "Tipo de unidad";
+                if (dgvDetalle.Columns.Contains("Cantidad")) dgvDetalle.Columns["Cantidad"].HeaderText = "Cantidad requerida";
+            }
+            catch (Exception ex)
+            {
+                dgvDetalle.DataSource = null;
+                MessageBox.Show("No se pudieron cargar los detalles. Verifique que se haya aplicado la migración 006_recetas_unidades_y_menu.sql. " + ex.Message,
+                    Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
         private void GuardarReceta()
