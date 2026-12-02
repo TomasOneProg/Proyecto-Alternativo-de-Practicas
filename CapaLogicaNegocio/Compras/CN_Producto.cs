@@ -18,7 +18,6 @@ namespace CapaLogicaNegocio.Compras
         public string Categoria { get; set; }
         public string Medida { get; set; }
         public int IdProveedor { get; set; }
-        public int CantidadInicial { get; set; }
         #endregion
 
         #region METODOS
@@ -38,10 +37,6 @@ namespace CapaLogicaNegocio.Compras
                 {
                     throw new InvalidOperationException(Idioma.Texto("Msg_CaracteresInvalidos"));
                 }
-            }
-            if (CantidadInicial < 0)
-            {
-                throw new InvalidOperationException(Idioma.Texto("Msg_CantidadInvalida"));
             }
             PasarDatos();
             if (producto.Duplicado())
@@ -80,7 +75,6 @@ namespace CapaLogicaNegocio.Compras
             producto.Categoria = Categoria;
             producto.Medida = Medida;
             producto.IdProveedor = IdProveedor;
-            producto.CantidadInicial = CantidadInicial;
         }
         #endregion
     }

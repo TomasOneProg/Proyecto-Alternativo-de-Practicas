@@ -17,8 +17,7 @@ namespace CapaVistaUsuario
 {
     public partial class frmPrincipal : Form
     {
-        // Entradas de menu del alcance: Elaboracion (cocina) y Copia de respaldo (backup).
-        private readonly ToolStripMenuItem elaboracionToolStripMenuItem = new ToolStripMenuItem { Name = "elaboracionToolStripMenuItem" };
+        // Entrada de menu para copia de respaldo.
         private readonly ToolStripMenuItem backupToolStripMenuItem = new ToolStripMenuItem { Name = "backupToolStripMenuItem" };
         private readonly ToolStripMenuItem cajaToolStripMenuItem = new ToolStripMenuItem { Name = "cajaToolStripMenuItem" };
         private readonly ToolStripMenuItem recetasToolStripMenuItem = new ToolStripMenuItem { Name = "recetasToolStripMenuItem" };
@@ -75,9 +74,7 @@ namespace CapaVistaUsuario
             tmrSesion.Start();
             FormClosed += frmPrincipal_FormClosed;
 
-            elaboracionToolStripMenuItem.Click += elaboracionToolStripMenuItem_Click;
             backupToolStripMenuItem.Click += backupToolStripMenuItem_Click;
-            facturacionToolStripMenuItem.DropDownItems.Add(elaboracionToolStripMenuItem);
             cajaToolStripMenuItem.Click += cajaToolStripMenuItem_Click;
             recetasToolStripMenuItem.Click += recetasToolStripMenuItem_Click;
             facturacionToolStripMenuItem.DropDownItems.Add(cajaToolStripMenuItem);
@@ -188,13 +185,6 @@ namespace CapaVistaUsuario
             ventanas.Abrir(fAux);
         }
 
-        private void elaboracionToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            if (!VerificarPermiso(PermisosSistema.Elaboracion)) return;
-            Ventas.frmElaboracion fAux = new Ventas.frmElaboracion();
-            ventanas.Abrir(fAux);
-        }
-
         // Copia de respaldo de la base de datos (solo quien administra el sistema).
         private void backupToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -247,10 +237,9 @@ namespace CapaVistaUsuario
             stockComprasToolStripMenuItem.Visible = admin || PermisosSistema.Tiene(PermisosSistema.Stock);
 
             facturacionToolStripMenuItem.Visible = admin || PermisosSistema.TieneAlguno(
-                PermisosSistema.Menu, PermisosSistema.Pedidos, PermisosSistema.Elaboracion, PermisosSistema.Caja);
+                PermisosSistema.Menu, PermisosSistema.Pedidos, PermisosSistema.Caja);
             menuToolStripMenuItem.Visible = admin || PermisosSistema.Tiene(PermisosSistema.Menu);
             pedidosToolStripMenuItem.Visible = admin || PermisosSistema.Tiene(PermisosSistema.Pedidos);
-            elaboracionToolStripMenuItem.Visible = admin || PermisosSistema.Tiene(PermisosSistema.Elaboracion);
             cajaToolStripMenuItem.Visible = admin || PermisosSistema.Tiene(PermisosSistema.Caja);
             recetasToolStripMenuItem.Visible = admin || PermisosSistema.Tiene(PermisosSistema.Menu);
 
@@ -325,7 +314,6 @@ namespace CapaVistaUsuario
             facturacionToolStripMenuItem.Text = Idioma.Texto("Ventas");
             menuToolStripMenuItem.Text = Idioma.Texto("Menu");
             pedidosToolStripMenuItem.Text = Idioma.Texto("Pedidos");
-            elaboracionToolStripMenuItem.Text = Idioma.Texto("Elaboracion");
             cajaToolStripMenuItem.Text = Idioma.Texto("Caja_Titulo");
             ayudaToolStripMenuItem.Text = Idioma.Texto("Ayuda_Titulo");
             recetasToolStripMenuItem.Text = "Recetas";

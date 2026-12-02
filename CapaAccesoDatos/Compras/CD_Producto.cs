@@ -13,7 +13,6 @@ namespace CapaAccesoDatos.Compras
         public string Categoria { get; set; }
         public string Medida { get; set; }
         public int IdProveedor { get; set; }
-        public int CantidadInicial { get; set; }
         #endregion
 
         #region METODOS
@@ -33,26 +32,11 @@ namespace CapaAccesoDatos.Compras
             return new clsEjecutarComando().Ejecutar(sSql).Rows.Count > 0;
         }
 
-        // Con cantidad inicial se crea, en la misma transaccion, el primer lote de stock del producto.
         public void InsertarProducto()
         {
-            string sSql = "SET XACT_ABORT ON; BEGIN TRAN; " +
-                "INSERT INTO Producto (Nombre, Descripcion, Marca, Categoria, Medida, IdProveedor, CantidadInicial) VALUES (" +
+            string sSql = "INSERT INTO Producto (Nombre, Descripcion, Marca, Categoria, Medida, IdProveedor) VALUES (" +
                 "N'" + T(Nombre) + "',N'" + T(Descripcion) + "',N'" + T(Marca) + "',N'" + T(Categoria) + "',N'" +
-                T(Medida) + "'," + IdProveedor + "," + CantidadInicial + "); " +
-                "DECLARE @id INT = SCOPE_IDENTITY(); ";
-            if (CantidadInicial > 0)
-            {
-                sSql +=
-                    "DECLARE @lote NVARCHAR(50) = N'INI-' + CAST(@id AS NVARCHAR(10)); " +
-                    "INSERT INTO Stock (IdProducto, NumeroLote, Cantidad, FechaVencimiento, Precio, StockMinimo, StockMaximo, IdProveedor) " +
-                    "VALUES (@id, @lote, " + CantidadInicial + ", NULL, 0, 0, 0, " + IdProveedor + "); " +
-                    "DECLARE @st INT = SCOPE_IDENTITY(); " +
-                    "INSERT INTO MovimientoStock (Tipo, IdStock, IdProducto, NumeroLote, Cantidad, CantidadResultante, IdUsuario, Detalle) " +
-                    "VALUES (N'Ingreso', @st, @id, @lote, " + CantidadInicial + ", " + CantidadInicial + ", " +
-                    CapaComun.UserCache.IdUsuario + ", N'Cantidad inicial del producto'); ";
-            }
-            sSql += "COMMIT;";
+                T(Medida) + "'," + IdProveedor + ")";
             new clsEjecutarComando().EjecucionDirecta(sSql);
         }
 
