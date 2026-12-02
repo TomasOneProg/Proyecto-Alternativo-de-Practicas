@@ -68,7 +68,7 @@ namespace CapaVistaUsuario.Ventas
 
             dgvRecetas.Name = "dgvRecetas";
             dgvRecetas.Location = new Point(690, 18);
-            dgvRecetas.Size = new Size(570, 245);
+            dgvRecetas.Size = new Size(470, 245);
             dgvRecetas.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvRecetas.ReadOnly = true;
             dgvRecetas.AllowUserToAddRows = false;
@@ -82,7 +82,7 @@ namespace CapaVistaUsuario.Ventas
             Label lblDetalle = new Label { Text = "Ingredientes de la receta seleccionada", AutoSize = true, Location = new Point(690, 275) };
             dgvDetalle.Name = "dgvDetalleIngredientes";
             dgvDetalle.Location = new Point(690, 298);
-            dgvDetalle.Size = new Size(570, 360);
+            dgvDetalle.Size = new Size(470, 360);
             dgvDetalle.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvDetalle.ReadOnly = true;
             dgvDetalle.AllowUserToAddRows = false;
