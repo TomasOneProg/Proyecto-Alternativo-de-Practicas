@@ -50,7 +50,7 @@ namespace CapaVistaUsuario.Ventas
             cmbCantidadIngredientes.SelectedIndexChanged += (s, e) => ActualizarIngredientes();
 
             Label lblColumnaIngrediente = new Label { Text = "Ingrediente", AutoSize = true, Font = new Font(Font, FontStyle.Bold), Location = new Point(130, 96) };
-            Label lblColumnaUnidad = new Label { Text = "Tipo de unidad", AutoSize = true, Font = new Font(Font, FontStyle.Bold), Location = new Point(395, 96) };
+            Label lblColumnaUnidad = new Label { Text = "Tipo de cantidad", AutoSize = true, Font = new Font(Font, FontStyle.Bold), Location = new Point(395, 96) };
             Label lblColumnaCantidad = new Label { Text = "Cantidad requerida", AutoSize = true, Font = new Font(Font, FontStyle.Bold), Location = new Point(500, 96) };
             Label lblAyuda = new Label { Text = "Al elegir la cantidad, aparecerá una fila por cada ingrediente.", AutoSize = true, ForeColor = Color.DimGray, Location = new Point(18, 82) };
 
@@ -184,13 +184,13 @@ namespace CapaVistaUsuario.Ventas
                 dgvDetalle.DataSource = recetas.Detalle(id);
                 if (dgvDetalle.Columns.Contains("Numero")) dgvDetalle.Columns["Numero"].HeaderText = "N°";
                 if (dgvDetalle.Columns.Contains("Producto")) dgvDetalle.Columns["Producto"].HeaderText = "Ingrediente";
-                if (dgvDetalle.Columns.Contains("Unidad")) dgvDetalle.Columns["Unidad"].HeaderText = "Tipo de unidad";
+                if (dgvDetalle.Columns.Contains("Unidad")) dgvDetalle.Columns["Unidad"].HeaderText = "Tipo de cantidad";
                 if (dgvDetalle.Columns.Contains("Cantidad")) dgvDetalle.Columns["Cantidad"].HeaderText = "Cantidad requerida";
             }
             catch (Exception ex)
             {
                 dgvDetalle.DataSource = null;
-                MessageBox.Show("No se pudieron cargar los detalles. Verifique que se haya aplicado la migración 006_recetas_unidades_y_menu.sql. " + ex.Message,
+                MessageBox.Show("No se pudieron cargar los detalles. Verifique que se hayan aplicado las migraciones 006 y 007. " + ex.Message,
                     Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
