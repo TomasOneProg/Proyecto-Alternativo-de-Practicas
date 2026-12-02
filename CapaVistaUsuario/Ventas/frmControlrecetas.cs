@@ -59,15 +59,58 @@ namespace CapaVistaUsuario.Ventas
             pnlIngredientes.AutoScroll = true;
             for (int i = 0; i < 30; i++)
             {
+                int indice = i;
                 int y = 8 + i * 36;
-                lblIngredientes[i] = new Label { Text = "Ingrediente " + (i + 1) + ":", AutoSize = true, Location = new Point(4, y + 4) };
-                cmbIngredientes[i] = new ComboBox { Name = "Ingredientes" + (i + 1), DropDownStyle = ComboBoxStyle.DropDownList,
-                    Location = new Point(112, y), Size = new Size(260, 24), Visible = false, Enabled = false };
-                cmbUnidades[i] = new ComboBox { Name = "TipoUnidad" + (i + 1), DropDownStyle = ComboBoxStyle.DropDownList,
-                    Location = new Point(380, y), Size = new Size(110, 24), Visible = false, Enabled = false };
+
+                lblIngredientes[i] = new Label
+                {
+                    Text = "Ingrediente " + (i + 1) + ":",
+                    AutoSize = true,
+                    Location = new Point(4, y + 4)
+                };
+
+                cmbIngredientes[i] = new ComboBox
+                {
+                    Name = "Ingredientes" + (i + 1),
+                    DropDownStyle = ComboBoxStyle.DropDownList,
+                    Location = new Point(112, y),
+                    Size = new Size(260, 24),
+                    Visible = false,
+                    Enabled = false
+                };
+
+                cmbIngredientes[i].SelectedIndexChanged += (s, e) =>
+                    AsignarUnidadProducto(indice);
+
+                cmbUnidades[i] = new ComboBox
+                {
+                    Name = "TipoUnidad" + (i + 1),
+                    DropDownStyle = ComboBoxStyle.DropDownList,
+                    Location = new Point(380, y),
+                    Size = new Size(110, 24),
+                    Visible = false,
+                    Enabled = false
+                };
+
                 cmbUnidades[i].Items.AddRange(Unidades);
-                txtCantidades[i] = new TextBox { Name = "CantidadRequerida" + (i + 1), Location = new Point(500, y), Size = new Size(100, 24), Visible = false, Enabled = false };
-                pnlIngredientes.Controls.AddRange(new Control[] { lblIngredientes[i], cmbIngredientes[i], cmbUnidades[i], txtCantidades[i] });
+
+                txtCantidades[i] = new TextBox
+                {
+                    Name = "CantidadRequerida" + (i + 1),
+                    Location = new Point(500, y),
+                    Size = new Size(100, 24),
+                    Visible = false,
+                    Enabled = false
+                };
+
+                pnlIngredientes.Controls.AddRange(new Control[]
+                {
+                    lblIngredientes[i],
+                    cmbIngredientes[i],
+                    cmbUnidades[i],
+                    txtCantidades[i]
+                });
+
                 lblIngredientes[i].Visible = false;
             }
 
@@ -127,13 +170,18 @@ namespace CapaVistaUsuario.Ventas
         {
             DataTable productos = recetas.ProductosDisponibles();
             DataTable opciones = productos.Copy();
+
             opciones.Columns.Add("Etiqueta", typeof(string));
+
             foreach (DataRow fila in opciones.Rows)
             {
                 string medida = Convert.ToString(fila["Medida"]);
-                fila["Etiqueta"] = string.IsNullOrWhiteSpace(medida) ? Convert.ToString(fila["Nombre"]) :
-                    Convert.ToString(fila["Nombre"]) + " (" + medida + ")";
+
+                fila["Etiqueta"] = string.IsNullOrWhiteSpace(medida)
+                    ? Convert.ToString(fila["Nombre"])
+                    : Convert.ToString(fila["Nombre"]) + " (" + medida + ")";
             }
+
             foreach (ComboBox combo in cmbIngredientes)
             {
                 combo.DataSource = opciones.Copy();
@@ -267,6 +315,44 @@ namespace CapaVistaUsuario.Ventas
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
             try { recetas.Eliminar(id); CargarRecetas(); }
             catch (Exception ex) { MessageBox.Show("No se pudo eliminar la receta: " + ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error); }
+        }
+
+        private void AsignarUnidadProducto(int indice)
+        {
+            if (cmbIngredientes[indice].SelectedIndex < 0 ||
+                cmbIngredientes[indice].SelectedItem == null)
+            {
+                cmbUnidades[indice].SelectedIndex = -1;
+                return;
+            }
+
+            DataRowView producto = cmbIngredientes[indice].SelectedItem as DataRowView;
+
+            if (producto == null || !producto.Row.Table.Columns.Contains("Medida"))
+            {
+                cmbUnidades[indice].SelectedIndex = -1;
+                return;
+            }
+
+            string medidaProducto = Convert.ToString(producto["Medida"]).Trim();
+
+            int indiceUnidad = -1;
+
+            for (int i = 0; i < cmbUnidades[indice].Items.Count; i++)
+            {
+                string unidadDisponible = Convert.ToString(cmbUnidades[indice].Items[i]);
+
+                if (string.Equals(
+                        unidadDisponible,
+                        medidaProducto,
+                        StringComparison.OrdinalIgnoreCase))
+                {
+                    indiceUnidad = i;
+                    break;
+                }
+            }
+
+            cmbUnidades[indice].SelectedIndex = indiceUnidad;
         }
     }
 }
