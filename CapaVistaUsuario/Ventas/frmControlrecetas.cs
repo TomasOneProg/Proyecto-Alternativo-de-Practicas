@@ -4,6 +4,7 @@ using System.Data;
 using System.Drawing;
 using System.Globalization;
 using System.Windows.Forms;
+using CapaComun;
 using CapaLogicaNegocio.Ventas;
 
 namespace CapaVistaUsuario.Ventas
@@ -13,6 +14,13 @@ namespace CapaVistaUsuario.Ventas
     {
         private readonly CN_ControlRecetas recetas = new CN_ControlRecetas();
         private readonly TextBox txtNombre = new TextBox();
+        private readonly Label lblNombre = new Label();
+        private readonly Label lblCantidad = new Label();
+        private readonly Label lblColumnaIngrediente = new Label();
+        private readonly Label lblColumnaUnidad = new Label();
+        private readonly Label lblColumnaCantidad = new Label();
+        private readonly Label lblAyuda = new Label();
+        private readonly Label lblDetalle = new Label();
         private readonly ComboBox cmbCantidadIngredientes = new ComboBox();
         private readonly ComboBox[] cmbIngredientes = new ComboBox[30];
         private readonly ComboBox[] cmbUnidades = new ComboBox[30];
@@ -29,19 +37,23 @@ namespace CapaVistaUsuario.Ventas
         public frmControlrecetas()
         {
             Name = "frmControlrecetas";
-            Text = "Control de recetas";
+            Text = T("Control de recetas", "Recipe management", "Controle de receitas");
             StartPosition = FormStartPosition.CenterScreen;
             MinimumSize = new Size(1050, 700);
             ClientSize = new Size(1180, 800);
             AutoScaleMode = AutoScaleMode.Font;
 
-            Label lblNombre = new Label { Text = "Nombre de la receta:", AutoSize = true, Location = new Point(18, 20) };
+            lblNombre.Text = T("Nombre de la receta:", "Recipe name:", "Nome da receita:");
+            lblNombre.AutoSize = true;
+            lblNombre.Location = new Point(18, 20);
             txtNombre.Name = "txtNombreReceta";
             txtNombre.Location = new Point(155, 16);
             txtNombre.Size = new Size(300, 24);
             txtNombre.MaxLength = 120;
 
-            Label lblCantidad = new Label { Text = "Cantidad de ingredientes:", AutoSize = true, Location = new Point(18, 56) };
+            lblCantidad.Text = T("Cantidad de ingredientes:", "Number of ingredients:", "Quantidade de ingredientes:");
+            lblCantidad.AutoSize = true;
+            lblCantidad.Location = new Point(18, 56);
             cmbCantidadIngredientes.Name = "cantidadingredientes";
             cmbCantidadIngredientes.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbCantidadIngredientes.Location = new Point(190, 52);
@@ -49,10 +61,22 @@ namespace CapaVistaUsuario.Ventas
             for (int i = 1; i <= 30; i++) cmbCantidadIngredientes.Items.Add(i);
             cmbCantidadIngredientes.SelectedIndexChanged += (s, e) => ActualizarIngredientes();
 
-            Label lblColumnaIngrediente = new Label { Text = "Ingrediente", AutoSize = true, Font = new Font(Font, FontStyle.Bold), Location = new Point(130, 96) };
-            Label lblColumnaUnidad = new Label { Text = "Tipo de cantidad", AutoSize = true, Font = new Font(Font, FontStyle.Bold), Location = new Point(395, 96) };
-            Label lblColumnaCantidad = new Label { Text = "Cantidad requerida", AutoSize = true, Font = new Font(Font, FontStyle.Bold), Location = new Point(500, 96) };
-            Label lblAyuda = new Label { Text = "Al elegir la cantidad, aparecerá una fila por cada ingrediente.", AutoSize = true, ForeColor = Color.DimGray, Location = new Point(18, 82) };
+            lblColumnaIngrediente.Text = T("Ingrediente", "Ingredient", "Ingrediente");
+            lblColumnaIngrediente.AutoSize = true;
+            lblColumnaIngrediente.Font = new Font(Font, FontStyle.Bold);
+            lblColumnaIngrediente.Location = new Point(130, 96);
+            lblColumnaUnidad.Text = T("Tipo de cantidad", "Unit type", "Tipo de unidade");
+            lblColumnaUnidad.AutoSize = true;
+            lblColumnaUnidad.Font = new Font(Font, FontStyle.Bold);
+            lblColumnaUnidad.Location = new Point(395, 96);
+            lblColumnaCantidad.Text = T("Cantidad requerida", "Required quantity", "Quantidade necessária");
+            lblColumnaCantidad.AutoSize = true;
+            lblColumnaCantidad.Font = new Font(Font, FontStyle.Bold);
+            lblColumnaCantidad.Location = new Point(500, 96);
+            lblAyuda.Text = T("Al elegir la cantidad, aparecerá una fila por cada ingrediente.", "A row will appear for each selected ingredient.", "Ao escolher a quantidade, aparecerá uma linha para cada ingrediente.");
+            lblAyuda.AutoSize = true;
+            lblAyuda.ForeColor = Color.DimGray;
+            lblAyuda.Location = new Point(18, 82);
 
             pnlIngredientes.Location = new Point(18, 120);
             pnlIngredientes.Size = new Size(650, 538);
@@ -64,7 +88,7 @@ namespace CapaVistaUsuario.Ventas
 
                 lblIngredientes[i] = new Label
                 {
-                    Text = "Ingrediente " + (i + 1) + ":",
+                    Text = T("Ingrediente ", "Ingredient ", "Ingrediente ") + (i + 1) + ":",
                     AutoSize = true,
                     Location = new Point(4, y + 4)
                 };
@@ -127,7 +151,9 @@ namespace CapaVistaUsuario.Ventas
             dgvRecetas.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvRecetas.SelectionChanged += (s, e) => CargarDetalleSeleccionado();
 
-            Label lblDetalle = new Label { Text = "Ingredientes de la receta seleccionada", AutoSize = true, Location = new Point(690, 275) };
+            lblDetalle.Text = T("Ingredientes de la receta seleccionada", "Ingredients in the selected recipe", "Ingredientes da receita selecionada");
+            lblDetalle.AutoSize = true;
+            lblDetalle.Location = new Point(690, 275);
             dgvDetalle.Name = "dgvDetalleIngredientes";
             dgvDetalle.Location = new Point(690, 298);
             dgvDetalle.Size = new Size(470, 360);
@@ -141,19 +167,19 @@ namespace CapaVistaUsuario.Ventas
             dgvDetalle.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
 
             btnGuardar.Name = "btnGuardarRecetaNueva";
-            btnGuardar.Text = "Guardar Receta Nueva";
+            btnGuardar.Text = T("Guardar Receta Nueva", "Save new recipe", "Salvar nova receita");
             btnGuardar.Location = new Point(18, 680);
             btnGuardar.Size = new Size(190, 34);
             btnGuardar.Click += (s, e) => GuardarReceta();
 
             btnAgregar.Name = "btnAgregar";
-            btnAgregar.Text = "Agregar";
+            btnAgregar.Text = T("Agregar", "Add", "Adicionar");
             btnAgregar.Location = new Point(690, 680);
             btnAgregar.Size = new Size(120, 34);
             btnAgregar.Click += (s, e) => LimpiarFormulario();
 
             btnEliminar.Name = "btnEliminar";
-            btnEliminar.Text = "Eliminar";
+            btnEliminar.Text = T("Eliminar", "Delete", "Excluir");
             btnEliminar.Location = new Point(820, 680);
             btnEliminar.Size = new Size(120, 34);
             btnEliminar.Click += (s, e) => EliminarReceta();
@@ -161,9 +187,41 @@ namespace CapaVistaUsuario.Ventas
             Controls.AddRange(new Control[] { lblNombre, txtNombre, lblCantidad, cmbCantidadIngredientes, lblAyuda, lblColumnaIngrediente, lblColumnaUnidad, lblColumnaCantidad,
                 pnlIngredientes, dgvRecetas, lblDetalle, dgvDetalle, btnGuardar, btnAgregar, btnEliminar });
 
+            Activated += (s, e) => AplicarIdioma();
+            AplicarIdioma();
             CargarProductos();
             CargarRecetas();
             ActualizarIngredientes();
+        }
+
+        private static string T(string es, string en, string pt)
+        {
+            return Idioma.Actual == Idioma.Ingles ? en :
+                Idioma.Actual == Idioma.Portugues ? pt : es;
+        }
+
+        private void AplicarIdioma()
+        {
+            Text = T("Control de recetas", "Recipe management", "Controle de receitas");
+            lblNombre.Text = T("Nombre de la receta:", "Recipe name:", "Nome da receita:");
+            lblCantidad.Text = T("Cantidad de ingredientes:", "Number of ingredients:", "Quantidade de ingredientes:");
+            lblColumnaIngrediente.Text = T("Ingrediente", "Ingredient", "Ingrediente");
+            lblColumnaUnidad.Text = T("Tipo de cantidad", "Unit type", "Tipo de unidade");
+            lblColumnaCantidad.Text = T("Cantidad requerida", "Required quantity", "Quantidade necessária");
+            lblAyuda.Text = T("Al elegir la cantidad, aparecerá una fila por cada ingrediente.", "A row will appear for each selected ingredient.", "Ao escolher a quantidade, aparecerá uma linha para cada ingrediente.");
+            lblDetalle.Text = T("Ingredientes de la receta seleccionada", "Ingredients in the selected recipe", "Ingredientes da receita selecionada");
+            btnGuardar.Text = T("Guardar Receta Nueva", "Save new recipe", "Salvar nova receita");
+            btnAgregar.Text = T("Agregar", "Add", "Adicionar");
+            btnEliminar.Text = T("Eliminar", "Delete", "Excluir");
+            for (int i = 0; i < lblIngredientes.Length; i++)
+                if (lblIngredientes[i] != null)
+                    lblIngredientes[i].Text = T("Ingrediente ", "Ingredient ", "Ingrediente ") + (i + 1) + ":";
+            if (dgvRecetas.Columns.Contains("Nombre")) dgvRecetas.Columns["Nombre"].HeaderText = T("Receta", "Recipe", "Receita");
+            if (dgvRecetas.Columns.Contains("CantidadIngredientes")) dgvRecetas.Columns["CantidadIngredientes"].HeaderText = T("Cantidad de ingredientes", "Number of ingredients", "Quantidade de ingredientes");
+            if (dgvDetalle.Columns.Contains("Numero")) dgvDetalle.Columns["Numero"].HeaderText = T("N°", "No.", "N.º");
+            if (dgvDetalle.Columns.Contains("Producto")) dgvDetalle.Columns["Producto"].HeaderText = T("Ingrediente", "Ingredient", "Ingrediente");
+            if (dgvDetalle.Columns.Contains("Unidad")) dgvDetalle.Columns["Unidad"].HeaderText = T("Tipo de cantidad", "Unit type", "Tipo de unidade");
+            if (dgvDetalle.Columns.Contains("Cantidad")) dgvDetalle.Columns["Cantidad"].HeaderText = T("Cantidad requerida", "Required quantity", "Quantidade necessária");
         }
 
         private void CargarProductos()
@@ -213,8 +271,8 @@ namespace CapaVistaUsuario.Ventas
         {
             dgvRecetas.DataSource = recetas.Listar();
             if (dgvRecetas.Columns.Contains("IdReceta")) dgvRecetas.Columns["IdReceta"].HeaderText = "ID";
-            if (dgvRecetas.Columns.Contains("Nombre")) dgvRecetas.Columns["Nombre"].HeaderText = "Receta";
-            if (dgvRecetas.Columns.Contains("CantidadIngredientes")) dgvRecetas.Columns["CantidadIngredientes"].HeaderText = "Cantidad de ingredientes";
+            if (dgvRecetas.Columns.Contains("Nombre")) dgvRecetas.Columns["Nombre"].HeaderText = T("Receta", "Recipe", "Receita");
+            if (dgvRecetas.Columns.Contains("CantidadIngredientes")) dgvRecetas.Columns["CantidadIngredientes"].HeaderText = T("Cantidad de ingredientes", "Number of ingredients", "Quantidade de ingredientes");
             CargarDetalleSeleccionado();
         }
 
@@ -235,17 +293,17 @@ namespace CapaVistaUsuario.Ventas
                 if (dgvDetalle.Columns.Contains("Numero"))
                     dgvDetalle.Columns["Numero"].HeaderText = "N°";
                 if (dgvDetalle.Columns.Contains("Producto"))
-                    dgvDetalle.Columns["Producto"].HeaderText = "Ingrediente";
+                    dgvDetalle.Columns["Producto"].HeaderText = T("Ingrediente", "Ingredient", "Ingrediente");
                 if (dgvDetalle.Columns.Contains("Unidad"))
-                    dgvDetalle.Columns["Unidad"].HeaderText = "Tipo de cantidad";
+                    dgvDetalle.Columns["Unidad"].HeaderText = T("Tipo de cantidad", "Unit type", "Tipo de unidade");
                 if (dgvDetalle.Columns.Contains("Cantidad"))
-                    dgvDetalle.Columns["Cantidad"].HeaderText = "Cantidad requerida";
+                    dgvDetalle.Columns["Cantidad"].HeaderText = T("Cantidad requerida", "Required quantity", "Quantidade necessária");
             }
             catch (Exception ex)
             {
                 dgvDetalle.DataSource = null;
                 MessageBox.Show(
-                    "No se pudieron cargar los detalles. " + ex.Message,
+                    T("No se pudieron cargar los detalles. ", "Could not load the details. ", "Não foi possível carregar os detalhes. ") + ex.Message,
                     Text,
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
@@ -256,8 +314,8 @@ namespace CapaVistaUsuario.Ventas
         {
             try
             {
-                if (string.IsNullOrWhiteSpace(txtNombre.Text)) throw new InvalidOperationException("Escriba el nombre de la receta.");
-                if (cmbCantidadIngredientes.SelectedItem == null) throw new InvalidOperationException("Seleccione entre 1 y 30 ingredientes.");
+                if (string.IsNullOrWhiteSpace(txtNombre.Text)) throw new InvalidOperationException(T("Escriba el nombre de la receta.", "Enter the recipe name.", "Digite o nome da receita."));
+                if (cmbCantidadIngredientes.SelectedItem == null) throw new InvalidOperationException(T("Seleccione entre 1 y 30 ingredientes.", "Select between 1 and 30 ingredients.", "Selecione entre 1 e 30 ingredientes."));
                 int cantidad = Convert.ToInt32(cmbCantidadIngredientes.SelectedItem);
                 List<int> productos = new List<int>();
                 List<string> unidades = new List<string>();
@@ -265,19 +323,19 @@ namespace CapaVistaUsuario.Ventas
                 for (int i = 0; i < cantidad; i++)
                 {
                     if (cmbIngredientes[i].SelectedIndex < 0 || cmbIngredientes[i].SelectedValue == null)
-                        throw new InvalidOperationException("Seleccione el producto del ingrediente " + (i + 1) + ".");
+                        throw new InvalidOperationException(T("Seleccione el producto del ingrediente ", "Select the product for ingredient ", "Selecione o produto do ingrediente ") + (i + 1) + ".");
                     if (cmbUnidades[i].SelectedIndex < 0)
-                        throw new InvalidOperationException("Seleccione el tipo de unidad del ingrediente " + (i + 1) + ".");
+                        throw new InvalidOperationException(T("Seleccione el tipo de unidad del ingrediente ", "Select the unit type for ingredient ", "Selecione o tipo de unidade do ingrediente ") + (i + 1) + ".");
                     decimal valor;
                     if (!decimal.TryParse(txtCantidades[i].Text.Trim().Replace(',', '.'), NumberStyles.Number,
                         CultureInfo.InvariantCulture, out valor) || valor <= 0)
-                        throw new InvalidOperationException("Ingrese una cantidad mayor que cero para el ingrediente " + (i + 1) + ".");
+                        throw new InvalidOperationException(T("Ingrese una cantidad mayor que cero para el ingrediente ", "Enter a quantity greater than zero for ingredient ", "Digite uma quantidade maior que zero para o ingrediente ") + (i + 1) + ".");
                     productos.Add(Convert.ToInt32(cmbIngredientes[i].SelectedValue));
                     unidades.Add(Convert.ToString(cmbUnidades[i].SelectedItem));
                     cantidades.Add(valor);
                 }
                 recetas.Insertar(txtNombre.Text, productos, unidades, cantidades);
-                MessageBox.Show("La receta se guardó correctamente.", Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(T("La receta se guardó correctamente.", "The recipe was saved successfully.", "A receita foi salva com sucesso."), Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
                 LimpiarFormulario();
                 CargarRecetas();
             }
@@ -287,7 +345,7 @@ namespace CapaVistaUsuario.Ventas
             }
             catch (Exception ex)
             {
-                MessageBox.Show("No se pudo guardar la receta: " + ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(T("No se pudo guardar la receta: ", "Could not save the recipe: ", "Não foi possível salvar a receita: ") + ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -306,15 +364,15 @@ namespace CapaVistaUsuario.Ventas
         {
             if (dgvRecetas.CurrentRow == null)
             {
-                MessageBox.Show("Seleccione una receta para eliminar.", Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(T("Seleccione una receta para eliminar.", "Select a recipe to delete.", "Selecione uma receita para excluir."), Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
             int id = Convert.ToInt32(dgvRecetas.CurrentRow.Cells["IdReceta"].Value);
             string nombre = Convert.ToString(dgvRecetas.CurrentRow.Cells["Nombre"].Value);
-            if (MessageBox.Show("¿Desea eliminar la receta \"" + nombre + "\"?", Text,
+            if (MessageBox.Show(T("¿Desea eliminar la receta \"", "Do you want to delete the recipe \"", "Deseja excluir a receita \"") + nombre + "\"?", Text,
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
             try { recetas.Eliminar(id); CargarRecetas(); }
-            catch (Exception ex) { MessageBox.Show("No se pudo eliminar la receta: " + ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error); }
+            catch (Exception ex) { MessageBox.Show(T("No se pudo eliminar la receta: ", "Could not delete the recipe: ", "Não foi possível excluir a receita: ") + ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error); }
         }
 
         private void AsignarUnidadProducto(int indice)

@@ -15,7 +15,6 @@ namespace CapaVistaUsuario.Ventas
         private Button btnReceta;
         private Button btnDisponibilidad;
         private Button btnPrecios;
-        private Button btnBuscarReceta;
         private readonly CN_ControlRecetas catalogoRecetas = new CN_ControlRecetas();
         private readonly Button[] estrellas = new Button[5];
         private int popularidadSeleccionada = 0;
@@ -38,17 +37,15 @@ namespace CapaVistaUsuario.Ventas
             btnReceta.Click += btnReceta_Click;
             Controls.Add(btnReceta);
 
-            // Fila extra: disponibilidad del platillo, ajuste masivo de precios y busqueda de recetas.
+            // Fila extra para disponibilidad del platillo y ajuste masivo de precios.
             const int extra = 40;
             ClientSize = new System.Drawing.Size(ClientSize.Width, ClientSize.Height + extra);
             pnlBotones.Top += extra;
             btnDisponibilidad = new Button { Name = "btnDisponibilidad", Location = new System.Drawing.Point(120, 340), Size = new System.Drawing.Size(210, 26) };
             btnPrecios = new Button { Name = "btnActualizarPrecios", Location = new System.Drawing.Point(340, 340), Size = new System.Drawing.Size(190, 26) };
-            btnBuscarReceta = new Button { Name = "btnBuscarReceta", Location = new System.Drawing.Point(540, 340), Size = new System.Drawing.Size(140, 26) };
             btnDisponibilidad.Click += btnDisponibilidad_Click;
             btnPrecios.Click += btnPrecios_Click;
-            btnBuscarReceta.Click += btnBuscarReceta_Click;
-            Controls.AddRange(new Control[] { btnDisponibilidad, btnPrecios, btnBuscarReceta });
+            Controls.AddRange(new Control[] { btnDisponibilidad, btnPrecios });
             dgvMenu.RowPrePaint += dgvMenu_RowPrePaint;
         }
 
@@ -169,15 +166,6 @@ namespace CapaVistaUsuario.Ventas
             }
         }
 
-        private void btnBuscarReceta_Click(object sender, EventArgs e)
-        {
-            using (frmBuscarReceta f = new frmBuscarReceta())
-            {
-                CV_Escalado.Ampliar(f);
-                f.ShowDialog(this);
-            }
-        }
-
         // Abre el catalogo centralizado de recetas.
         private void btnReceta_Click(object sender, EventArgs e)
         {
@@ -200,7 +188,6 @@ namespace CapaVistaUsuario.Ventas
             btnReceta.Text = "Administrar recetas";
             btnDisponibilidad.Text = Idioma.Texto("Menu_CambiarDisponibilidad");
             btnPrecios.Text = Idioma.Texto("Menu_ActualizarPrecios");
-            btnBuscarReceta.Text = Idioma.Texto("BuscarReceta_Titulo");
             CargarCombos();
             MostrarMenu();
             CV_Utiles.BloquearControles(this);

@@ -43,6 +43,7 @@ namespace CapaVistaUsuario.Ventas
             Name = "frmReceta";
             ConstruirPantalla();
             Load += (s, e) => Cargar();
+            Activated += (s, e) => AplicarIdioma();
         }
 
         private void ConstruirPantalla()
@@ -119,6 +120,7 @@ namespace CapaVistaUsuario.Ventas
 
         private void AplicarIdioma()
         {
+            Text = Idioma.Texto("Receta_Titulo");
             lblIngrediente.Text = Idioma.Texto("Ingrediente");
             lblCantidad.Text = Idioma.Texto("Cantidad");
             chkPrincipal.Text = Idioma.Texto("Receta_Principal");
@@ -126,6 +128,14 @@ namespace CapaVistaUsuario.Ventas
             btnQuitar.Text = Idioma.Texto("Btn_QuitarIngrediente");
             btnFinalizar.Text = Idioma.Texto("Btn_FinalizarReceta");
             btnCerrar.Text = Idioma.Texto("Btn_Cerrar");
+            if (dgvReceta.Columns.Count > 0)
+            {
+                dgvReceta.Columns["Ingrediente"].HeaderText = Idioma.Texto("Ingrediente");
+                dgvReceta.Columns["Medida"].HeaderText = Idioma.Texto("Medida");
+                dgvReceta.Columns["Cantidad"].HeaderText = Idioma.Texto("Cantidad");
+                dgvReceta.Columns["Tipo"].HeaderText = Idioma.Texto("Tipo");
+                dgvReceta.Columns["StockDisponible"].HeaderText = Idioma.Texto("StockDisponible");
+            }
         }
 
         // Finalizar la receta (CU-006): exige al menos un ingrediente y uno principal; muestra el resumen y confirma.

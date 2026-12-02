@@ -21,7 +21,6 @@ namespace CapaVistaUsuario
         private readonly ToolStripMenuItem elaboracionToolStripMenuItem = new ToolStripMenuItem { Name = "elaboracionToolStripMenuItem" };
         private readonly ToolStripMenuItem backupToolStripMenuItem = new ToolStripMenuItem { Name = "backupToolStripMenuItem" };
         private readonly ToolStripMenuItem cajaToolStripMenuItem = new ToolStripMenuItem { Name = "cajaToolStripMenuItem" };
-        private readonly ToolStripMenuItem buscarRecetaToolStripMenuItem = new ToolStripMenuItem { Name = "buscarRecetaToolStripMenuItem" };
         private readonly ToolStripMenuItem recetasToolStripMenuItem = new ToolStripMenuItem { Name = "recetasToolStripMenuItem" };
         private readonly ToolStripMenuItem ubicacionesToolStripMenuItem = new ToolStripMenuItem { Name = "ubicacionesToolStripMenuItem" };
 
@@ -80,10 +79,8 @@ namespace CapaVistaUsuario
             backupToolStripMenuItem.Click += backupToolStripMenuItem_Click;
             facturacionToolStripMenuItem.DropDownItems.Add(elaboracionToolStripMenuItem);
             cajaToolStripMenuItem.Click += cajaToolStripMenuItem_Click;
-            buscarRecetaToolStripMenuItem.Click += buscarRecetaToolStripMenuItem_Click;
             recetasToolStripMenuItem.Click += recetasToolStripMenuItem_Click;
             facturacionToolStripMenuItem.DropDownItems.Add(cajaToolStripMenuItem);
-            facturacionToolStripMenuItem.DropDownItems.Add(buscarRecetaToolStripMenuItem);
             facturacionToolStripMenuItem.DropDownItems.Add(recetasToolStripMenuItem);
             administracionToolStripMenuItem.DropDownItems.Add(backupToolStripMenuItem);
 
@@ -184,13 +181,6 @@ namespace CapaVistaUsuario
             ventanas.Abrir(fAux);
         }
 
-        private void buscarRecetaToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            if (!VerificarPermiso(PermisosSistema.Menu)) return;
-            Ventas.frmBuscarReceta fAux = new Ventas.frmBuscarReceta();
-            ventanas.Abrir(fAux);
-        }
-
         private void recetasToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (!VerificarPermiso(PermisosSistema.Menu)) return;
@@ -262,7 +252,6 @@ namespace CapaVistaUsuario
             pedidosToolStripMenuItem.Visible = admin || PermisosSistema.Tiene(PermisosSistema.Pedidos);
             elaboracionToolStripMenuItem.Visible = admin || PermisosSistema.Tiene(PermisosSistema.Elaboracion);
             cajaToolStripMenuItem.Visible = admin || PermisosSistema.Tiene(PermisosSistema.Caja);
-            buscarRecetaToolStripMenuItem.Visible = admin || PermisosSistema.Tiene(PermisosSistema.Menu);
             recetasToolStripMenuItem.Visible = admin || PermisosSistema.Tiene(PermisosSistema.Menu);
 
             administracionToolStripMenuItem.Visible = admin || PermisosSistema.TieneAlguno(
@@ -326,7 +315,6 @@ namespace CapaVistaUsuario
             administracionToolStripMenuItem.Text = Idioma.Texto("Administracion");
             registroToolStripMenuItem.Text = Idioma.Texto("Registros");
             bitacoraToolStripMenuItem.Text = Idioma.Texto("Bitacora");
-            ventasToolStripMenuItem1.Text = Idioma.Texto("Ventas");
             gestionDeUsuariosToolStripMenuItem.Text = Idioma.Texto("RegistrarUsuario");
             gestiónDePersonalToolStripMenuItem.Text = Idioma.Texto("GestionPersonal");
             idiomaToolStripMenuItem.Text = Idioma.Texto("Idioma");
@@ -340,7 +328,6 @@ namespace CapaVistaUsuario
             elaboracionToolStripMenuItem.Text = Idioma.Texto("Elaboracion");
             cajaToolStripMenuItem.Text = Idioma.Texto("Caja_Titulo");
             ayudaToolStripMenuItem.Text = Idioma.Texto("Ayuda_Titulo");
-            buscarRecetaToolStripMenuItem.Text = Idioma.Texto("BuscarReceta_Titulo");
             recetasToolStripMenuItem.Text = "Recetas";
             cerrarSesionToolStripMenuItem.Text = Idioma.Texto("CerrarSesion");
             rolesPermisosToolStripMenuItem.Text = Idioma.Texto("RolesPermisos_Titulo");
