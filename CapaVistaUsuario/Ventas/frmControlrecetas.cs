@@ -178,20 +178,29 @@ namespace CapaVistaUsuario.Ventas
                 dgvDetalle.DataSource = null;
                 return;
             }
+
             try
             {
                 int id = Convert.ToInt32(dgvRecetas.CurrentRow.Cells["IdReceta"].Value);
                 dgvDetalle.DataSource = recetas.Detalle(id);
-                if (dgvDetalle.Columns.Contains("Numero")) dgvDetalle.Columns["Numero"].HeaderText = "N°";
-                if (dgvDetalle.Columns.Contains("Producto")) dgvDetalle.Columns["Producto"].HeaderText = "Ingrediente";
-                if (dgvDetalle.Columns.Contains("Unidad")) dgvDetalle.Columns["Unidad"].HeaderText = "Tipo de cantidad";
-                if (dgvDetalle.Columns.Contains("Cantidad")) dgvDetalle.Columns["Cantidad"].HeaderText = "Cantidad requerida";
+
+                if (dgvDetalle.Columns.Contains("Numero"))
+                    dgvDetalle.Columns["Numero"].HeaderText = "N°";
+                if (dgvDetalle.Columns.Contains("Producto"))
+                    dgvDetalle.Columns["Producto"].HeaderText = "Ingrediente";
+                if (dgvDetalle.Columns.Contains("Unidad"))
+                    dgvDetalle.Columns["Unidad"].HeaderText = "Tipo de cantidad";
+                if (dgvDetalle.Columns.Contains("Cantidad"))
+                    dgvDetalle.Columns["Cantidad"].HeaderText = "Cantidad requerida";
             }
             catch (Exception ex)
             {
                 dgvDetalle.DataSource = null;
-                MessageBox.Show("No se pudieron cargar los detalles. Verifique que se hayan aplicado las migraciones 006 y 007. " + ex.Message,
-                    Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(
+                    "No se pudieron cargar los detalles. " + ex.Message,
+                    Text,
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
             }
         }
 

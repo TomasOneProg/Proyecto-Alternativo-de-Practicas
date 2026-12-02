@@ -59,7 +59,7 @@ namespace CapaAccesoDatos.Ventas
                 else valores.Append(", NULL, NULL, NULL");
             }
             new clsEjecutarComando().EjecucionDirecta(
-                "INSERT INTO dbo.Recetas (" + columnas + ") VALUES (" + valores + ")");
+    "INSERT INTO dbo.Recetas (" + columnas + ") VALUES (" + valores + ")");
         }
 
         public void Eliminar(int idReceta)

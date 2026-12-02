@@ -10,6 +10,12 @@ namespace CapaLogicaNegocio.Ventas
     {
         private readonly CD_ControlRecetas datos = new CD_ControlRecetas();
         public DataTable Listar() { return datos.Listar(); }
+
+        public DataTable Detalle(int idReceta)
+        {
+            return datos.Detalle(idReceta);
+        }
+
         public DataTable ProductosDisponibles() { return datos.ProductosDisponibles(); }
 
         public void Insertar(string nombre, IList<int> ingredientes, IList<string> unidades, IList<decimal> cantidades)
