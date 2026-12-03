@@ -141,6 +141,7 @@ namespace CapaVistaUsuario.Ventas
             Load += (s, e) => Refrescar();
         }
 
+        // Implementa el comportamiento ConfigurarGrilla utilizado por el formulario y sus controles.
         private static void ConfigurarGrilla(DataGridView g)
         {
             g.ReadOnly = true;
@@ -158,6 +159,7 @@ namespace CapaVistaUsuario.Ventas
             return decimal.TryParse(caja.Text.Trim().Replace(',', '.'), NumberStyles.Number, CultureInfo.InvariantCulture, out monto) && monto >= 0;
         }
 
+        // Implementa el comportamiento Dinero utilizado por el formulario y sus controles.
         private static string Dinero(decimal v)
         {
             return v.ToString("N2", CultureInfo.CurrentCulture);
@@ -221,6 +223,7 @@ namespace CapaVistaUsuario.Ventas
             lblSinCobrar.Text = pendientes > 0 ? string.Format(Idioma.Texto("Caja_SinCobrar"), pendientes) : "";
         }
 
+        // Implementa el comportamiento FormatearHistorial utilizado por el formulario y sus controles.
         private void FormatearHistorial()
         {
             foreach (string col in new[] { "Apertura", "Cierre" })
@@ -232,6 +235,7 @@ namespace CapaVistaUsuario.Ventas
             }
         }
 
+        // Implementa el comportamiento btnAbrir_Click utilizado por el formulario y sus controles.
         private void btnAbrir_Click(object sender, EventArgs e)
         {
             if (!obligatorios.Validar(txtMontoInicial))

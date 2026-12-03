@@ -7,6 +7,7 @@ using CapaComun;
 
 namespace CapaAccesoDatos
 {
+    /// <summary>CD_clsBitacora: concentra las consultas y operaciones de persistencia de clsBitacora y comunica la aplicación con SQL Server.</summary>
     public class CD_clsBitacora
     {
         public CD_clsBitacora(string evento, string detalle, string origen)
@@ -34,6 +35,7 @@ namespace CapaAccesoDatos
             Ejecutar.EjecucionDirecta(sSQL);
         }
 
+        // Implementa la operación SqlTxt dentro de la capa de acceso a datos y procesa los parámetros recibidos para los componentes que la utilizan.
         private static string SqlTxt(string valor)
         {
             return (valor ?? "").Replace("'", "''");

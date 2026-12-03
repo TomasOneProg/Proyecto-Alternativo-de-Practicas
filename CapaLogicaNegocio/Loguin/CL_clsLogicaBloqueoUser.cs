@@ -9,10 +9,12 @@ using CapaAccesoDatos.Loguin;
 
 namespace CapaLogicaNegocio.Loguin
 {
+    /// <summary>CL_clsLogicaBloqueoUser: implementa las reglas de negocio de clsLogicaBloqueoUser y conecta la interfaz con la capa de acceso a datos.</summary>
     public class CL_clsLogicaBloqueoUser
     {
         CD_BloqueoUser bloqueo = new CD_BloqueoUser();
 
+        // Coordina la operación BlokUser y procesa los parámetros recibidos para los componentes de la aplicación.
         public string BlokUser(string User)
         {
             // ----------------------------------
@@ -68,6 +70,7 @@ namespace CapaLogicaNegocio.Loguin
     }
 
 
+    /// <summary>CL_clsLogicaBloqueoUser: implementa las reglas de negocio de clsLogicaBloqueoUser y conecta la interfaz con la capa de acceso a datos.</summary>
     public class clsUser
     {
         public string User { get; set; }

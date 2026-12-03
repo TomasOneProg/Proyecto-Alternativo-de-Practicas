@@ -10,11 +10,13 @@ namespace CapaLogicaNegocio.Ventas
     {
         private CD_Receta receta = new CD_Receta();
 
+        // Obtiene la información necesaria y la prepara para el componente que la consume.
         public DataTable Listar(int idMenu)
         {
             return receta.Listar(idMenu);
         }
 
+        // Implementa la operación ProductosDisponibles y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         public DataTable ProductosDisponibles()
         {
             return receta.ProductosDisponibles();
@@ -54,6 +56,7 @@ namespace CapaLogicaNegocio.Ventas
             return resultado;
         }
 
+        // Valida y coordina el registro de la información mediante los componentes correspondientes.
         public void Guardar(int idMenu, int idProducto, decimal cantidad, bool principal)
         {
             if (cantidad <= 0)
@@ -72,6 +75,7 @@ namespace CapaLogicaNegocio.Ventas
             receta.Guardar(idMenu, idProducto, cantidad, principal);
         }
 
+        // Implementa la operación Quitar y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         public void Quitar(int idMenu, int idProducto)
         {
             receta.Quitar(idMenu, idProducto);

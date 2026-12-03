@@ -15,11 +15,13 @@ namespace Pruebas
     /// <summary>Afirmaciones minimas (sin dependencias externas).</summary>
     public static class Afirmar
     {
+        // Implementa la operación Verdadero utilizada por el punto de entrada o las pruebas del proyecto.
         public static void Verdadero(bool condicion, string mensaje)
         {
             if (!condicion) throw new Exception(mensaje);
         }
 
+        // Implementa la operación Igual utilizada por el punto de entrada o las pruebas del proyecto.
         public static void Igual(object esperado, object actual, string mensaje)
         {
             if (!Equals(esperado, actual))
@@ -43,6 +45,7 @@ namespace Pruebas
     /// </summary>
     public static class Program
     {
+        // Coordina el inicio o la ejecución del componente y prepara los recursos necesarios para continuar.
         public static int Main(string[] args)
         {
             bool sinBd = args.Contains("--sin-bd");

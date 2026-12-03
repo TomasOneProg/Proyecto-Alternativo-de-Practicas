@@ -110,18 +110,21 @@ namespace CapaVistaUsuario.Administrador
             Load += (s, e) => CargarTodo();
         }
 
+        // Implementa el comportamiento IdRolElegido utilizado por los formularios de la aplicación.
         private int IdRolElegido()
         {
             DataRowView fila = lstRoles.SelectedItem as DataRowView;
             return fila == null ? 0 : Convert.ToInt32(fila["IdGrupo"]);
         }
 
+        // Implementa el comportamiento NombreRolElegido utilizado por los formularios de la aplicación.
         private string NombreRolElegido()
         {
             DataRowView fila = lstRoles.SelectedItem as DataRowView;
             return fila == null ? "" : Convert.ToString(fila["Grupo"]);
         }
 
+        // Obtiene y presenta la información necesaria para el funcionamiento del formulario.
         private void CargarTodo(int seleccionar = 0)
         {
             try
@@ -186,6 +189,7 @@ namespace CapaVistaUsuario.Administrador
             }
         }
 
+        // Implementa el comportamiento btnNuevo_Click utilizado por los formularios de la aplicación.
         private void btnNuevo_Click(object sender, EventArgs e)
         {
             if (!obligatorios.Validar(txtNuevo)) return;
@@ -231,6 +235,7 @@ namespace CapaVistaUsuario.Administrador
             }
         }
 
+        /// <summary>frmRolesPermisos: formulario de administración que presenta los datos al usuario y coordina las acciones con la capa de lógica de negocio.</summary>
         private class ItemPermiso
         {
             public readonly int Id;
@@ -242,6 +247,7 @@ namespace CapaVistaUsuario.Administrador
                 this.nombre = nombre;
             }
 
+            // Implementa el comportamiento ToString utilizado por los formularios de la aplicación.
             public override string ToString()
             {
                 return nombre;

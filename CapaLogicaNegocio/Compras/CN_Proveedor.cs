@@ -5,6 +5,7 @@ using CapaAccesoDatos.Compras;
 
 namespace CapaLogicaNegocio.Compras
 {
+    /// <summary>CN_Proveedor: implementa las reglas de negocio de Proveedor y conecta la interfaz con la capa de acceso a datos.</summary>
     public class CN_Proveedor
     {
         private CD_Proveedor proveedor = new CD_Proveedor();
@@ -22,6 +23,7 @@ namespace CapaLogicaNegocio.Compras
         #endregion
 
         #region METODOS
+        // Obtiene la información necesaria mediante la capa de acceso a datos y la prepara para el componente que la consume.
         public DataTable MostrarProveedor()
         {
             return proveedor.Mostrar();
@@ -43,6 +45,7 @@ namespace CapaLogicaNegocio.Compras
             }
         }
 
+        // Valida y coordina el registro de la información mediante la capa de acceso a datos.
         public void InsertarProveedor()
         {
             IdProveedor = 0;
@@ -51,6 +54,7 @@ namespace CapaLogicaNegocio.Compras
             proveedor.InsertarProveedor();
         }
 
+        // Aplica la actualización solicitada y delega su persistencia a la capa de acceso a datos.
         public void ModificarProveedor()
         {
             Validar();
@@ -58,12 +62,14 @@ namespace CapaLogicaNegocio.Compras
             proveedor.ModificarProveedor();
         }
 
+        // Coordina la operación EliminarProveedor y procesa los parámetros recibidos para los componentes de la aplicación.
         public void EliminarProveedor()
         {
             proveedor.IdProveedor = IdProveedor;
             proveedor.EliminarProveedor();
         }
 
+        // Coordina la operación PasarDatos y procesa los parámetros recibidos para los componentes de la aplicación.
         private void PasarDatos()
         {
             proveedor.IdProveedor = IdProveedor;

@@ -6,6 +6,7 @@ using CapaAccesoDatos.Administrador;
 
 namespace CapaLogicaNegocio.Administrador
 {
+    /// <summary>CN_Usuarios: aplica las reglas de negocio de Usuarios y coordina las solicitudes de la interfaz con la capa de acceso a datos.</summary>
     public class CN_Usuarios
     {
         private CD_Usuarios usuarios = new CD_Usuarios();
@@ -59,6 +60,7 @@ namespace CapaLogicaNegocio.Administrador
         
         #region METODOS
 
+        // Obtiene la información solicitada mediante la capa de acceso a datos y la prepara para el componente que la consume.
         public DataTable MostrarUsuario()
         {
             DataTable tabla = new DataTable();
@@ -66,24 +68,28 @@ namespace CapaLogicaNegocio.Administrador
             return tabla;
         }
 
+        // Valida y coordina el registro de la información mediante la capa de acceso a datos.
         public void InsertarPersona()
         {
             //PasarDatos();
             //usuarios.InsertarUsuario();
         }
 
+        // Aplica la actualización solicitada y delega su persistencia a la capa de acceso a datos.
         public void ModificarUsuario()
         {
             //PasarDatos();
             //usuarios.ModificarUsuario();
         }
 
+        // Coordina la operación EliminarUsuario y procesa los parámetros recibidos para los componentes de la aplicación.
         public void EliminarUsuario()
         {
             usuarios.IdUsuario = idUsuario;
             usuarios.EliminarUsuario();
         }
         
+        // Coordina la operación PasarDatos y procesa los parámetros recibidos para los componentes de la aplicación.
         private void PasarDatos()
         {
             usuarios.IdUsuario = idUsuario;

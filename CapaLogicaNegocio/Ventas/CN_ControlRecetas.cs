@@ -9,15 +9,19 @@ namespace CapaLogicaNegocio.Ventas
     public class CN_ControlRecetas
     {
         private readonly CD_ControlRecetas datos = new CD_ControlRecetas();
+        // Obtiene la información necesaria mediante la capa de acceso a datos y la prepara para el componente que la consume.
         public DataTable Listar() { return datos.Listar(); }
 
+        // Coordina la operación Detalle y procesa los parámetros recibidos para los componentes de la aplicación.
         public DataTable Detalle(int idReceta)
         {
             return datos.Detalle(idReceta);
         }
 
+        // Coordina la operación ProductosDisponibles y procesa los parámetros recibidos para los componentes de la aplicación.
         public DataTable ProductosDisponibles() { return datos.ProductosDisponibles(); }
 
+        // Valida y coordina el registro o inicio de la operación mediante la capa de acceso a datos.
         public void Insertar(string nombre, IList<int> ingredientes, IList<string> unidades, IList<decimal> cantidades)
         {
             if (string.IsNullOrWhiteSpace(nombre) || nombre.Trim().Length > 120)
@@ -40,6 +44,7 @@ namespace CapaLogicaNegocio.Ventas
             datos.Insertar(nombre.Trim(), ingredientes, unidades, cantidades);
         }
 
+        // Coordina la operación Eliminar y procesa los parámetros recibidos para los componentes de la aplicación.
         public void Eliminar(int idReceta)
         {
             if (idReceta <= 0) throw new InvalidOperationException("Seleccione una receta válida.");

@@ -37,6 +37,7 @@ namespace CapaVistaUsuario
         private static bool traduciendo;
         private static bool activo;
 
+        // Implementa la funcionalidad Activar que comparten los formularios de la aplicación.
         public static void Activar()
         {
             if (activo)
@@ -107,6 +108,7 @@ namespace CapaVistaUsuario
             }
         }
 
+        // Obtiene o transforma la información necesaria y la devuelve al formulario que solicita el servicio.
         private static void Traducir(Control control)
         {
             TraducirPropio(control);
@@ -116,6 +118,7 @@ namespace CapaVistaUsuario
             }
         }
 
+        // Obtiene o transforma la información necesaria y la devuelve al formulario que solicita el servicio.
         private static void TraducirPropio(Control control)
         {
             if (TieneTextoFijo(control))
@@ -163,6 +166,7 @@ namespace CapaVistaUsuario
             return origen.Mostrado;
         }
 
+        // Obtiene o transforma la información necesaria y la devuelve al formulario que solicita el servicio.
         private static void TraducirTexto(Control control)
         {
             if (traduciendo)
@@ -185,6 +189,7 @@ namespace CapaVistaUsuario
             }
         }
 
+        // Obtiene o transforma la información necesaria y la devuelve al formulario que solicita el servicio.
         private static void TraducirMenu(ToolStripItemCollection elementos)
         {
             foreach (ToolStripItem elemento in elementos)
@@ -198,6 +203,7 @@ namespace CapaVistaUsuario
             }
         }
 
+        // Obtiene o transforma la información necesaria y la devuelve al formulario que solicita el servicio.
         private static void TraducirColumnas(DataGridView grilla)
         {
             foreach (DataGridViewColumn columna in grilla.Columns)

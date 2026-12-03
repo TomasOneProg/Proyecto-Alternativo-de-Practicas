@@ -8,6 +8,7 @@ namespace CapaVistaUsuario
     /// <summary>Vista previa e impresion del ticket (comprobante de venta no fiscal) en papel angosto de 80 mm.</summary>
     static class CV_Ticket
     {
+        // Obtiene o transforma la información necesaria y la devuelve al formulario que solicita el servicio.
         public static void MostrarVistaPrevia(IWin32Window dueno, string texto, string titulo)
         {
             string[] lineas = (texto ?? "").Replace("\r", "").TrimEnd('\n').Split('\n');

@@ -12,6 +12,7 @@ using CapaLogicaNegocio.Administrador.ABMsUbicaciones;
 
 namespace CapaVistaUsuario.Administrador.ABMsUbicaciones
 {
+    /// <summary>frmABMLocalidad: formulario de la interfaz que permite gestionar la información correspondiente y comunica las acciones del usuario con la lógica de negocio.</summary>
     public partial class frmABMLocalidad : Form
     {
         Cls_CLocalidades CL = new Cls_CLocalidades();
@@ -23,6 +24,7 @@ namespace CapaVistaUsuario.Administrador.ABMsUbicaciones
             BuscadorGrilla.Agregar(dataGridView1, "Localidades", "CP");
         }
 
+        // Implementa el comportamiento ABMLocalidad_Load utilizado por los formularios de la aplicación.
         private void ABMLocalidad_Load(object sender, EventArgs e)
         {
             dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
@@ -42,6 +44,7 @@ namespace CapaVistaUsuario.Administrador.ABMsUbicaciones
             cmbpartidos.DisplayMember = "NombrePartido";
         }
 
+        // Implementa el comportamiento btnagregar_Click utilizado por los formularios de la aplicación.
         private void btnagregar_Click(object sender, EventArgs e)
         {
             Cls_CLocalidades.BaseLocalidades.Add(new Cls_LLocalidades()
@@ -53,12 +56,14 @@ namespace CapaVistaUsuario.Administrador.ABMsUbicaciones
             });
         }
 
+        // Implementa el comportamiento btnatras_Click utilizado por los formularios de la aplicación.
         private void btnatras_Click(object sender, EventArgs e)
         {
 
             this.Hide();
         }
 
+        // Implementa el comportamiento btneliminar_Click utilizado por los formularios de la aplicación.
         private void btneliminar_Click(object sender, EventArgs e)
         {
             //Cls_CLocalidades.BaseLocalidades.Remove(listBox1.SelectedValue.ToString());

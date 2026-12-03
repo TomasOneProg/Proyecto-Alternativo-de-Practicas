@@ -6,6 +6,7 @@ using CapaAccesoDatos.Compras;
 
 namespace CapaLogicaNegocio.Compras
 {
+    /// <summary>CN_Producto: implementa las reglas de negocio de Producto y conecta la interfaz con la capa de acceso a datos.</summary>
     public class CN_Producto
     {
         private CD_Producto producto = new CD_Producto();
@@ -21,6 +22,7 @@ namespace CapaLogicaNegocio.Compras
         #endregion
 
         #region METODOS
+        // Obtiene la información necesaria mediante la capa de acceso a datos y la prepara para el componente que la consume.
         public DataTable MostrarProducto()
         {
             return producto.Mostrar();
@@ -29,6 +31,7 @@ namespace CapaLogicaNegocio.Compras
         // Nombre, marca y categoria: solo letras, numeros y signos comunes. No se repite el mismo producto.
         private static readonly Regex TextoPermitido = new Regex(@"^[\p{L}\p{N} .,'\-/()&%+°]+$", RegexOptions.Compiled);
 
+        // Comprueba las reglas y condiciones necesarias para permitir o rechazar la operación.
         private void Validar()
         {
             foreach (string valor in new[] { Nombre, Marca, Categoria })
@@ -45,6 +48,7 @@ namespace CapaLogicaNegocio.Compras
             }
         }
 
+        // Valida y coordina el registro de la información mediante la capa de acceso a datos.
         public void InsertarProducto()
         {
             IdProducto = 0;
@@ -53,6 +57,7 @@ namespace CapaLogicaNegocio.Compras
             producto.InsertarProducto();
         }
 
+        // Aplica la actualización solicitada y delega su persistencia a la capa de acceso a datos.
         public void ModificarProducto()
         {
             Validar();
@@ -60,12 +65,14 @@ namespace CapaLogicaNegocio.Compras
             producto.ModificarProducto();
         }
 
+        // Coordina la operación EliminarProducto y procesa los parámetros recibidos para los componentes de la aplicación.
         public void EliminarProducto()
         {
             producto.IdProducto = IdProducto;
             producto.EliminarProducto();
         }
 
+        // Coordina la operación PasarDatos y procesa los parámetros recibidos para los componentes de la aplicación.
         private void PasarDatos()
         {
             producto.IdProducto = IdProducto;

@@ -13,6 +13,7 @@ using CapaLogicaNegocio.Administrador.ABMsUbicaciones;
 
 namespace CapaVistaUsuario.Administrador
 {
+    /// <summary>frmUbicaciones: formulario de administración que presenta los datos al usuario y coordina las acciones con la capa de lógica de negocio.</summary>
     public partial class frmUbicaciones : Form
     {
         Cls_CProvincias CPR = new Cls_CProvincias();
@@ -22,6 +23,7 @@ namespace CapaVistaUsuario.Administrador
             InitializeComponent();
         }
 
+        // Implementa el comportamiento Ubicaciones_Load utilizado por los formularios de la aplicación.
         private void Ubicaciones_Load(object sender, EventArgs e)
         {
 
@@ -33,6 +35,7 @@ namespace CapaVistaUsuario.Administrador
             CmbProvincia.DisplayMember = "NombreProvincia";
         }
 
+        // Implementa el comportamiento btmlocalidadplus_Click utilizado por los formularios de la aplicación.
         private void btmlocalidadplus_Click(object sender, EventArgs e)
         {
             Administrador.ABMsUbicaciones.frmABMLocalidad fAux = new Administrador.ABMsUbicaciones.frmABMLocalidad();
@@ -40,6 +43,7 @@ namespace CapaVistaUsuario.Administrador
             fAux.Show();
         }
 
+        // Implementa el comportamiento btmpartidoplus_Click utilizado por los formularios de la aplicación.
         private void btmpartidoplus_Click(object sender, EventArgs e)
         {
 
@@ -48,6 +52,7 @@ namespace CapaVistaUsuario.Administrador
             fAux.Show();
         }
 
+        // Implementa el comportamiento btmprovinciaplus_Click utilizado por los formularios de la aplicación.
         private void btmprovinciaplus_Click(object sender, EventArgs e)
         {
             Administrador.ABMsUbicaciones.frmABMProvincia fAux = new Administrador.ABMsUbicaciones.frmABMProvincia();
@@ -55,6 +60,7 @@ namespace CapaVistaUsuario.Administrador
             fAux.Show();
         }
 
+        // Implementa el comportamiento BtmActualizar_Click utilizado por los formularios de la aplicación.
         private void BtmActualizar_Click(object sender, EventArgs e)
         {
             CmbProvincia.DataSource = null;

@@ -8,6 +8,7 @@ using CapaLogicaNegocio.Ventas;
 
 namespace CapaVistaUsuario.Ventas
 {
+    /// <summary>frmEstadisticas: formulario de la interfaz que permite realizar las operaciones de su módulo y coordina los eventos de usuario con la capa de lógica de negocio.</summary>
     public partial class frmEstadisticas : Form
     {
         CN_Estadisticas Est = new CN_Estadisticas();
@@ -60,6 +61,7 @@ namespace CapaVistaUsuario.Ventas
             });
         }
 
+        // Implementa el comportamiento CrearGrilla utilizado por el formulario y sus controles.
         private static DataGridView CrearGrilla(Point ubicacion, Size tamano)
         {
             return new DataGridView
@@ -76,6 +78,7 @@ namespace CapaVistaUsuario.Ventas
             };
         }
 
+        // Inicializa el formulario y prepara los controles y dependencias que participan en la operación.
         private void frmEstadisticas_Load(object sender, System.EventArgs e)
         {
             dgvResumen.AllowUserToAddRows = false;
@@ -113,6 +116,7 @@ namespace CapaVistaUsuario.Ventas
             Consultar();
         }
 
+        // Obtiene y presenta la información necesaria para el funcionamiento del formulario.
         private void Consultar()
         {
             try
@@ -132,6 +136,7 @@ namespace CapaVistaUsuario.Ventas
             }
         }
 
+        // Implementa el comportamiento btnSalir_Click utilizado por el formulario y sus controles.
         private void btnSalir_Click(object sender, System.EventArgs e)
         {
             Close();

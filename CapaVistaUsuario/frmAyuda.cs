@@ -55,6 +55,7 @@ namespace CapaVistaUsuario
             CargarTemas();
         }
 
+        // Obtiene y presenta la información necesaria para el funcionamiento del formulario.
         private void CargarTemas()
         {
             string filtro = (txtBuscar.Text ?? "").Trim();
@@ -80,6 +81,7 @@ namespace CapaVistaUsuario
             }
         }
 
+        // Obtiene y presenta la información necesaria para el funcionamiento del formulario.
         private void MostrarTema()
         {
             TemaAyuda t = lstTemas.SelectedItem as TemaAyuda;

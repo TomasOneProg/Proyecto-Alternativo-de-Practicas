@@ -15,6 +15,7 @@ namespace CapaComun
             return new string((cuit ?? "").Where(char.IsDigit).ToArray());
         }
 
+        // Implementa la operación EsValido para los componentes que comparten esta funcionalidad.
         public static bool EsValido(string cuit)
         {
             string d = SoloDigitos(cuit);

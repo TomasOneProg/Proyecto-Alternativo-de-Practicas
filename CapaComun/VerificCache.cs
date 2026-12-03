@@ -14,6 +14,7 @@ namespace CapaComun
 
 
     #region ATRUBUTOS - ElementVerificCache
+    /// <summary>VerificCache: define una utilidad o estructura compartida para mantener reglas y comportamientos comunes entre los distintos módulos del sistema.</summary>
     public class ElementVerificCache
     {
         public int IdUsuario { get; set; }

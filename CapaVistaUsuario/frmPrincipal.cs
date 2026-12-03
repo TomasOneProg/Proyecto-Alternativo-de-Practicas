@@ -15,6 +15,7 @@ using CapaLogicaNegocio.Loguin;
 
 namespace CapaVistaUsuario
 {
+    /// <summary>frmPrincipal: formulario de la interfaz que permite realizar las operaciones de su módulo y coordina los eventos de usuario con la capa de lógica de negocio.</summary>
     public partial class frmPrincipal : Form
     {
         // Entrada de menu para copia de respaldo.
@@ -86,6 +87,7 @@ namespace CapaVistaUsuario
             menuStrip1.Items.Add(ayudaToolStripMenuItem);
         }
 
+        // Implementa el comportamiento ayudaToolStripMenuItem_Click utilizado por el formulario y sus controles.
         private void ayudaToolStripMenuItem_Click(object sender, EventArgs e)
         {
             using (frmAyuda f = new frmAyuda())
@@ -95,6 +97,7 @@ namespace CapaVistaUsuario
             }
         }
 
+        // Inicializa el formulario y prepara los controles y dependencias que participan en la operación.
         private void frmPrincipal_Load(object sender, EventArgs e)
         {
             // Cada usuario entra con el idioma que eligio la ultima vez.
@@ -110,6 +113,7 @@ namespace CapaVistaUsuario
             AplicarPermisos();
         }
 
+        // Implementa el comportamiento cerrarSesionToolStripMenuItem_Click utilizado por el formulario y sus controles.
         private void cerrarSesionToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (MessageBox.Show(Idioma.Texto("Msg_ConfirmCerrarSesion"), Idioma.Texto("CerrarSesion"),
@@ -137,6 +141,7 @@ namespace CapaVistaUsuario
             }
         }
 
+        // Implementa el comportamiento mantenimientoDeUsuariosToolStripMenuItem_Click utilizado por el formulario y sus controles.
         private void mantenimientoDeUsuariosToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (!PermisosSistema.PuedeGestionarUsuarios())
@@ -148,6 +153,7 @@ namespace CapaVistaUsuario
             ventanas.Abrir(fAux);
         }
 
+        // Implementa el comportamiento rolesPermisosToolStripMenuItem_Click utilizado por el formulario y sus controles.
         private void rolesPermisosToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (!PermisosSistema.PuedeAsignarRoles())
@@ -159,6 +165,7 @@ namespace CapaVistaUsuario
             ventanas.Abrir(fAux);
         }
 
+        // Implementa el comportamiento GuardarIdiomaElegido utilizado por el formulario y sus controles.
         private void GuardarIdiomaElegido(string idioma)
         {
             try
@@ -171,6 +178,7 @@ namespace CapaVistaUsuario
             }
         }
 
+        // Implementa el comportamiento cajaToolStripMenuItem_Click utilizado por el formulario y sus controles.
         private void cajaToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (!VerificarPermiso(PermisosSistema.Caja)) return;
@@ -178,6 +186,7 @@ namespace CapaVistaUsuario
             ventanas.Abrir(fAux);
         }
 
+        // Implementa el comportamiento recetasToolStripMenuItem_Click utilizado por el formulario y sus controles.
         private void recetasToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (!VerificarPermiso(PermisosSistema.Menu)) return;
@@ -267,6 +276,7 @@ namespace CapaVistaUsuario
             estadisticasToolStripMenuItem.Visible = PermisosSistema.PuedeVerEstadisticas();
         }
 
+        // Comprueba las condiciones necesarias para permitir o rechazar la operación.
         private bool VerificarPermiso(string permiso)
         {
             if (PermisosSistema.Tiene(permiso) || PermisosSistema.EsAdministrador())
@@ -324,6 +334,7 @@ namespace CapaVistaUsuario
             asignarRolToolStripMenuItem.Text = Idioma.Texto("AsignarRol");
         }
 
+        // Implementa el comportamiento estadisticasToolStripMenuItem_Click utilizado por el formulario y sus controles.
         private void estadisticasToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (!PermisosSistema.PuedeVerEstadisticas())
@@ -335,6 +346,7 @@ namespace CapaVistaUsuario
             ventanas.Abrir(fAux);
         }
 
+        // Implementa el comportamiento asignarRolToolStripMenuItem_Click utilizado por el formulario y sus controles.
         private void asignarRolToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (!PermisosSistema.PuedeAsignarRoles())
@@ -346,6 +358,7 @@ namespace CapaVistaUsuario
             ventanas.Abrir(fAux);
         }
 
+        // Implementa el comportamiento bitacoraToolStripMenuItem_Click utilizado por el formulario y sus controles.
         private void bitacoraToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (!PermisosSistema.Tiene(PermisosSistema.Bitacora) && !PermisosSistema.EsAdministrador())
@@ -357,6 +370,7 @@ namespace CapaVistaUsuario
             ventanas.Abrir(fAux);
         }
 
+        // Implementa el comportamiento proveedoresToolStripMenuItem_Click utilizado por el formulario y sus controles.
         private void proveedoresToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (!VerificarPermiso(PermisosSistema.Proveedores)) return;
@@ -364,6 +378,7 @@ namespace CapaVistaUsuario
             ventanas.Abrir(fAux);
         }
 
+        // Implementa el comportamiento productosToolStripMenuItem_Click utilizado por el formulario y sus controles.
         private void productosToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (!VerificarPermiso(PermisosSistema.Productos)) return;
@@ -371,6 +386,7 @@ namespace CapaVistaUsuario
             ventanas.Abrir(fAux);
         }
 
+        // Implementa el comportamiento stockComprasToolStripMenuItem_Click utilizado por el formulario y sus controles.
         private void stockComprasToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (!VerificarPermiso(PermisosSistema.Stock)) return;
@@ -378,6 +394,7 @@ namespace CapaVistaUsuario
             ventanas.Abrir(fAux);
         }
 
+        // Implementa el comportamiento menuToolStripMenuItem_Click utilizado por el formulario y sus controles.
         private void menuToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (!VerificarPermiso(PermisosSistema.Menu)) return;
@@ -385,6 +402,7 @@ namespace CapaVistaUsuario
             ventanas.Abrir(fAux);
         }
 
+        // Implementa el comportamiento pedidosToolStripMenuItem_Click utilizado por el formulario y sus controles.
         private void pedidosToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (!VerificarPermiso(PermisosSistema.Pedidos)) return;
@@ -392,6 +410,7 @@ namespace CapaVistaUsuario
             ventanas.Abrir(fAux);
         }
 
+        // Implementa el comportamiento espanolToolStripMenuItem_Click utilizado por el formulario y sus controles.
         private void espanolToolStripMenuItem_Click(object sender, EventArgs e)
         {
             Idioma.Establecer(Idioma.Espanol);
@@ -399,6 +418,7 @@ namespace CapaVistaUsuario
             AplicarIdioma();
         }
 
+        // Implementa el comportamiento englishToolStripMenuItem_Click utilizado por el formulario y sus controles.
         private void englishToolStripMenuItem_Click(object sender, EventArgs e)
         {
             Idioma.Establecer(Idioma.Ingles);
@@ -406,6 +426,7 @@ namespace CapaVistaUsuario
             AplicarIdioma();
         }
 
+        // Implementa el comportamiento portuguesToolStripMenuItem_Click utilizado por el formulario y sus controles.
         private void portuguesToolStripMenuItem_Click(object sender, EventArgs e)
         {
             Idioma.Establecer(Idioma.Portugues);
@@ -413,17 +434,20 @@ namespace CapaVistaUsuario
             AplicarIdioma();
         }
 
+        // Implementa el comportamiento cambioDePasswordToolStripMenuItem_Click_1 utilizado por el formulario y sus controles.
         private void cambioDePasswordToolStripMenuItem_Click_1(object sender, EventArgs e)
         {
             Loguin.frmCambioPassword fAux = new Loguin.frmCambioPassword();
             ventanas.Abrir(fAux);
         }
 
+        // Implementa el comportamiento salirToolStripMenuItem_Click utilizado por el formulario y sus controles.
         private void salirToolStripMenuItem_Click(object sender, EventArgs e)
         {
             Application.Exit();
         }
 
+        // Inicializa el formulario y prepara los controles y dependencias que participan en la operación.
         private void frmPrincipal_FormClosing(object sender, FormClosingEventArgs e)
         /*
          * El evento FormClosing se produce al momento de cerrar el formulario, en este evento
@@ -454,6 +478,7 @@ namespace CapaVistaUsuario
             ventanas.Abrir(fAux);
         }
 
+        // Implementa el comportamiento ubicacionesToolStripMenuItem_Click utilizado por el formulario y sus controles.
         private void ubicacionesToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (!VerificarPermiso(PermisosSistema.Ubicaciones)) return;
@@ -462,6 +487,7 @@ namespace CapaVistaUsuario
             //Hmmm que delicia
         }
 
+        // Implementa el comportamiento gestionDeUsuariosToolStripMenuItem_Click utilizado por el formulario y sus controles.
         private void gestionDeUsuariosToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (!PermisosSistema.PuedeGestionarUsuarios())

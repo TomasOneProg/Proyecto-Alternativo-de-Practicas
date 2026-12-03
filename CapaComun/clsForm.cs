@@ -10,8 +10,10 @@ namespace CapaComun
     /* 
      Declaracion de cierre de formulario por método y parámeto
     */
+    /// <summary>clsForm: define una utilidad o estructura compartida para mantener reglas y comportamientos comunes entre los distintos módulos del sistema.</summary>
     public class clsForm 
     {
+        // Implementa la operación clsFormClose para los componentes que comparten esta funcionalidad.
         public void clsFormClose(string lugar, string form)
         {
 

@@ -3,6 +3,7 @@ using CapaAccesoDatos;
 
 namespace CapaAccesoDatos.Compras
 {
+    /// <summary>CD_Producto: concentra las consultas y operaciones de persistencia de Producto y comunica la aplicación con SQL Server.</summary>
     public class CD_Producto
     {
         #region PROPERTIES
@@ -16,6 +17,7 @@ namespace CapaAccesoDatos.Compras
         #endregion
 
         #region METODOS
+        // Consulta la información necesaria y la devuelve al componente que la solicita a través de la capa de acceso a datos.
         public DataTable Mostrar()
         {
             string sSql = "SELECT * FROM Producto WHERE Activo = 1 ORDER BY Nombre";
@@ -32,6 +34,7 @@ namespace CapaAccesoDatos.Compras
             return new clsEjecutarComando().Ejecutar(sSql).Rows.Count > 0;
         }
 
+        // Registra la información recibida y coordina su persistencia en la capa de acceso a datos.
         public void InsertarProducto()
         {
             string sSql = "INSERT INTO Producto (Nombre, Descripcion, Marca, Categoria, Medida, IdProveedor) VALUES (" +
@@ -40,6 +43,7 @@ namespace CapaAccesoDatos.Compras
             new clsEjecutarComando().EjecucionDirecta(sSql);
         }
 
+        // Actualiza los datos o el estado indicado y mantiene sincronizada la información relacionada.
         public void ModificarProducto()
         {
             string sSql = "UPDATE Producto SET " +
@@ -50,6 +54,7 @@ namespace CapaAccesoDatos.Compras
             Ejecutar.Ejecutar(sSql);
         }
 
+        // Implementa la operación EliminarProducto dentro de la capa de acceso a datos y procesa los parámetros recibidos para los componentes que la utilizan.
         public void EliminarProducto()
         {
             string sSql = "UPDATE Producto SET Activo = 0 WHERE IdProducto=" + IdProducto;
@@ -57,6 +62,7 @@ namespace CapaAccesoDatos.Compras
             Ejecutar.Ejecutar(sSql);
         }
 
+        // Implementa la operación T dentro de la capa de acceso a datos y procesa los parámetros recibidos para los componentes que la utilizan.
         private string T(string valor)
         {
             return (valor ?? "").Replace("'", "''");

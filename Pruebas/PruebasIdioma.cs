@@ -18,6 +18,7 @@ namespace Pruebas
         private static readonly string[] SinTraducir =
             { "Español", "English", "Português", "By KUVO", "Form1", "lblSesion", "menuStrip1", "groupBox1" };
 
+        // Implementa la operación Agregar utilizada por el punto de entrada o las pruebas del proyecto.
         public static void Agregar(Action<string, string, Action> add)
         {
             add("PU-IDI-005", "Un valor guardado se muestra traducido y un dato libre queda igual", () =>
@@ -95,6 +96,7 @@ namespace Pruebas
             });
         }
 
+        // Implementa la operación Fuentes utilizada por el punto de entrada o las pruebas del proyecto.
         private static IEnumerable<string> Fuentes(string patron)
         {
             DirectoryInfo carpeta = new DirectoryInfo(AppDomain.CurrentDomain.BaseDirectory);

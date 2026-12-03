@@ -4,11 +4,13 @@ using System.Data.SqlClient;
 
 namespace CapaAccesoDatos
 {
+    /// <summary>clsEjecutarComando: implementa la funcionalidad de EjecutarComando y sirve de apoyo a los componentes de la aplicación que la necesitan.</summary>
     class clsEjecutarComando : clsConexion
     {
         [ThreadStatic]
         private static bool registrandoEnBitacora;
 
+        // Registra o envía la información recibida y coordina la operación con el servicio correspondiente.
         private static void RegistrarErrorSql(Exception ex, string sSql)
         {
             if (registrandoEnBitacora)

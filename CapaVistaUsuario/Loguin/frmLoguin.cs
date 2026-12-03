@@ -16,6 +16,7 @@ using CapaLogicaNegocio.Loguin;
 namespace CapaVistaUsuario
 
 {
+    /// <summary>frmLoguin: formulario de la interfaz que permite realizar las operaciones de su módulo y coordina los eventos de usuario con la capa de lógica de negocio.</summary>
     public partial class frmLoguin : Form
     {
         private LinkLabel lnkRecuperar;
@@ -38,6 +39,7 @@ namespace CapaVistaUsuario
             panel6.Controls.Add(lnkRecuperar);
         }
 
+        // Implementa el comportamiento AbrirRecuperacion utilizado por el formulario y sus controles.
         private void AbrirRecuperacion()
         {
             using (Loguin.frmRecuperarPassword f = new Loguin.frmRecuperarPassword(txtUsuario.Text == Idioma.Texto("Ui_PhUsuario") ? "" : txtUsuario.Text))
@@ -106,6 +108,7 @@ namespace CapaVistaUsuario
         private extern static void SendMessage(System.IntPtr hwmd, int wmsg, int wparam, int lparam);
 
 
+        // Implementa el comportamiento btnCancelar_Click utilizado por el formulario y sus controles.
         private void btnCancelar_Click(object sender, EventArgs e)
         {
             //pregunto si desea cerrar, dando la opción de cancelar la operación
@@ -122,12 +125,14 @@ namespace CapaVistaUsuario
             
         }
 
+        // Inicializa el formulario y prepara los controles y dependencias que participan en la operación.
         private void frmLoguin_Load(object sender, EventArgs e)
         {
             btnCancelar.Select();
             CN_LlenarCombos llenarCMB = new CN_LlenarCombos(cmbProv, "Provincias", "IdProvincia", "Provincia");
         }
 
+        // Implementa el comportamiento txtUsuario_Enter utilizado por el formulario y sus controles.
         private void txtUsuario_Enter(object sender, EventArgs e)
         {
             if (txtUsuario.Text == Idioma.Texto("Ui_PhUsuario"))
@@ -139,6 +144,7 @@ namespace CapaVistaUsuario
             }
         }
 
+        // Implementa el comportamiento txtUsuario_Leave utilizado por el formulario y sus controles.
         private void txtUsuario_Leave(object sender, EventArgs e)
         {
             if (txtUsuario.Text == "")
@@ -151,6 +157,7 @@ namespace CapaVistaUsuario
 
         }
 
+        // Implementa el comportamiento txtPassword_Enter utilizado por el formulario y sus controles.
         private void txtPassword_Enter(object sender, EventArgs e)
         {
             if (txtPassword.Text == Idioma.Texto("Ui_PhPassword"))
@@ -163,6 +170,7 @@ namespace CapaVistaUsuario
             }
         }
 
+        // Implementa el comportamiento txtPassword_Leave utilizado por el formulario y sus controles.
         private void txtPassword_Leave(object sender, EventArgs e)
         {
             if (txtPassword.Text == "")
@@ -175,30 +183,35 @@ namespace CapaVistaUsuario
             }
         }
 
+        // Implementa el comportamiento btnIngresar_MouseEnter utilizado por el formulario y sus controles.
         private void btnIngresar_MouseEnter(object sender, EventArgs e)
         {
             btnIngresar.ForeColor = Color.Black; ;
             btnIngresar.Font = new Font(btnIngresar.Font, FontStyle.Bold);
         }
 
+        // Implementa el comportamiento btnIngresar_MouseLeave utilizado por el formulario y sus controles.
         private void btnIngresar_MouseLeave(object sender, EventArgs e)
         {
             btnIngresar.ForeColor = Color.DarkGray;
             btnIngresar.Font = new Font(btnIngresar.Font, FontStyle.Regular);
         }
 
+        // Implementa el comportamiento btnCancelar_MouseEnter utilizado por el formulario y sus controles.
         private void btnCancelar_MouseEnter(object sender, EventArgs e)
         {
             btnCancelar.ForeColor = Color.Black; ;
             btnCancelar.Font = new Font(btnCancelar.Font, FontStyle.Bold);
         }
 
+        // Implementa el comportamiento btnCancelar_MouseLeave utilizado por el formulario y sus controles.
         private void btnCancelar_MouseLeave(object sender, EventArgs e)
         {
             btnCancelar.ForeColor = Color.DarkGray;
             btnCancelar.Font = new Font(btnCancelar.Font, FontStyle.Regular);
         }
 
+        // Implementa el comportamiento pctVerPass_Click utilizado por el formulario y sus controles.
         private void pctVerPass_Click(object sender, EventArgs e)
         {            
             if (txtPassword.UseSystemPasswordChar == true)
@@ -209,6 +222,7 @@ namespace CapaVistaUsuario
             }
         }
 
+        // Implementa el comportamiento pctAsteriscos_Click utilizado por el formulario y sus controles.
         private void pctAsteriscos_Click(object sender, EventArgs e)
         {
             if (txtPassword.UseSystemPasswordChar == false)
@@ -218,28 +232,34 @@ namespace CapaVistaUsuario
                 pctAsteriscos.Visible = false;
             }
         }
+        // Inicializa el formulario y prepara los controles y dependencias que participan en la operación.
         private void frmLoguin_MouseDown(object sender, MouseEventArgs e)
         {
             MoverForm();
         }
+        // Implementa el comportamiento panel4_MouseDown utilizado por el formulario y sus controles.
         private void panel4_MouseDown(object sender, MouseEventArgs e)
         {
             MoverForm();
         }
+        // Implementa el comportamiento panel1_MouseDown utilizado por el formulario y sus controles.
         private void panel1_MouseDown(object sender, MouseEventArgs e)
         {
             MoverForm();
         }
+        // Implementa el comportamiento pictureBox1_MouseDown utilizado por el formulario y sus controles.
         private void pictureBox1_MouseDown(object sender, MouseEventArgs e)
         {
             MoverForm();
         }
+        // Implementa el comportamiento MoverForm utilizado por el formulario y sus controles.
         private void MoverForm()
         {
             ReleaseCapture();
             SendMessage(this.Handle, 0x112, 0xf012, 0);
         }
 
+        // Implementa el comportamiento btnIngresar_Click utilizado por el formulario y sus controles.
         private void btnIngresar_Click(object sender, EventArgs e)
         {
             // Terminal bloqueada por una falla del digito verificador: no se puede ingresar hasta que pase el tiempo.
@@ -321,6 +341,7 @@ namespace CapaVistaUsuario
             }
         }
 
+        // Implementa el comportamiento txtPassword_KeyPress utilizado por el formulario y sus controles.
         private void txtPassword_KeyPress(object sender, KeyPressEventArgs e)
         {
             if (e.KeyChar == 13)
@@ -329,6 +350,7 @@ namespace CapaVistaUsuario
             }
         }
 
+        // Implementa el comportamiento txtPassword_TextChanged utilizado por el formulario y sus controles.
         private void txtPassword_TextChanged(object sender, EventArgs e)
         {
 

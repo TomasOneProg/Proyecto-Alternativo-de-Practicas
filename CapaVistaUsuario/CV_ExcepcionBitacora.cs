@@ -10,6 +10,7 @@ namespace CapaVistaUsuario
     /// </summary>
     public static class CV_ExcepcionBitacora
     {
+        // Implementa la funcionalidad ConfigurarManejadoresGlobales que comparten los formularios de la aplicación.
         public static void ConfigurarManejadoresGlobales()
         {
             Application.ThreadException += (sender, e) =>
@@ -28,6 +29,7 @@ namespace CapaVistaUsuario
             };
         }
 
+        // Registra o genera la información correspondiente para que pueda ser utilizada por el resto de la aplicación.
         public static void Registrar(Exception ex, string origen)
         {
             if (ex == null)
@@ -54,12 +56,14 @@ namespace CapaVistaUsuario
             }
         }
 
+        // Registra o genera la información correspondiente para que pueda ser utilizada por el resto de la aplicación.
         public static void RegistrarYMostrar(Exception ex, string origen, string titulo = null)
         {
             Registrar(ex, origen);
             MostrarError(ex, titulo);
         }
 
+        // Obtiene o transforma la información necesaria y la devuelve al formulario que solicita el servicio.
         private static void MostrarError(Exception ex, string titulo = null)
         {
             string mensaje = Idioma.Texto("Msg_GuardadoError") + "\n" + ex.Message;

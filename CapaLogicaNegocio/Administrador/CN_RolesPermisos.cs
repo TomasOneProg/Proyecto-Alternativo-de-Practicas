@@ -19,21 +19,25 @@ namespace CapaLogicaNegocio.Administrador
             PermisosSistema.GrupoJefeCocina, PermisosSistema.GrupoJefeSalon
         };
 
+        // Obtiene la información solicitada mediante la capa de acceso a datos y la prepara para el componente que la consume.
         public DataTable Roles()
         {
             return datos.Roles();
         }
 
+        // Obtiene la información solicitada mediante la capa de acceso a datos y la prepara para el componente que la consume.
         public DataTable Permisos()
         {
             return datos.Permisos();
         }
 
+        // Obtiene la información solicitada mediante la capa de acceso a datos y la prepara para el componente que la consume.
         public List<int> PermisosDelRol(int idGrupo)
         {
             return datos.PermisosDelRol(idGrupo);
         }
 
+        // Coordina la operación EsRolBase y procesa los parámetros recibidos para los componentes de la aplicación.
         public static bool EsRolBase(string rol)
         {
             return RolesBase.Contains(rol);
@@ -49,6 +53,7 @@ namespace CapaLogicaNegocio.Administrador
             datos.GuardarPermisos(idGrupo, permisos);
         }
 
+        // Valida y coordina el registro de la información mediante la capa de acceso a datos.
         public int CrearRol(string nombre)
         {
             if (string.IsNullOrWhiteSpace(nombre))
@@ -66,6 +71,7 @@ namespace CapaLogicaNegocio.Administrador
             return datos.CrearRol(nombre);
         }
 
+        // Coordina la operación EliminarRol y procesa los parámetros recibidos para los componentes de la aplicación.
         public void EliminarRol(int idGrupo, string rol)
         {
             if (EsRolBase(rol))

@@ -3,6 +3,7 @@ namespace CapaVistaUsuario
     /// <summary>Traducciones de la ayuda en linea (mismos temas y en el mismo orden que CV_Ayuda.cs).</summary>
     public static partial class CV_Ayuda
     {
+        // Implementa la funcionalidad T que comparten los formularios de la aplicación.
         private static TemaAyuda T(string titulo, params string[] parrafos)
         {
             return new TemaAyuda { Titulo = titulo, Texto = string.Join("\r\n\r\n", parrafos) };

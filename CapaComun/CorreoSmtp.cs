@@ -13,6 +13,7 @@ namespace CapaComun
     /// </summary>
     public static class CorreoSmtp
     {
+        // Implementa la operación Valor y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         private static string Valor(string clave, string variableEntorno)
         {
             string entorno = Environment.GetEnvironmentVariable(variableEntorno);
@@ -29,6 +30,7 @@ namespace CapaComun
             get { return Valor("SmtpHost", "SISTEMA_SMTP_HOST").Length > 0; }
         }
 
+        // Registra o envía la información recibida y coordina la operación con el servicio correspondiente.
         public static void Enviar(string para, string asunto, string cuerpo)
         {
             string host = Valor("SmtpHost", "SISTEMA_SMTP_HOST");

@@ -18,6 +18,7 @@ namespace CapaAccesoDatos.Loguin
             return Convert.ToString(dt.Rows[0][0]).Trim();
         }
 
+        // Registra la información recibida y coordina su persistencia en la base de datos.
         public void Guardar(int idUsuario, string idioma)
         {
             clsEjecutarComando ejecutar = new clsEjecutarComando();

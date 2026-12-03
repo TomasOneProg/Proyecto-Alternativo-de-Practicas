@@ -5,6 +5,7 @@ using CapaAccesoDatos;
 
 namespace CapaAccesoDatos.Administrador
 {
+    /// <summary>CD_RegistroUsuario: concentra las consultas y operaciones de persistencia relacionadas con RegistroUsuario en la base de datos.</summary>
     public class CD_RegistroUsuario
     {
         public string Apellido { get; set; }
@@ -28,6 +29,7 @@ namespace CapaAccesoDatos.Administrador
             return (valor ?? "").Replace("'", "''");
         }
 
+        // Comprueba las condiciones necesarias antes de continuar y comunica el resultado al componente que invoca el método.
         public bool ExisteUsuario(string nombreUsuario)
         {
             string sSql = "SELECT IdUsuario FROM Usuarios WHERE [Usuario] = '" + SqlTxt(nombreUsuario.Trim()) + "'";
@@ -36,11 +38,13 @@ namespace CapaAccesoDatos.Administrador
             return dt.Rows.Count > 0;
         }
 
+        // Comprueba las condiciones necesarias antes de continuar y comunica el resultado al componente que invoca el método.
         public bool ExisteDocumento(int idTipoDoc, int nroDoc)
         {
             return ObtenerIdPersonaPorDocumento(idTipoDoc, nroDoc) > 0;
         }
 
+        // Consulta la información necesaria y la devuelve al componente que la solicita mediante la capa de acceso a datos.
         public int ObtenerIdPersonaPorDocumento(int idTipoDoc, int nroDoc)
         {
             string sSql = "SELECT IdPersona FROM Personal WHERE IdTDoc = " + idTipoDoc +
@@ -54,6 +58,7 @@ namespace CapaAccesoDatos.Administrador
             return Convert.ToInt32(dt.Rows[0][0]);
         }
 
+        // Comprueba las condiciones necesarias antes de continuar y comunica el resultado al componente que invoca el método.
         public bool ExisteUsuarioPorPersona(int idPersona)
         {
             string sSql = "SELECT IdUsuario FROM Usuarios WHERE IdPersona = " + idPersona;

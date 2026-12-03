@@ -11,11 +11,13 @@ namespace CapaLogicaNegocio.Administrador
     {
         private readonly CD_GestionUsuarios datos = new CD_GestionUsuarios();
 
+        // Obtiene la información solicitada mediante la capa de acceso a datos y la prepara para el componente que la consume.
         public DataTable Listar()
         {
             return datos.Listar();
         }
 
+        // Aplica la actualización solicitada y delega su persistencia a la capa de acceso a datos.
         public void Modificar(int idUsuario, string usuario, int cambiaCada)
         {
             if (string.IsNullOrWhiteSpace(usuario))
@@ -47,6 +49,7 @@ namespace CapaLogicaNegocio.Administrador
             datos.DarDeBaja(idUsuario);
         }
 
+        // Aplica la actualización solicitada y delega su persistencia a la capa de acceso a datos.
         public void Reactivar(int idUsuario)
         {
             datos.Reactivar(idUsuario);
@@ -66,6 +69,7 @@ namespace CapaLogicaNegocio.Administrador
     {
         private const string Caracteres = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
 
+        // Coordina la operación Nueva y procesa los parámetros recibidos para los componentes de la aplicación.
         public static string Nueva(int largo)
         {
             byte[] azar = new byte[largo];

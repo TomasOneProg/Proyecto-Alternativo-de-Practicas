@@ -10,11 +10,13 @@ namespace CapaLogicaNegocio.Ventas
     {
         private readonly CD_Caja datos = new CD_Caja();
 
+        // Coordina la operación Abierta y procesa los parámetros recibidos para los componentes de la aplicación.
         public DataRow Abierta()
         {
             return datos.Abierta();
         }
 
+        // Coordina la operación Abrir y procesa los parámetros recibidos para los componentes de la aplicación.
         public int Abrir(decimal montoInicial)
         {
             if (montoInicial < 0)
@@ -42,6 +44,7 @@ namespace CapaLogicaNegocio.Ventas
             return montoInicial + datos.CobradoEnEfectivo(idCaja);
         }
 
+        // Coordina la operación Cerrar y procesa los parámetros recibidos para los componentes de la aplicación.
         public void Cerrar(int idCaja, decimal montoContado, string observaciones)
         {
             if (montoContado < 0)
@@ -51,26 +54,31 @@ namespace CapaLogicaNegocio.Ventas
             datos.Cerrar(idCaja, montoContado, observaciones, UserCache.IdUsuario);
         }
 
+        // Coordina la operación CobrosPorFormaPago y procesa los parámetros recibidos para los componentes de la aplicación.
         public DataTable CobrosPorFormaPago(int idCaja)
         {
             return datos.CobrosPorFormaPago(idCaja);
         }
 
+        // Coordina la operación TotalCobrado y procesa los parámetros recibidos para los componentes de la aplicación.
         public decimal TotalCobrado(int idCaja)
         {
             return datos.TotalCobrado(idCaja);
         }
 
+        // Coordina la operación CuentasPorMesa y procesa los parámetros recibidos para los componentes de la aplicación.
         public DataTable CuentasPorMesa()
         {
             return datos.CuentasPorMesa();
         }
 
+        // Coordina la operación PedidosSinCobrar y procesa los parámetros recibidos para los componentes de la aplicación.
         public int PedidosSinCobrar()
         {
             return datos.PedidosSinCobrar();
         }
 
+        // Obtiene la información necesaria mediante la capa de acceso a datos y la prepara para el componente que la consume.
         public DataTable Historial()
         {
             return datos.Historial();

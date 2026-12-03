@@ -7,6 +7,7 @@ using CapaComun;
 
 namespace CapaLogicaNegocio.Ventas
 {
+    /// <summary>CN_Pedido: implementa la funcionalidad de Pedido y conecta los componentes de la aplicación con las operaciones compartidas o de acceso a datos.</summary>
     public class CN_Pedido
     {
         private CD_Pedido pedido = new CD_Pedido();
@@ -39,16 +40,19 @@ namespace CapaLogicaNegocio.Ventas
             pedido.ValidarStockPedido(items);
         }
 
+        // Obtiene la información necesaria y la prepara para el componente que la consume.
         public DataTable MostrarPedido()
         {
             return pedido.Mostrar();
         }
 
+        // Implementa la operación DetallePedido y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         public DataTable DetallePedido(int idPedido)
         {
             return pedido.Detalle(idPedido);
         }
 
+        // Obtiene la información necesaria y la prepara para el componente que la consume.
         public DataTable MostrarEnElaboracion()
         {
             return pedido.MostrarEnElaboracion();
@@ -56,6 +60,7 @@ namespace CapaLogicaNegocio.Ventas
 
         private static readonly string[] Canales = { "Salon", "Barra", "Delivery" };
 
+        // Comprueba las condiciones necesarias y devuelve el resultado al componente que invoca el método.
         private void ValidarCanal()
         {
             if (!Canales.Contains(Canal))
@@ -82,6 +87,7 @@ namespace CapaLogicaNegocio.Ventas
             return pedido.InsertarPedido(Items);
         }
 
+        // Aplica la actualización solicitada y mantiene sincronizada la información relacionada.
         public void ModificarPedido()
         {
             // Solo se pueden cancelar pedidos pendientes (CU-005-002).
@@ -101,6 +107,7 @@ namespace CapaLogicaNegocio.Ventas
             pedido.CambiarEstado(idPedido, nuevoEstado);
         }
 
+        // Implementa la operación EliminarPedido y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         public void EliminarPedido()
         {
             pedido.IdPedido = IdPedido;
@@ -175,11 +182,13 @@ namespace CapaLogicaNegocio.Ventas
             return sb.ToString();
         }
 
+        // Implementa la operación EsEstado y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         private static bool EsEstado(string actual, string esperado)
         {
             return string.Equals((actual ?? "").Trim(), esperado, StringComparison.OrdinalIgnoreCase);
         }
 
+        // Implementa la operación PasarDatos y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         private void PasarDatos()
         {
             pedido.IdPedido = IdPedido;

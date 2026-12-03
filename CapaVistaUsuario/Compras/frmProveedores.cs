@@ -7,6 +7,7 @@ using CapaVistaUsuario;
 
 namespace CapaVistaUsuario.Compras
 {
+    /// <summary>frmProveedores: formulario de la interfaz que permite consultar o gestionar la información de su módulo y coordina las acciones con la lógica de negocio.</summary>
     public partial class frmProveedores : Form
     {
         CN_Proveedor Prov = new CN_Proveedor();
@@ -18,6 +19,7 @@ namespace CapaVistaUsuario.Compras
             BuscadorGrilla.Agregar(dgvProveedores, "Nombre", "RazonSocial", "CUIT", "Categoria");
         }
 
+        // Inicializa el formulario y prepara los controles y dependencias que participan en la operación.
         private void frmProveedores_Load(object sender, EventArgs e)
         {
             dgvProveedores.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
@@ -33,6 +35,7 @@ namespace CapaVistaUsuario.Compras
         }
 
         #region METODOS
+        // Implementa el comportamiento AplicarIdioma utilizado por la interfaz de la aplicación.
         private void AplicarIdioma()
         {
             this.Text = Idioma.Texto("Prov_Titulo");
@@ -53,11 +56,13 @@ namespace CapaVistaUsuario.Compras
             btnSalir.Text = Idioma.Texto("Btn_Salir");
         }
 
+        // Obtiene y presenta la información necesaria para el funcionamiento del formulario.
         private void MostrarProveedores()
         {
             dgvProveedores.DataSource = Prov.MostrarProveedor();
         }
 
+        // Implementa el comportamiento DatosValidos utilizado por la interfaz de la aplicación.
         private bool DatosValidos()
         {
             // Todos los campos son obligatorios.
@@ -75,6 +80,7 @@ namespace CapaVistaUsuario.Compras
             campo.Select();
         }
 
+        // Prepara o transfiere los datos entre los controles y los objetos de negocio utilizados por el formulario.
         private void PasarDatos(bool modificar)
         {
             Prov.IdProveedor = modificar ? Convert.ToInt32(lblID.Text) : 0;
@@ -90,6 +96,7 @@ namespace CapaVistaUsuario.Compras
         #endregion
 
         #region BOTONES
+        // Implementa el comportamiento btnAgregar_Click utilizado por la interfaz de la aplicación.
         private void btnAgregar_Click(object sender, EventArgs e)
         {
             CV_Utiles.DesbloquearControles(this);
@@ -124,6 +131,7 @@ namespace CapaVistaUsuario.Compras
             }
         }
 
+        // Implementa el comportamiento btnModificar_Click utilizado por la interfaz de la aplicación.
         private void btnModificar_Click(object sender, EventArgs e)
         {
             if (Convert.ToInt32(lblID.Text) == 0)
@@ -137,6 +145,7 @@ namespace CapaVistaUsuario.Compras
             txtNombre.Select();
         }
 
+        // Implementa el comportamiento btnGuardaCambios_Click utilizado por la interfaz de la aplicación.
         private void btnGuardaCambios_Click(object sender, EventArgs e)
         {
             if (!DatosValidos()) return;
@@ -162,6 +171,7 @@ namespace CapaVistaUsuario.Compras
             }
         }
 
+        // Implementa el comportamiento btnCancelar_Click utilizado por la interfaz de la aplicación.
         private void btnCancelar_Click(object sender, EventArgs e)
         {
             CV_Botonera.btnFormularios(this, btnCancelar);
@@ -192,12 +202,14 @@ namespace CapaVistaUsuario.Compras
             }
         }
 
+        // Implementa el comportamiento btnSalir_Click utilizado por la interfaz de la aplicación.
         private void btnSalir_Click(object sender, EventArgs e)
         {
             this.Close();
         }
         #endregion
 
+        // Implementa el comportamiento dgvProveedores_CellClick utilizado por la interfaz de la aplicación.
         private void dgvProveedores_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;

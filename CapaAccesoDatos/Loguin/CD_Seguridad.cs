@@ -9,6 +9,7 @@ namespace CapaAccesoDatos.Loguin
     /// </summary>
     public class CD_Seguridad
     {
+        // Implementa la operación T y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         private static string T(string valor)
         {
             return (valor ?? "").Replace("'", "''");
@@ -50,6 +51,7 @@ namespace CapaAccesoDatos.Loguin
             new clsEjecutarComando().EjecucionDirecta(sSql);
         }
 
+        // Implementa la operación LiberarTerminal y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         public void LiberarTerminal(string terminal)
         {
             new clsEjecutarComando().EjecucionDirecta("DELETE FROM BloqueoTerminal WHERE Terminal = N'" + T(terminal) + "'");
@@ -65,6 +67,7 @@ namespace CapaAccesoDatos.Loguin
             return dt.Rows.Count == 0 ? null : dt.Rows[0];
         }
 
+        // Registra la información recibida y coordina su persistencia en la base de datos.
         public void AbrirSesion(int idUsuario, string terminal, int idProceso)
         {
             string sSql =
@@ -75,12 +78,14 @@ namespace CapaAccesoDatos.Loguin
             new clsEjecutarComando().EjecucionDirecta(sSql);
         }
 
+        // Actualiza el estado o los datos indicados y mantiene la consistencia de la información relacionada.
         public void LatidoSesion(int idUsuario, int idProceso)
         {
             new clsEjecutarComando().EjecucionDirecta(
                 "UPDATE SesionActiva SET UltimaActividad = SYSDATETIME() WHERE IdUsuario = " + idUsuario + " AND IdProceso = " + idProceso);
         }
 
+        // Implementa la operación CerrarSesion y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         public void CerrarSesion(int idUsuario, int idProceso)
         {
             new clsEjecutarComando().EjecucionDirecta(

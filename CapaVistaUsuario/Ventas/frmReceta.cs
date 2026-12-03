@@ -46,6 +46,7 @@ namespace CapaVistaUsuario.Ventas
             Activated += (s, e) => AplicarIdioma();
         }
 
+        // Implementa el comportamiento ConstruirPantalla utilizado por el formulario y sus controles.
         private void ConstruirPantalla()
         {
             Text = Idioma.Texto("Receta_Titulo");
@@ -118,6 +119,7 @@ namespace CapaVistaUsuario.Ventas
             }
         }
 
+        // Implementa el comportamiento AplicarIdioma utilizado por el formulario y sus controles.
         private void AplicarIdioma()
         {
             Text = Idioma.Texto("Receta_Titulo");
@@ -176,6 +178,7 @@ namespace CapaVistaUsuario.Ventas
             }
         }
 
+        // Obtiene y presenta la información necesaria para el funcionamiento del formulario.
         private void Cargar()
         {
             try
@@ -195,6 +198,7 @@ namespace CapaVistaUsuario.Ventas
             }
         }
 
+        // Obtiene y presenta la información necesaria para el funcionamiento del formulario.
         private void MostrarReceta()
         {
             DataTable tabla = receta.Listar(idMenu);
@@ -223,6 +227,7 @@ namespace CapaVistaUsuario.Ventas
             }
         }
 
+        // Obtiene y presenta la información necesaria para el funcionamiento del formulario.
         private void CargarIngredienteSeleccionado()
         {
             if (dgvReceta.CurrentRow == null) return;
@@ -232,6 +237,7 @@ namespace CapaVistaUsuario.Ventas
             chkPrincipal.Checked = Convert.ToString(f.Cells["Tipo"].Value) == "Principal";
         }
 
+        // Implementa el comportamiento btnGuardar_Click utilizado por el formulario y sus controles.
         private void btnGuardar_Click(object sender, EventArgs e)
         {
             if (!obligatorios.Validar(cmbIngrediente, txtCantidad))
@@ -269,6 +275,7 @@ namespace CapaVistaUsuario.Ventas
             }
         }
 
+        // Implementa el comportamiento btnQuitar_Click utilizado por el formulario y sus controles.
         private void btnQuitar_Click(object sender, EventArgs e)
         {
             if (dgvReceta.CurrentRow == null)

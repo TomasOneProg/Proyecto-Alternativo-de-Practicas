@@ -194,12 +194,14 @@ namespace CapaVistaUsuario.Ventas
             ActualizarIngredientes();
         }
 
+        // Implementa el comportamiento T utilizado por el formulario y sus controles.
         private static string T(string es, string en, string pt)
         {
             return Idioma.Actual == Idioma.Ingles ? en :
                 Idioma.Actual == Idioma.Portugues ? pt : es;
         }
 
+        // Implementa el comportamiento AplicarIdioma utilizado por el formulario y sus controles.
         private void AplicarIdioma()
         {
             Text = T("Control de recetas", "Recipe management", "Controle de receitas");
@@ -224,6 +226,7 @@ namespace CapaVistaUsuario.Ventas
             if (dgvDetalle.Columns.Contains("Cantidad")) dgvDetalle.Columns["Cantidad"].HeaderText = T("Cantidad requerida", "Required quantity", "Quantidade necessária");
         }
 
+        // Obtiene y presenta la información necesaria para el funcionamiento del formulario.
         private void CargarProductos()
         {
             DataTable productos = recetas.ProductosDisponibles();
@@ -249,6 +252,7 @@ namespace CapaVistaUsuario.Ventas
             }
         }
 
+        // Implementa el comportamiento ActualizarIngredientes utilizado por el formulario y sus controles.
         private void ActualizarIngredientes()
         {
             int cantidad = cmbCantidadIngredientes.SelectedItem == null ? 0 : Convert.ToInt32(cmbCantidadIngredientes.SelectedItem);
@@ -267,6 +271,7 @@ namespace CapaVistaUsuario.Ventas
             }
         }
 
+        // Obtiene y presenta la información necesaria para el funcionamiento del formulario.
         private void CargarRecetas()
         {
             dgvRecetas.DataSource = recetas.Listar();
@@ -277,6 +282,7 @@ namespace CapaVistaUsuario.Ventas
         }
 
 
+        // Obtiene y presenta la información necesaria para el funcionamiento del formulario.
         private void CargarDetalleSeleccionado()
         {
             if (dgvRecetas.CurrentRow == null || !dgvRecetas.Columns.Contains("IdReceta"))
@@ -310,6 +316,7 @@ namespace CapaVistaUsuario.Ventas
             }
         }
 
+        // Implementa el comportamiento GuardarReceta utilizado por el formulario y sus controles.
         private void GuardarReceta()
         {
             try
@@ -349,6 +356,7 @@ namespace CapaVistaUsuario.Ventas
             }
         }
 
+        // Prepara o transfiere los datos entre los controles y los objetos de negocio utilizados por el formulario.
         private void LimpiarFormulario()
         {
             txtNombre.Clear();
@@ -360,6 +368,7 @@ namespace CapaVistaUsuario.Ventas
             txtNombre.Focus();
         }
 
+        // Implementa el comportamiento EliminarReceta utilizado por el formulario y sus controles.
         private void EliminarReceta()
         {
             if (dgvRecetas.CurrentRow == null)
@@ -375,6 +384,7 @@ namespace CapaVistaUsuario.Ventas
             catch (Exception ex) { MessageBox.Show(T("No se pudo eliminar la receta: ", "Could not delete the recipe: ", "Não foi possível excluir a receita: ") + ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error); }
         }
 
+        // Implementa el comportamiento AsignarUnidadProducto utilizado por el formulario y sus controles.
         private void AsignarUnidadProducto(int indice)
         {
             if (cmbIngredientes[indice].SelectedIndex < 0 ||

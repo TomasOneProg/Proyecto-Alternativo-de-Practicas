@@ -89,26 +89,31 @@ namespace CapaVistaUsuario
             }
         }
 
+        // Implementa el comportamiento DosColumnas utilizado por la interfaz de la aplicación.
         public void DosColumnas()
         {
             Distribuir(Izquierda, Derecha);
         }
 
+        // Implementa el comportamiento DosFilas utilizado por la interfaz de la aplicación.
         public void DosFilas()
         {
             Distribuir(Arriba, Abajo);
         }
 
+        // Implementa el comportamiento TresVentanas utilizado por la interfaz de la aplicación.
         public void TresVentanas()
         {
             Distribuir(Izquierda, ArribaDerecha, AbajoDerecha);
         }
 
+        // Implementa el comportamiento CuatroVentanas utilizado por la interfaz de la aplicación.
         public void CuatroVentanas()
         {
             Distribuir(ArribaIzquierda, ArribaDerecha, AbajoIzquierda, AbajoDerecha);
         }
 
+        // Implementa el comportamiento Abiertas utilizado por la interfaz de la aplicación.
         private List<Form> Abiertas()
         {
             return principal.MdiChildren.Where(f => !f.IsDisposed && f.Visible).ToList();
@@ -129,6 +134,7 @@ namespace CapaVistaUsuario
             }
         }
 
+        // Implementa el comportamiento Encajar utilizado por la interfaz de la aplicación.
         private void Encajar(Form ventana, RectangleF zona)
         {
             zonas[ventana] = zona;
@@ -139,6 +145,7 @@ namespace CapaVistaUsuario
             ventana.Bounds = EnArea(zona);
         }
 
+        // Implementa el comportamiento EnArea utilizado por la interfaz de la aplicación.
         private Rectangle EnArea(RectangleF zona)
         {
             Size total = area.ClientSize;
@@ -149,6 +156,7 @@ namespace CapaVistaUsuario
                 (int)(zona.Bottom * total.Height) - y);
         }
 
+        // Implementa el comportamiento Reacomodar utilizado por la interfaz de la aplicación.
         private void Reacomodar()
         {
             if (principal.WindowState == FormWindowState.Minimized || area.ClientSize.Width <= 0)
@@ -180,6 +188,7 @@ namespace CapaVistaUsuario
             }
         }
 
+        // Implementa el comportamiento AlEmpezarArrastre utilizado por la interfaz de la aplicación.
         private void AlEmpezarArrastre(object sender, EventArgs e)
         {
             arrastrada = (Form)sender;
@@ -209,6 +218,7 @@ namespace CapaVistaUsuario
             }
         }
 
+        // Implementa el comportamiento AlSoltar utilizado por la interfaz de la aplicación.
         private void AlSoltar(object sender, EventArgs e)
         {
             Form ventana = (Form)sender;
@@ -242,6 +252,7 @@ namespace CapaVistaUsuario
             }
         }
 
+        // Implementa el comportamiento ZonaEn utilizado por la interfaz de la aplicación.
         private RectangleF? ZonaEn(Point p)
         {
             Size total = area.ClientSize;

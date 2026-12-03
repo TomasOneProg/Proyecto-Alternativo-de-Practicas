@@ -6,6 +6,7 @@ using CapaVistaUsuario;
 
 namespace CapaVistaUsuario.Administrador.ABMsUbicaciones
 {
+    /// <summary>frmABMProvincia: formulario de la interfaz que permite gestionar la información correspondiente y comunica las acciones del usuario con la lógica de negocio.</summary>
     public partial class frmABMProvincia : Form
     {
         CLN_Provincia Provi = new CLN_Provincia();
@@ -16,6 +17,7 @@ namespace CapaVistaUsuario.Administrador.ABMsUbicaciones
             BuscadorGrilla.Agregar(dataGridView1, "Provincia");
         }
 
+        // Implementa el comportamiento ABMProvincia_Load utilizado por los formularios de la aplicación.
         private void ABMProvincia_Load(object sender, EventArgs e)
         {
             // Controles heredados del diseño anterior que este ABM no utiliza
@@ -34,6 +36,7 @@ namespace CapaVistaUsuario.Administrador.ABMsUbicaciones
 
         #region METODOS
 
+        // Implementa el comportamiento AplicarIdioma utilizado por los formularios de la aplicación.
         private void AplicarIdioma()
         {
             this.Text = Idioma.Texto("ABMProvincia_Titulo");
@@ -45,11 +48,13 @@ namespace CapaVistaUsuario.Administrador.ABMsUbicaciones
             button4.Text = Idioma.Texto("Btn_Atras");
         }
 
+        // Obtiene y presenta la información necesaria para el funcionamiento del formulario.
         private void MostrarProvincias()
         {
             dataGridView1.DataSource = Provi.MostrarProvincia();
         }
 
+        // Modifica el estado de los controles para mantener la interfaz en el modo de trabajo correspondiente.
         private void LimpiarCampos()
         {
             lblID.Text = "0";
@@ -57,6 +62,7 @@ namespace CapaVistaUsuario.Administrador.ABMsUbicaciones
             txtprovincia.Select();
         }
 
+        // Implementa el comportamiento DatosValidos utilizado por los formularios de la aplicación.
         private bool DatosValidos()
         {
             if (txtprovincia.Text.Trim().Length == 0)
@@ -68,6 +74,7 @@ namespace CapaVistaUsuario.Administrador.ABMsUbicaciones
             return true;
         }
 
+        // Implementa el comportamiento PasarDatos utilizado por los formularios de la aplicación.
         private void PasarDatos(bool modificar)
         {
             Provi.IdProvincia = modificar ? Convert.ToInt32(lblID.Text) : 0;
@@ -159,6 +166,7 @@ namespace CapaVistaUsuario.Administrador.ABMsUbicaciones
             txtprovincia.Text = fila.Cells["Provincia"].Value.ToString();
         }
 
+        // Implementa el comportamiento txtprovincia_TextChanged utilizado por los formularios de la aplicación.
         private void txtprovincia_TextChanged(object sender, EventArgs e)
         {
         }

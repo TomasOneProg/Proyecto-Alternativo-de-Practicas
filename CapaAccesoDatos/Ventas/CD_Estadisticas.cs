@@ -5,8 +5,10 @@ using CapaAccesoDatos;
 
 namespace CapaAccesoDatos.Ventas
 {
+    /// <summary>CD_Estadisticas: implementa operaciones de acceso a datos de Estadisticas y consulta o actualiza las tablas correspondientes de SQL Server.</summary>
     public class CD_Estadisticas
     {
+        // Implementa la operación ResumenPedidosPorEstado y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         public DataTable ResumenPedidosPorEstado()
         {
             string sSql = "SELECT Estado, COUNT(*) AS Cantidad, SUM(PrecioTotal) AS Total " +
@@ -59,6 +61,7 @@ namespace CapaAccesoDatos.Ventas
             return new clsEjecutarComando().Ejecutar(sSql);
         }
 
+        // Implementa la operación PedidosDelDia y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         public DataTable PedidosDelDia()
         {
             string sSql = "SELECT IdPedido, NombreCliente, Cantidad, Estado, PrecioTotal, Fecha " +

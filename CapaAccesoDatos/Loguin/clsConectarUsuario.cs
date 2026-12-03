@@ -8,9 +8,11 @@ using CapaComun;
 
 namespace CapaAccesoDatos
 {
+    /// <summary>clsConectarUsuario: implementa operaciones de acceso a datos de ConectarUsuario y consulta o actualiza las tablas correspondientes de SQL Server.</summary>
     public class clsConectarUsuario : clsConexion
 
     {
+        // Implementa la operación Login y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         public bool Login(string user, string pass)
         {
             string sSql = "SELECT Usuarios.IdUsuario, Usuarios.Usuario, Usuarios.Password, Usuarios.IdPersona, Usuarios.FechaAlta, Usuarios.FechaBaja, Usuarios.CambiaCada, Usuarios.FechaUltimoCambio, Usuarios.UsuarioDesactivado, Usuarios.FechaDesactivacion, Personal.Apellido, Personal.Nombres, Cargos.Cargo, Usuarios.DebeCambiarPassword " +

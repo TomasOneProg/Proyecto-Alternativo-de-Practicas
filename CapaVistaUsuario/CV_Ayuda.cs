@@ -7,6 +7,7 @@ namespace CapaVistaUsuario
         public string Titulo { get; set; }
         public string Texto { get; set; }
 
+        // Implementa el comportamiento ToString utilizado por los formularios de la aplicación.
         public override string ToString()
         {
             return Titulo;

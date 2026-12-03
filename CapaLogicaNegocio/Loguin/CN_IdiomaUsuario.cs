@@ -18,6 +18,7 @@ namespace CapaLogicaNegocio.Loguin
             }
         }
 
+        // Valida y coordina el registro o inicio de la operación mediante la capa de acceso a datos.
         public void GuardarIdioma(int idUsuario, string idioma)
         {
             datos.Guardar(idUsuario, idioma);

@@ -19,6 +19,7 @@ namespace CapaVistaUsuario
     {
         private static readonly Color ColorError = Color.FromArgb(255, 170, 170);
 
+        /// <summary>CV_Validaciones: componente auxiliar de presentación que centraliza una funcionalidad reutilizable para los formularios y evita repetir su implementación en cada pantalla.</summary>
         private class Estilo
         {
             public Color Fondo;
@@ -109,6 +110,7 @@ namespace CapaVistaUsuario
             }
         }
 
+        // Implementa la funcionalidad Desmarcar que comparten los formularios de la aplicación.
         public void Desmarcar(Control c)
         {
             Estilo original;
@@ -127,6 +129,7 @@ namespace CapaVistaUsuario
             marcados.Remove(c);
         }
 
+        // Ajusta el estado o la presentación del recurso indicado para mantener el comportamiento esperado de la interfaz.
         public void LimpiarMarcas()
         {
             foreach (Control c in new List<Control>(marcados.Keys))
@@ -135,6 +138,7 @@ namespace CapaVistaUsuario
             }
         }
 
+        // Implementa la funcionalidad EstaVacio que comparten los formularios de la aplicación.
         public static bool EstaVacio(Control c)
         {
             TextBox texto = c as TextBox;
@@ -163,6 +167,7 @@ namespace CapaVistaUsuario
             return false;
         }
 
+        // Implementa la funcionalidad Observar que comparten los formularios de la aplicación.
         private void Observar(Control c)
         {
             if (!observados.Add(c))
@@ -203,6 +208,7 @@ namespace CapaVistaUsuario
         private const int MaxDni = 8;
         private const int MaxOtros = 9;
 
+        // Implementa la funcionalidad EsDni que comparten los formularios de la aplicación.
         public static bool EsDni(ComboBox tipo)
         {
             return string.Equals((tipo.Text ?? string.Empty).Trim(), "DNI", StringComparison.OrdinalIgnoreCase);
@@ -224,6 +230,7 @@ namespace CapaVistaUsuario
             ajustar(null, EventArgs.Empty);
         }
 
+        // Comprueba las condiciones necesarias y comunica el resultado al componente que invoca el método.
         public static bool Validar(CV_Obligatorios obligatorios, ComboBox tipo, TextBox nro)
         {
             string texto = nro.Text.Trim();
@@ -244,6 +251,7 @@ namespace CapaVistaUsuario
             return true;
         }
 
+        // Implementa la funcionalidad Rechazar que comparten los formularios de la aplicación.
         private static bool Rechazar(CV_Obligatorios obligatorios, TextBox nro, string clave)
         {
             obligatorios.Marcar(nro);
@@ -278,6 +286,7 @@ namespace CapaVistaUsuario
             if (actualizar != null) actualizar();
         }
 
+        // Implementa la funcionalidad Calcular que comparten los formularios de la aplicación.
         public static int Calcular(System.DateTime nacimiento)
         {
             System.DateTime hoy = System.DateTime.Today;

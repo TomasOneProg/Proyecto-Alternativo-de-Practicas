@@ -23,6 +23,7 @@ namespace CapaVistaUsuario
         private const float MaximoAltoBoton = 1.5f;
         private const int AnchoMinimoColumna = 90;
 
+        /// <summary>CV_Escalado: componente auxiliar de presentación que centraliza una funcionalidad reutilizable para los formularios y evita repetir su implementación en cada pantalla.</summary>
         private class Base
         {
             public Control Control;
@@ -85,6 +86,7 @@ namespace CapaVistaUsuario
             };
         }
 
+        // Registra o genera la información correspondiente para que pueda ser utilizada por el resto de la aplicación.
         private void Registrar(Control contenedor)
         {
             foreach (Control control in contenedor.Controls)
@@ -141,6 +143,7 @@ namespace CapaVistaUsuario
             grilla.ColumnAdded += (s, e) => e.Column.MinimumWidth = AnchoMinimoColumna;
         }
 
+        // Implementa la funcionalidad Aplicar que comparten los formularios de la aplicación.
         private void Aplicar()
         {
             if (aplicando || formulario.WindowState == FormWindowState.Minimized ||
@@ -178,6 +181,7 @@ namespace CapaVistaUsuario
             }
         }
 
+        // Implementa la funcionalidad Ubicar que comparten los formularios de la aplicación.
         private void Ubicar(Base b, float letra)
         {
             Control control = b.Control;
@@ -217,11 +221,13 @@ namespace CapaVistaUsuario
                 (int)(r.Width * ancho), (int)(r.Height * alto));
         }
 
+        // Implementa la funcionalidad Factor que comparten los formularios de la aplicación.
         private static float Factor(int actual, int original)
         {
             return original <= 0 ? 1f : Math.Max(MinimoEscala, (float)actual / original);
         }
 
+        // Implementa la funcionalidad Letra que comparten los formularios de la aplicación.
         private Font Letra(Font original, float factor)
         {
             string clave = original.FontFamily.Name + "|" + original.Size + "|" + original.Style + "|" + factor;

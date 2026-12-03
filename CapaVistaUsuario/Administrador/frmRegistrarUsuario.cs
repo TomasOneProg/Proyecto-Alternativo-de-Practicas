@@ -7,6 +7,7 @@ using CapaLogicaNegocio.Administrador;
 
 namespace CapaVistaUsuario.Administrador
 {
+    /// <summary>frmRegistrarUsuario: formulario de administración que presenta los datos al usuario y coordina las acciones con la capa de lógica de negocio.</summary>
     public partial class frmRegistrarUsuario : Form
     {
         private readonly CN_RegistroUsuario registro = new CN_RegistroUsuario();
@@ -48,6 +49,7 @@ namespace CapaVistaUsuario.Administrador
             grpPersonal.Controls.AddRange(new Control[] { lblCalle, txtCalle, lblNroCalle, txtNroCalle });
         }
 
+        // Inicializa el formulario y prepara los controles y dependencias que participan en la operación.
         private void frmRegistrarUsuario_Load(object sender, EventArgs e)
         {
             AplicarIdioma();
@@ -64,6 +66,7 @@ namespace CapaVistaUsuario.Administrador
             CV_Documento.Configurar(cmbTipoDoc, txtNroDoc);
         }
 
+        // Implementa el comportamiento AplicarIdioma utilizado por el formulario y sus controles.
         private void AplicarIdioma()
         {
             this.Text = Idioma.Texto("RegistrarUsuario_Titulo");
@@ -89,6 +92,7 @@ namespace CapaVistaUsuario.Administrador
             btnSalir.Text = Idioma.Texto("Btn_Salir");
         }
 
+        // Implementa el comportamiento btnRegistrar_Click utilizado por el formulario y sus controles.
         private void btnRegistrar_Click(object sender, EventArgs e)
         {
             if (!ValidarCampos())
@@ -204,6 +208,7 @@ namespace CapaVistaUsuario.Administrador
             return true;
         }
 
+        // Prepara o transfiere los datos entre los controles y los objetos de negocio utilizados por el formulario.
         private void PasarDatos()
         {
             registro.Apellido = txtApellido.Text.Trim();
@@ -224,11 +229,13 @@ namespace CapaVistaUsuario.Administrador
             registro.IdGrupo = Convert.ToInt32(cmbGrupo.SelectedValue);
         }
 
+        // Implementa el comportamiento btnLimpiar_Click utilizado por el formulario y sus controles.
         private void btnLimpiar_Click(object sender, EventArgs e)
         {
             LimpiarFormulario();
         }
 
+        // Prepara o transfiere los datos entre los controles y los objetos de negocio utilizados por el formulario.
         private void LimpiarFormulario()
         {
             txtApellido.Clear();
@@ -251,6 +258,7 @@ namespace CapaVistaUsuario.Administrador
             txtApellido.Focus();
         }
 
+        // Implementa el comportamiento btnSalir_Click utilizado por el formulario y sus controles.
         private void btnSalir_Click(object sender, EventArgs e)
         {
             Close();

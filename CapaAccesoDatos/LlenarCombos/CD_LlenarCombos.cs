@@ -7,6 +7,7 @@
 */
 namespace CapaAccesoDatos
 {
+    /// <summary>CD_LlenarCombos: reúne las operaciones de LlenarCombos y conecta el resto del sistema con los datos almacenados en SQL Server.</summary>
     public class CD_LlenarCombos : clsConexion 
     {
 
@@ -37,6 +38,7 @@ namespace CapaAccesoDatos
         #endregion
 
 
+        // Consulta o carga la información necesaria y la devuelve al componente que la solicita desde la capa de acceso a datos.
         public DataTable CargarCMB()
         {
             string sSql;
@@ -53,6 +55,7 @@ namespace CapaAccesoDatos
             return Ejecutar.Ejecutar(sSql);
         }
 
+        // Consulta o carga la información necesaria y la devuelve al componente que la solicita desde la capa de acceso a datos.
         public DataTable CargarCMBPersonal()
         {         
             string  sSql = "SELECT IdPersona, Apellido, Nombre  FROM Personal ORDER BY Apellido";

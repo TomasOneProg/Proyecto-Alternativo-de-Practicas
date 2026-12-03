@@ -37,6 +37,7 @@ namespace CapaVistaUsuario.Ventas
             Load += (s, e) => Cargar();
         }
 
+        // Implementa el comportamiento ConstruirPantalla utilizado por el formulario y sus controles.
         private void ConstruirPantalla()
         {
             Text = Idioma.Texto("Elab_Titulo");
@@ -90,6 +91,7 @@ namespace CapaVistaUsuario.Ventas
             }
         }
 
+        // Implementa el comportamiento ConfigurarGrilla utilizado por el formulario y sus controles.
         private static void ConfigurarGrilla(DataGridView g, Point ubicacion, Size tamano)
         {
             g.Location = ubicacion;
@@ -103,6 +105,7 @@ namespace CapaVistaUsuario.Ventas
             g.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         }
 
+        // Obtiene y presenta la información necesaria para el funcionamiento del formulario.
         private void Cargar()
         {
             try
@@ -131,6 +134,7 @@ namespace CapaVistaUsuario.Ventas
             }
         }
 
+        // Implementa el comportamiento PedidoElegido utilizado por el formulario y sus controles.
         private bool PedidoElegido(out int idPedido, out string estado)
         {
             idPedido = 0;
@@ -175,6 +179,7 @@ namespace CapaVistaUsuario.Ventas
             }
         }
 
+        // Implementa el comportamiento btnCancelarElab_Click utilizado por el formulario y sus controles.
         private void btnCancelarElab_Click(object sender, EventArgs e)
         {
             int id;

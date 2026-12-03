@@ -5,6 +5,7 @@ using CapaAccesoDatos.Ventas;
 
 namespace CapaLogicaNegocio.Ventas
 {
+    /// <summary>CN_Menu: implementa la funcionalidad de Menu y conecta los componentes de la aplicación con las operaciones compartidas o de acceso a datos.</summary>
     public class CN_Menu
     {
         private CD_Menu menu = new CD_Menu();
@@ -24,33 +25,39 @@ namespace CapaLogicaNegocio.Ventas
         #endregion
 
         #region METODOS
+        // Obtiene la información necesaria y la prepara para el componente que la consume.
         public DataTable MostrarMenu()
         {
             return menu.Mostrar();
         }
 
+        // Valida y coordina el registro de la información mediante los componentes correspondientes.
         public void InsertarMenu()
         {
             PasarDatos();
             menu.InsertarMenu();
         }
 
+        // Aplica la actualización solicitada y mantiene sincronizada la información relacionada.
         public void ModificarMenu()
         {
             PasarDatos();
             menu.ModificarMenu();
         }
 
+        // Aplica la actualización solicitada y mantiene sincronizada la información relacionada.
         public void CambiarDisponibilidad(int idMenu, bool disponible)
         {
             menu.CambiarDisponibilidad(idMenu, disponible);
         }
 
+        // Implementa la operación Categorias y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         public DataTable Categorias()
         {
             return menu.Categorias();
         }
 
+        // Implementa la operación CantidadAfectados y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         public int CantidadAfectados(string categoria)
         {
             return menu.CantidadAfectados(categoria);
@@ -66,12 +73,14 @@ namespace CapaLogicaNegocio.Ventas
             return menu.ActualizarPrecios(porcentaje, categoria);
         }
 
+        // Implementa la operación EliminarMenu y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         public void EliminarMenu()
         {
             menu.IdMenu = IdMenu;
             menu.EliminarMenu();
         }
 
+        // Implementa la operación PasarDatos y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         private void PasarDatos()
         {
             menu.IdMenu = IdMenu;

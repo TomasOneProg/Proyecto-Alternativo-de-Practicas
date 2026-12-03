@@ -126,6 +126,7 @@ namespace CapaVistaUsuario.Ventas
             };
         }
 
+        // Implementa el comportamiento Fila utilizado por el formulario y sus controles.
         private void Fila(Control campo, string claveEtiqueta, int x, int y, int anchoEtiqueta, int anchoCampo)
         {
             Label etiqueta = new Label { AutoSize = true, Text = Idioma.Texto(claveEtiqueta), Location = new Point(x, y + 3) };
@@ -135,6 +136,7 @@ namespace CapaVistaUsuario.Ventas
             Controls.Add(campo);
         }
 
+        // Obtiene y presenta la información necesaria para el funcionamiento del formulario.
         private void CargarIngredientes()
         {
             DataTable productos = receta.ProductosDisponibles();
@@ -148,6 +150,7 @@ namespace CapaVistaUsuario.Ventas
             cmbIngrediente.ValueMember = "IdProducto";
         }
 
+        // Implementa el comportamiento LeerDecimal utilizado por el formulario y sus controles.
         private static bool LeerDecimal(TextBox caja, out decimal? valor)
         {
             valor = null;
@@ -196,6 +199,7 @@ namespace CapaVistaUsuario.Ventas
             }
         }
 
+        // Prepara o transfiere los datos entre los controles y los objetos de negocio utilizados por el formulario.
         private void Limpiar()
         {
             foreach (TextBox t in new[] { txtRegion, txtCategoria, txtPopularidad, txtTemporada, txtTipoEvento, txtPrecioMin, txtPrecioMax, txtTiempoMax })

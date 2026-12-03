@@ -22,6 +22,7 @@ namespace Pruebas
             return Environment.GetEnvironmentVariable("SISTEMA_DB_CONNECTION");
         }
 
+        // Implementa la operación Escalar utilizada por el punto de entrada o las pruebas del proyecto.
         private static object Escalar(string sql)
         {
             using (SqlConnection cn = new SqlConnection(Cadena()))
@@ -32,6 +33,7 @@ namespace Pruebas
             }
         }
 
+        // Coordina el inicio o la ejecución del componente y prepara los recursos necesarios para continuar.
         private static void Ejecutar(string sql)
         {
             using (SqlConnection cn = new SqlConnection(Cadena()))
@@ -42,18 +44,21 @@ namespace Pruebas
             }
         }
 
+        // Implementa la operación Num utilizada por el punto de entrada o las pruebas del proyecto.
         private static decimal Num(string sql)
         {
             object o = Escalar(sql);
             return o == null || o == DBNull.Value ? 0m : Convert.ToDecimal(o);
         }
 
+        // Implementa la operación Entrar utilizada por el punto de entrada o las pruebas del proyecto.
         private static bool Entrar(string usuario, string clave = "123")
         {
             UserCache.Limpiar();
             return new clsLogicaLoguin().LoginUser(usuario, clave).Item1;
         }
 
+        // Implementa la operación CerrarCajas utilizada por el punto de entrada o las pruebas del proyecto.
         private static void CerrarCajas()
         {
             Ejecutar("UPDATE Caja SET Cierre = SYSDATETIME(), IdUsuarioCierre = IdUsuarioApertura, TotalCobrado = 0, MontoContado = 0 WHERE Cierre IS NULL");
@@ -79,11 +84,13 @@ namespace Pruebas
                 Ejecutar("INSERT INTO RecetaIngrediente (IdMenu, IdProducto, Cantidad, EsPrincipal) VALUES (" + IdMenu + ", " + IdProducto + ", 3, 1)");
             }
 
+            // Implementa la operación Stock utilizada por el punto de entrada o las pruebas del proyecto.
             public decimal Stock()
             {
                 return Num("SELECT ISNULL(SUM(Cantidad), 0) FROM Stock WHERE IdProducto = " + IdProducto);
             }
 
+            // Implementa la operación Pedido utilizada por el punto de entrada o las pruebas del proyecto.
             public CN_Pedido Pedido(int cantidad)
             {
                 CN_Pedido p = new CN_Pedido
@@ -112,6 +119,7 @@ namespace Pruebas
             return baseCuit + d;
         }
 
+        // Implementa la operación EstadoPedido utilizada por el punto de entrada o las pruebas del proyecto.
         private static string EstadoPedido(int id)
         {
             return Convert.ToString(Escalar("SELECT Estado FROM Pedido WHERE IdPedido = " + id));

@@ -8,6 +8,7 @@ using CapaVistaUsuario;
 
 namespace CapaVistaUsuario.Administrador
 {
+    /// <summary>frmBitacora: formulario de administración que presenta los datos al usuario y coordina las acciones con la capa de lógica de negocio.</summary>
     public partial class frmBitacora : Form
     {
         private readonly CN_Bitacora bit = new CN_Bitacora();
@@ -19,6 +20,7 @@ namespace CapaVistaUsuario.Administrador
             InitializeComponent();
         }
 
+        // Inicializa el formulario y prepara los controles y dependencias que participan en la operación.
         private void frmBitacora_Load(object sender, EventArgs e)
         {
             dgvBitacora.ReadOnly = true;
@@ -36,6 +38,7 @@ namespace CapaVistaUsuario.Administrador
             CargarGrilla();
         }
 
+        // Implementa el comportamiento AplicarIdioma utilizado por el formulario y sus controles.
         private void AplicarIdioma()
         {
             Text = Idioma.Texto("Bitacora_Titulo");
@@ -50,6 +53,7 @@ namespace CapaVistaUsuario.Administrador
             btnSalir.Text = Idioma.Texto("Btn_Salir");
         }
 
+        // Obtiene y presenta la información necesaria para el funcionamiento del formulario.
         private void CargarGrilla()
         {
             DateTime? desde = dtpFechaDesde.Checked ? dtpFechaDesde.Value.Date : (DateTime?)null;
@@ -78,6 +82,7 @@ namespace CapaVistaUsuario.Administrador
             }
         }
 
+        // Implementa el comportamiento AjustarColumnasGrilla utilizado por el formulario y sus controles.
         private void AjustarColumnasGrilla()
         {
             if (dgvBitacora.Columns.Count == 0)
@@ -103,11 +108,13 @@ namespace CapaVistaUsuario.Administrador
             }
         }
 
+        // Implementa el comportamiento btnFiltrar_Click utilizado por el formulario y sus controles.
         private void btnFiltrar_Click(object sender, EventArgs e)
         {
             CargarGrilla();
         }
 
+        // Implementa el comportamiento btnLimpiarFiltros_Click utilizado por el formulario y sus controles.
         private void btnLimpiarFiltros_Click(object sender, EventArgs e)
         {
             txtFiltroEvento.Clear();
@@ -117,6 +124,7 @@ namespace CapaVistaUsuario.Administrador
             CargarGrilla();
         }
 
+        // Implementa el comportamiento Filtros_KeyDown utilizado por el formulario y sus controles.
         private void Filtros_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Enter)
@@ -127,6 +135,7 @@ namespace CapaVistaUsuario.Administrador
             }
         }
 
+        // Implementa el comportamiento dgvBitacora_CellClick utilizado por el formulario y sus controles.
         private void dgvBitacora_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex >= 0)
@@ -135,6 +144,7 @@ namespace CapaVistaUsuario.Administrador
             }
         }
 
+        // Implementa el comportamiento dgvBitacora_SelectionChanged utilizado por el formulario y sus controles.
         private void dgvBitacora_SelectionChanged(object sender, EventArgs e)
         {
             if (dgvBitacora.SelectedRows.Count > 0)
@@ -152,6 +162,7 @@ namespace CapaVistaUsuario.Administrador
             }
         }
 
+        // Obtiene y presenta la información necesaria para el funcionamiento del formulario.
         private void MostrarBotonDetalle()
         {
             btnVerDetalle.Visible = dgvBitacora.SelectedRows.Count > 0;
@@ -161,6 +172,7 @@ namespace CapaVistaUsuario.Administrador
             }
         }
 
+        // Implementa el comportamiento btnVerDetalle_Click utilizado por el formulario y sus controles.
         private void btnVerDetalle_Click(object sender, EventArgs e)
         {
             if (dgvBitacora.SelectedRows.Count == 0)
@@ -178,6 +190,7 @@ namespace CapaVistaUsuario.Administrador
             }
         }
 
+        // Implementa el comportamiento ExpandirPanelDetalle utilizado por el formulario y sus controles.
         private void ExpandirPanelDetalle()
         {
             CargarTextoDetalle();
@@ -187,6 +200,7 @@ namespace CapaVistaUsuario.Administrador
             btnVerDetalle.Text = Idioma.Texto("Bitacora_OcultarDetalle");
         }
 
+        // Implementa el comportamiento OcultarPanelDetalle utilizado por el formulario y sus controles.
         private void OcultarPanelDetalle()
         {
             panelDetalle.Visible = false;
@@ -199,6 +213,7 @@ namespace CapaVistaUsuario.Administrador
             }
         }
 
+        // Obtiene y presenta la información necesaria para el funcionamiento del formulario.
         private void CargarTextoDetalle()
         {
             if (dgvBitacora.SelectedRows.Count == 0)
@@ -221,6 +236,7 @@ namespace CapaVistaUsuario.Administrador
             txtDetalleCompleto.Text = sb.ToString();
         }
 
+        // Implementa el comportamiento AgregarLinea utilizado por el formulario y sus controles.
         private static void AgregarLinea(StringBuilder sb, string etiqueta, DataGridViewRow fila, string columna)
         {
             string valor = ObtenerValorCelda(fila, columna);
@@ -230,6 +246,7 @@ namespace CapaVistaUsuario.Administrador
             }
         }
 
+        // Obtiene y presenta la información necesaria para el funcionamiento del formulario.
         private static string ObtenerValorCelda(DataGridViewRow fila, string nombreColumna)
         {
             if (!fila.DataGridView.Columns.Contains(nombreColumna))
@@ -248,6 +265,7 @@ namespace CapaVistaUsuario.Administrador
             return valor.ToString();
         }
 
+        // Implementa el comportamiento btnSalir_Click utilizado por el formulario y sus controles.
         private void btnSalir_Click(object sender, EventArgs e)
         {
             Close();

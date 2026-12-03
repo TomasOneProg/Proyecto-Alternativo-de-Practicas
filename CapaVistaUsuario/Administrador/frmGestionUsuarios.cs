@@ -97,6 +97,7 @@ namespace CapaVistaUsuario.Administrador
             Load += (s, e) => Cargar();
         }
 
+        // Obtiene y presenta la información necesaria para el funcionamiento del formulario.
         private void Cargar()
         {
             try
@@ -142,6 +143,7 @@ namespace CapaVistaUsuario.Administrador
             }
         }
 
+        // Obtiene y presenta la información necesaria para el funcionamiento del formulario.
         private void CargarSeleccion()
         {
             if (dgvUsuarios.CurrentRow == null) return;
@@ -152,6 +154,7 @@ namespace CapaVistaUsuario.Administrador
             obligatorios.LimpiarMarcas();
         }
 
+        // Implementa el comportamiento HaySeleccion utilizado por el formulario y sus controles.
         private bool HaySeleccion()
         {
             if (idSeleccionado == 0 || dgvUsuarios.CurrentRow == null)
@@ -162,6 +165,7 @@ namespace CapaVistaUsuario.Administrador
             return true;
         }
 
+        // Implementa el comportamiento NombreSeleccionado utilizado por el formulario y sus controles.
         private string NombreSeleccionado()
         {
             return Convert.ToString(dgvUsuarios.CurrentRow.Cells["Usuario"].Value);
@@ -187,6 +191,7 @@ namespace CapaVistaUsuario.Administrador
             }
         }
 
+        // Implementa el comportamiento btnGuardar_Click utilizado por el formulario y sus controles.
         private void btnGuardar_Click(object sender, EventArgs e)
         {
             if (!HaySeleccion() || !obligatorios.Validar(txtUsuario, txtCambiaCada)) return;
@@ -214,6 +219,7 @@ namespace CapaVistaUsuario.Administrador
                 string.Format(Idioma.Texto("Msg_UsuarioBaja"), nombre));
         }
 
+        // Implementa el comportamiento btnReactivar_Click utilizado por el formulario y sus controles.
         private void btnReactivar_Click(object sender, EventArgs e)
         {
             if (!HaySeleccion()) return;

@@ -6,6 +6,7 @@ using CapaAccesoDatos.Administrador;
 
 namespace CapaLogicaNegocio.Administrador
 {
+    /// <summary>CN_Personas: aplica las reglas de negocio de Personas y coordina las solicitudes de la interfaz con la capa de acceso a datos.</summary>
     public class CN_Personas
     {
         private CD_Personas personas = new CD_Personas();
@@ -116,6 +117,7 @@ namespace CapaLogicaNegocio.Administrador
 
         #region METODOS
 
+        // Obtiene la información solicitada mediante la capa de acceso a datos y la prepara para el componente que la consume.
         public DataTable MostrarPersona()
         {
             DataTable tabla = new DataTable();
@@ -123,24 +125,28 @@ namespace CapaLogicaNegocio.Administrador
             return tabla;
         }
 
+        // Valida y coordina el registro de la información mediante la capa de acceso a datos.
         public void InsertarPersona()
         {
             PasarDatos();
             personas.InsertarPersona();
         }
 
+        // Aplica la actualización solicitada y delega su persistencia a la capa de acceso a datos.
         public void ModificarPersona()
         {
             PasarDatos();
             personas.ModificarPersona();
         }
 
+        // Coordina la operación EliminarPersona y procesa los parámetros recibidos para los componentes de la aplicación.
         public void EliminarPersona()
         {
             personas.IdPersona = idpersona;
             personas.EliminarPersona();
         }
 
+        // Coordina la operación PasarDatos y procesa los parámetros recibidos para los componentes de la aplicación.
         private void PasarDatos()
         {
             personas.IdPersona = idpersona;

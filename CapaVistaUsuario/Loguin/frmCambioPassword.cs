@@ -14,6 +14,7 @@ using CapaVistaUsuario;
 
 namespace CapaVistaUsuario.Loguin
 {
+    /// <summary>frmCambioPassword: formulario de la interfaz que permite consultar o gestionar la información de su módulo y coordina las acciones con la lógica de negocio.</summary>
     public partial class frmCambioPassword : Form
     {
         /// <summary>true cuando se abre desde el ingreso por una contraseña temporal: el cambio es obligatorio.</summary>
@@ -23,6 +24,7 @@ namespace CapaVistaUsuario.Loguin
         {
             InitializeComponent();
         }
+        // Inicializa el formulario y prepara los controles y dependencias que participan en la operación.
         private void frmCambioPassword_Load(object sender, EventArgs e)
         {
             txtPassActual.UseSystemPasswordChar = true;
@@ -39,6 +41,7 @@ namespace CapaVistaUsuario.Loguin
 
         }
 
+        // Implementa el comportamiento btnCambiar_Click utilizado por la interfaz de la aplicación.
         private void btnCambiar_Click(object sender, EventArgs e)
         {
             CL_clsCambioPass CP = new CL_clsCambioPass();
@@ -65,6 +68,7 @@ namespace CapaVistaUsuario.Loguin
             }
         }
 
+        // Implementa el comportamiento btnCancelar_Click utilizado por la interfaz de la aplicación.
         private void btnCancelar_Click(object sender, EventArgs e)
         {
             this.Dispose();

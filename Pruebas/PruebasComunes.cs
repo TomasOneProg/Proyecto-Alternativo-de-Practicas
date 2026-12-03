@@ -8,12 +8,14 @@ namespace Pruebas
     /// <summary>Pruebas unitarias de logica pura: no usan base de datos y son independientes entre si.</summary>
     public static class PruebasComunes
     {
+        // Implementa la operación Rol utilizada por el punto de entrada o las pruebas del proyecto.
         private static void Rol(string grupo)
         {
             UserCache.Limpiar();
             UserCache.NombreGrupo = grupo;
         }
 
+        // Implementa la operación Casos utilizada por el punto de entrada o las pruebas del proyecto.
         public static List<Caso> Casos()
         {
             List<Caso> c = new List<Caso>();

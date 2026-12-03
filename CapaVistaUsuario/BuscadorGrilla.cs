@@ -90,6 +90,7 @@ namespace CapaVistaUsuario
             return buscador;
         }
 
+        // Implementa el comportamiento Aplicar utilizado por los formularios de la aplicación.
         private void Aplicar()
         {
             DataView vista = (grilla.DataSource as DataTable)?.DefaultView ?? grilla.DataSource as DataView;

@@ -9,6 +9,7 @@ using CapaAccesoDatos;
 
 namespace CapaAccesoDatos.Administrador
 {
+    /// <summary>CD_Usuarios: concentra las consultas y operaciones de persistencia de Usuarios y comunica la aplicación con SQL Server.</summary>
     public class CD_Usuarios
     {
 
@@ -62,6 +63,7 @@ namespace CapaAccesoDatos.Administrador
 
         #region METODOS
 
+        // Consulta la información necesaria y la devuelve al componente que la solicita a través de la capa de acceso a datos.
         public DataTable Mostrar()
         {
              string sSql;
@@ -72,6 +74,7 @@ namespace CapaAccesoDatos.Administrador
         }
 
           
+        // Registra la información recibida y coordina su persistencia en la capa de acceso a datos.
         public void InsertarUsuario()
         {
             string sSql = "INSERT INTO Usuarios " +
@@ -85,6 +88,7 @@ namespace CapaAccesoDatos.Administrador
         }
 
         
+        // Actualiza los datos o el estado indicado y mantiene sincronizada la información relacionada.
         public void ModificarUsuario()
         {
             string sSql = "UPDATE Usuarios set " +
@@ -96,6 +100,7 @@ namespace CapaAccesoDatos.Administrador
             Ejecutar.Ejecutar(sSql);
         }
 
+        // Implementa la operación EliminarUsuario dentro de la capa de acceso a datos y procesa los parámetros recibidos para los componentes que la utilizan.
         public void EliminarUsuario()
         {
             string sSql = "DELETE FROM Usuarios WHERE IdUsuario =" + idUsuario;

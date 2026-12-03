@@ -21,6 +21,7 @@ namespace CapaLogicaNegocio.Loguin
             get { return CorreoSmtp.Configurado; }
         }
 
+        // Obtiene la información necesaria mediante la capa de acceso a datos y la prepara para el componente que la consume.
         public void Recuperar(string usuario)
         {
             if (string.IsNullOrWhiteSpace(usuario))

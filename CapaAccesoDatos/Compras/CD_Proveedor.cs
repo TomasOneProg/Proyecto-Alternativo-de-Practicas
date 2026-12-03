@@ -4,6 +4,7 @@ using CapaAccesoDatos;
 
 namespace CapaAccesoDatos.Compras
 {
+    /// <summary>CD_Proveedor: reúne las operaciones de Proveedor y conecta el resto del sistema con los datos almacenados en SQL Server.</summary>
     public class CD_Proveedor
     {
         #region PROPERTIES
@@ -19,6 +20,7 @@ namespace CapaAccesoDatos.Compras
         #endregion
 
         #region METODOS
+        // Consulta o carga la información necesaria y la devuelve al componente que la solicita desde la capa de acceso a datos.
         public DataTable Mostrar()
         {
             string sSql = "SELECT * FROM Proveedor WHERE Activo = 1 ORDER BY Nombre";
@@ -38,6 +40,7 @@ namespace CapaAccesoDatos.Compras
             return dt.Rows.Count == 0 ? 0 : System.Convert.ToInt32(dt.Rows[0][0]);
         }
 
+        // Registra la información recibida y coordina su persistencia en la base de datos.
         public void InsertarProveedor()
         {
             string sSql = "INSERT INTO Proveedor " +
@@ -48,6 +51,7 @@ namespace CapaAccesoDatos.Compras
             Ejecutar.Ejecutar(sSql);
         }
 
+        // Actualiza los datos o el estado indicado y mantiene sincronizada la información relacionada.
         public void ModificarProveedor()
         {
             string sSql = "UPDATE Proveedor SET " +
@@ -59,6 +63,7 @@ namespace CapaAccesoDatos.Compras
             Ejecutar.Ejecutar(sSql);
         }
 
+        // Implementa la operación EliminarProveedor dentro de la capa de acceso a datos y procesa los parámetros recibidos.
         public void EliminarProveedor()
         {
             string sSql = "UPDATE Proveedor SET Activo = 0 WHERE IdProveedor=" + IdProveedor;

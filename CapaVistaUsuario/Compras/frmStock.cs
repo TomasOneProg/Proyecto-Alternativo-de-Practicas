@@ -8,6 +8,7 @@ using CapaVistaUsuario;
 
 namespace CapaVistaUsuario.Compras
 {
+    /// <summary>frmStock: formulario de la interfaz que permite consultar o gestionar la información de su módulo y coordina las acciones con la lógica de negocio.</summary>
     public partial class frmStock : Form
     {
         CN_Stock Stk = new CN_Stock();
@@ -30,6 +31,7 @@ namespace CapaVistaUsuario.Compras
             BuscadorGrilla.Agregar(dgvStock, "NumeroLote");
         }
 
+        // Implementa el comportamiento CrearCamposStock utilizado por la interfaz de la aplicación.
         private void CrearCamposStock()
         {
             lblMinimo = new Label { AutoSize = true, Location = new System.Drawing.Point(360, 291) };
@@ -111,6 +113,7 @@ namespace CapaVistaUsuario.Compras
             }
         }
 
+        // Inicializa el formulario y prepara los controles y dependencias que participan en la operación.
         private void frmStock_Load(object sender, EventArgs e)
         {
             dgvStock.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
@@ -130,6 +133,7 @@ namespace CapaVistaUsuario.Compras
         }
 
         #region METODOS
+        // Implementa el comportamiento AplicarIdioma utilizado por la interfaz de la aplicación.
         private void AplicarIdioma()
         {
             this.Text = Idioma.Texto("Stock_Titulo");
@@ -151,6 +155,7 @@ namespace CapaVistaUsuario.Compras
             btnSalir.Text = Idioma.Texto("Btn_Salir");
         }
 
+        // Obtiene y presenta la información necesaria para el funcionamiento del formulario.
         private void CargarCombos()
         {
             new CN_LlenarCombos(cmbProducto, "Producto", "IdProducto", "Nombre", "Activo = 1");
@@ -158,6 +163,7 @@ namespace CapaVistaUsuario.Compras
             productos = new CapaLogicaNegocio.Compras.CN_Producto().MostrarProducto();
         }
 
+        // Obtiene y presenta la información necesaria para el funcionamiento del formulario.
         private void MostrarStock()
         {
             dgvStock.DataSource = Stk.MostrarStock();
@@ -228,6 +234,7 @@ namespace CapaVistaUsuario.Compras
             return decimal.TryParse(numero, NumberStyles.Number, CultureInfo.InvariantCulture, out valor);
         }
 
+        // Prepara o transfiere los datos entre los controles y los objetos de negocio utilizados por el formulario.
         private void PasarDatos(bool modificar)
         {
             Stk.IdStock = modificar ? Convert.ToInt32(lblID.Text) : 0;
@@ -249,6 +256,7 @@ namespace CapaVistaUsuario.Compras
         #endregion
 
         #region BOTONES
+        // Implementa el comportamiento btnAgregar_Click utilizado por la interfaz de la aplicación.
         private void btnAgregar_Click(object sender, EventArgs e)
         {
             CV_Utiles.DesbloquearControles(this);
@@ -264,6 +272,7 @@ namespace CapaVistaUsuario.Compras
             cmbProducto.Select();
         }
 
+        // Implementa el comportamiento btnGuardar_Click utilizado por la interfaz de la aplicación.
         private void btnGuardar_Click(object sender, EventArgs e)
         {
             if (!DatosValidos()) return;
@@ -284,6 +293,7 @@ namespace CapaVistaUsuario.Compras
             }
         }
 
+        // Implementa el comportamiento btnModificar_Click utilizado por la interfaz de la aplicación.
         private void btnModificar_Click(object sender, EventArgs e)
         {
             if (Convert.ToInt32(lblID.Text) == 0)
@@ -297,6 +307,7 @@ namespace CapaVistaUsuario.Compras
             cmbProducto.Select();
         }
 
+        // Implementa el comportamiento btnGuardaCambios_Click utilizado por la interfaz de la aplicación.
         private void btnGuardaCambios_Click(object sender, EventArgs e)
         {
             if (!DatosValidos()) return;
@@ -318,6 +329,7 @@ namespace CapaVistaUsuario.Compras
             }
         }
 
+        // Implementa el comportamiento btnCancelar_Click utilizado por la interfaz de la aplicación.
         private void btnCancelar_Click(object sender, EventArgs e)
         {
             CV_Botonera.btnFormularios(this, btnCancelar);
@@ -326,6 +338,7 @@ namespace CapaVistaUsuario.Compras
             lblID.Text = "0";
         }
 
+        // Implementa el comportamiento btnEliminar_Click utilizado por la interfaz de la aplicación.
         private void btnEliminar_Click(object sender, EventArgs e)
         {
             if (Convert.ToInt32(lblID.Text) == 0)
@@ -347,12 +360,14 @@ namespace CapaVistaUsuario.Compras
             }
         }
 
+        // Implementa el comportamiento btnSalir_Click utilizado por la interfaz de la aplicación.
         private void btnSalir_Click(object sender, EventArgs e)
         {
             this.Close();
         }
         #endregion
 
+        // Implementa el comportamiento dgvStock_CellClick utilizado por la interfaz de la aplicación.
         private void dgvStock_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;

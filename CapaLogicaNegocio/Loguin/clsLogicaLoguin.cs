@@ -11,6 +11,7 @@ namespace CapaLogicaNegocio
 {
     
 
+    /// <summary>clsLogicaLoguin: aplica las reglas de negocio de clsLogicaLoguin y coordina la interfaz con la capa de acceso a datos.</summary>
     public class clsLogicaLoguin
     {
         private bool existe;
@@ -20,6 +21,7 @@ namespace CapaLogicaNegocio
         Loguin.CL_clsLogicaBloqueoUser checkUser = new Loguin.CL_clsLogicaBloqueoUser();
         clsPermisos Permisos = new clsPermisos();
 
+        // Coordina la operación LoginUser y procesa los parámetros recibidos para los componentes de la aplicación.
         public Tuple<bool, string, int> LoginUser(string user, string pass)
         {
             if (pass != null)

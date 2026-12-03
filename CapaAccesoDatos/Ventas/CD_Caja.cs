@@ -7,11 +7,13 @@ namespace CapaAccesoDatos.Ventas
     /// <summary>Caja del local: apertura, cierre, cobros del turno y cuentas por mesa.</summary>
     public class CD_Caja
     {
+        // Implementa la operación Num y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         private static string Num(decimal valor)
         {
             return valor.ToString(CultureInfo.InvariantCulture);
         }
 
+        // Implementa la operación T y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         private static string T(string valor)
         {
             return (valor ?? "").Replace("'", "''");
@@ -43,6 +45,7 @@ namespace CapaAccesoDatos.Ventas
                 "WHERE IdCaja = " + idCaja + " AND Estado = N'Cobrado' GROUP BY FormaPago ORDER BY FormaPago");
         }
 
+        // Implementa la operación TotalCobrado y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         public decimal TotalCobrado(int idCaja)
         {
             object r = new clsEjecutarComando().EjecutarEscalar(
@@ -50,6 +53,7 @@ namespace CapaAccesoDatos.Ventas
             return r == null ? 0 : Convert.ToDecimal(r);
         }
 
+        // Implementa la operación CobradoEnEfectivo y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         public decimal CobradoEnEfectivo(int idCaja)
         {
             object r = new clsEjecutarComando().EjecutarEscalar(
@@ -83,6 +87,7 @@ namespace CapaAccesoDatos.Ventas
                 "SELECT COUNT(*) FROM Pedido WHERE Estado IN (N'Pendiente', N'En curso', N'Listo')"));
         }
 
+        // Consulta la información solicitada y la entrega al componente que utiliza esta clase.
         public DataTable Historial()
         {
             return new clsEjecutarComando().Ejecutar(

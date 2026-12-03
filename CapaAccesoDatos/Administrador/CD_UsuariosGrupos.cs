@@ -3,11 +3,13 @@ using CapaAccesoDatos;
 
 namespace CapaAccesoDatos.Administrador
 {
+    /// <summary>CD_UsuariosGrupos: concentra las consultas y operaciones de persistencia de UsuariosGrupos y comunica la aplicación con SQL Server.</summary>
     public class CD_UsuariosGrupos
     {
         public int IdUsuario { get; set; }
         public int IdGrupo { get; set; }
 
+        // Consulta la información necesaria y la devuelve al componente que la solicita a través de la capa de acceso a datos.
         public DataTable MostrarUsuariosConRol()
         {
             string sSql = "SELECT u.IdUsuario, u.Usuario, g.IdGrupo, g.Grupo " +
@@ -18,6 +20,7 @@ namespace CapaAccesoDatos.Administrador
             return ejecutar.Ejecutar(sSql);
         }
 
+        // Actualiza los datos o el estado indicado y mantiene sincronizada la información relacionada.
         public void AsignarGrupo()
         {
             clsEjecutarComando ejecutar = new clsEjecutarComando();
@@ -29,6 +32,7 @@ namespace CapaAccesoDatos.Administrador
             }
         }
 
+        // Consulta la información necesaria y la devuelve al componente que la solicita a través de la capa de acceso a datos.
         public int ObtenerIdGrupo(int idUsuario)
         {
             string sSql = "SELECT IdGrupo FROM UsuariosGrupos WHERE IdUsuario = " + idUsuario;

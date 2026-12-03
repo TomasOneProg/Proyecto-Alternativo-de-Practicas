@@ -7,6 +7,7 @@ using CapaComun;
 
 namespace CapaVistaUsuario
 {
+    /// <summary>frmUsuario: formulario de administración que presenta los datos al usuario y coordina las acciones con la capa de lógica de negocio.</summary>
     public partial class frmUsuario : Form
     {
         //Instancio los objetos de las clses que utilizo en el form
@@ -20,6 +21,7 @@ namespace CapaVistaUsuario
             BuscadorGrilla.Agregar(dgvPersonas, "Apellido", "Nombres", "NroDoc", "CuitCuil");
         }
 
+        // Inicializa el formulario y prepara los controles y dependencias que participan en la operación.
         private void frmPersonas_Load(object sender, EventArgs e)
         {
             //Acomodo el dataGridView a mi necesidad
@@ -44,6 +46,7 @@ namespace CapaVistaUsuario
             CV_Botonera.btnFormularios(this, btnCancelar);
         }
 
+        // Implementa el comportamiento dgvPersonas_RowEnter utilizado por los formularios de la aplicación.
         private void dgvPersonas_RowEnter(object sender, DataGridViewCellEventArgs e)
         {
             //Este evento pertenece al DataGridView, y ocurre cualdo toma el foco o cambia de fila
@@ -67,6 +70,7 @@ namespace CapaVistaUsuario
 
         #region BOTONES
 
+        // Implementa el comportamiento btnGuardar_Click utilizado por los formularios de la aplicación.
         private void btnGuardar_Click(object sender, EventArgs e)
         {
             try
@@ -90,11 +94,13 @@ namespace CapaVistaUsuario
 
         }
 
+        // Implementa el comportamiento btnSalir_Click utilizado por los formularios de la aplicación.
         private void btnSalir_Click(object sender, EventArgs e)
         {
             this.Dispose();
         }
 
+        // Implementa el comportamiento btnAgregar_Click utilizado por los formularios de la aplicación.
         private void btnAgregar_Click(object sender, EventArgs e)
         {
             CV_Utiles.DesbloquearControles(this);
@@ -103,6 +109,7 @@ namespace CapaVistaUsuario
             txtApellido.Select();
         }
 
+        // Implementa el comportamiento btnCancelar_Click utilizado por los formularios de la aplicación.
         private void btnCancelar_Click(object sender, EventArgs e)
         {
             CV_Botonera.btnFormularios(this, btnCancelar);
@@ -113,6 +120,7 @@ namespace CapaVistaUsuario
             errorProvider2.Dispose();
         }
 
+        // Implementa el comportamiento btnModificar_Click utilizado por los formularios de la aplicación.
         private void btnModificar_Click(object sender, EventArgs e)
         {
             CV_Botonera.btnFormularios(this, btnModificar);
@@ -120,6 +128,7 @@ namespace CapaVistaUsuario
             txtApellido.Select();
         }
 
+        // Implementa el comportamiento btnGuardaCambios_Click utilizado por los formularios de la aplicación.
         private void btnGuardaCambios_Click(object sender, EventArgs e)
         {
             try
@@ -141,6 +150,7 @@ namespace CapaVistaUsuario
             errorProvider2.Dispose();
         }
 
+        // Implementa el comportamiento btnEliminar_Click utilizado por los formularios de la aplicación.
         private void btnEliminar_Click(object sender, EventArgs e)
         {
             var resultado = MessageBox.Show(Idioma.Texto("Msg_ConfirmEliminarPersona"),
@@ -161,6 +171,7 @@ namespace CapaVistaUsuario
 
         #region Validaciones_Nivel_Formulario
 
+        // Implementa el comportamiento txtApellido_Validated utilizado por los formularios de la aplicación.
         private void txtApellido_Validated(object sender, EventArgs e)
         {
             if (this.txtApellido.Text.Length == 0)
@@ -176,6 +187,7 @@ namespace CapaVistaUsuario
             }
         }
 
+        // Implementa el comportamiento txtNombres_Validated utilizado por los formularios de la aplicación.
         private void txtNombres_Validated(object sender, EventArgs e)
         {
             if (this.txtNombres.Text.Length == 0)
@@ -191,6 +203,7 @@ namespace CapaVistaUsuario
             }
         }
 
+         // Implementa el comportamiento txtCorreo_TextChanged utilizado por los formularios de la aplicación.
          private void txtCorreo_TextChanged(object sender, EventArgs e)
         {
             CV_Validar_Mail val = new CV_Validar_Mail();
@@ -208,6 +221,7 @@ namespace CapaVistaUsuario
 
         #region METODOS
 
+        // Obtiene y presenta la información necesaria para el funcionamiento del formulario.
         private void MostrarPersonas()
         {
             CN_Personas Pers = new CN_Personas();

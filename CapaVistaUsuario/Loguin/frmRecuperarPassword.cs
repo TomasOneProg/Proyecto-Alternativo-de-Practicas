@@ -55,6 +55,7 @@ namespace CapaVistaUsuario.Loguin
             CancelButton = btnCerrar;
         }
 
+        // Implementa el comportamiento btnEnviar_Click utilizado por el formulario y sus controles.
         private void btnEnviar_Click(object sender, EventArgs e)
         {
             if (!obligatorios.Validar(txtUsuario))

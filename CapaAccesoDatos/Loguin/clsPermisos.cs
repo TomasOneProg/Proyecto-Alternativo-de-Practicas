@@ -5,12 +5,14 @@ using CapaAccesoDatos;
 
 namespace CapaDatos
 {
+    /// <summary>clsPermisos: implementa operaciones de acceso a datos de Permisos y consulta o actualiza las tablas correspondientes de SQL Server.</summary>
     public class clsPermisos : clsConexion
     {
         private const string FiltroUsuarioActivo =
             " AND PermisosUsuarios.FechaBaja IS NULL " +
             " AND (PermisosUsuarios.AltaProvisoria IS NULL OR PermisosUsuarios.AltaProvisoria >= CAST(GETDATE() AS DATE)) ";
 
+        // Consulta la información solicitada y la entrega al componente que utiliza esta clase.
         public bool Permisos(int idUser)
         {
             UserCache.PermisosUsuario.Clear();
@@ -23,6 +25,7 @@ namespace CapaDatos
             return tieneAlguno;
         }
 
+        // Implementa la operación CargarGrupoUsuario y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         private void CargarGrupoUsuario(int idUser)
         {
             UserCache.IdGrupo = 0;
@@ -41,6 +44,7 @@ namespace CapaDatos
             }
         }
 
+        // Implementa la operación CargarPermisosDirectos y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         private bool CargarPermisosDirectos(int idUser)
         {
             string sSql = "SELECT PermisosUsuarios.IdPermiso, Permisos.Funcionalidad " +
@@ -51,6 +55,7 @@ namespace CapaDatos
             return AgregarPermisos(ejecutar.Ejecutar(sSql));
         }
 
+        // Implementa la operación CargarPermisosPorGrupo y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         private bool CargarPermisosPorGrupo(int idUser)
         {
             string sSql = "SELECT Permisos.IdPermiso, Permisos.Funcionalidad " +
@@ -62,6 +67,7 @@ namespace CapaDatos
             return AgregarPermisos(ejecutar.Ejecutar(sSql));
         }
 
+        // Registra la información recibida y coordina su persistencia en la base de datos.
         private bool AgregarPermisos(DataTable dt)
         {
             if (dt == null || dt.Rows.Count == 0)

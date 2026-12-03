@@ -12,6 +12,7 @@ using CapaVistaUsuario;
 
 namespace CapaVistaUsuario.Ventas
 {
+    /// <summary>frmFacturacion: formulario de la interfaz que permite realizar las operaciones de su módulo y coordina los eventos de usuario con la capa de lógica de negocio.</summary>
     public partial class frmFacturacion : Form
     {
         CN_Pedido Ped = new CN_Pedido();
@@ -39,6 +40,7 @@ namespace CapaVistaUsuario.Ventas
             BuscadorGrilla.Agregar(dgvPedido, "NombreCliente", "Estado", "FormaPago");
         }
 
+        // Inicializa el formulario y prepara los controles y dependencias que participan en la operación.
         private void frmFacturacion_Load(object sender, EventArgs e)
         {
             dgvPedido.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
@@ -150,6 +152,7 @@ namespace CapaVistaUsuario.Ventas
             btnTicket.Enabled = !habilitado;
         }
 
+        // Prepara o transfiere los datos entre los controles y los objetos de negocio utilizados por el formulario.
         private void LimpiarItems()
         {
             items.Clear();
@@ -233,6 +236,7 @@ namespace CapaVistaUsuario.Ventas
             return true;
         }
 
+        // Implementa el comportamiento btnAgregarItem_Click utilizado por el formulario y sus controles.
         private void btnAgregarItem_Click(object sender, EventArgs e)
         {
             if (AgregarItemElegido())
@@ -243,6 +247,7 @@ namespace CapaVistaUsuario.Ventas
             }
         }
 
+        // Implementa el comportamiento btnQuitarItem_Click utilizado por el formulario y sus controles.
         private void btnQuitarItem_Click(object sender, EventArgs e)
         {
             if (dgvItems.CurrentRow == null || dgvItems.CurrentRow.Index < 0)
@@ -256,6 +261,7 @@ namespace CapaVistaUsuario.Ventas
         #endregion
 
         #region METODOS
+        // Implementa el comportamiento AplicarIdioma utilizado por el formulario y sus controles.
         private void AplicarIdioma()
         {
             this.Text = Idioma.Texto("Fact_Titulo");
@@ -285,6 +291,7 @@ namespace CapaVistaUsuario.Ventas
             FormatearItems();
         }
 
+        // Obtiene y presenta la información necesaria para el funcionamiento del formulario.
         private void CargarCombos()
         {
             new CN_LlenarCombos(cmbMenu, "Menu", "IdMenu", "Nombre", "Activo = 1 AND Disponible = 1");
@@ -300,11 +307,13 @@ namespace CapaVistaUsuario.Ventas
             preciosMenu = new CN_Menu().MostrarMenu();
         }
 
+        // Obtiene y presenta la información necesaria para el funcionamiento del formulario.
         private void MostrarPedidos()
         {
             dgvPedido.DataSource = Ped.MostrarPedido();
         }
 
+        // Implementa el comportamiento DatosValidos utilizado por el formulario y sus controles.
         private bool DatosValidos()
         {
             // Obligatorios todos menos las instrucciones especiales. El pedido necesita al menos un
@@ -364,6 +373,7 @@ namespace CapaVistaUsuario.Ventas
         #endregion
 
         #region BOTONES
+        // Implementa el comportamiento btnAgregar_Click utilizado por el formulario y sus controles.
         private void btnAgregar_Click(object sender, EventArgs e)
         {
             CV_Utiles.DesbloquearControles(this);
@@ -382,6 +392,7 @@ namespace CapaVistaUsuario.Ventas
             txtCliente.Select();
         }
 
+        // Implementa el comportamiento btnGuardar_Click utilizado por el formulario y sus controles.
         private void btnGuardar_Click(object sender, EventArgs e)
         {
             if (!DatosValidos() || !Confirmar()) return;
@@ -408,6 +419,7 @@ namespace CapaVistaUsuario.Ventas
             }
         }
 
+        // Implementa el comportamiento btnModificar_Click utilizado por el formulario y sus controles.
         private void btnModificar_Click(object sender, EventArgs e)
         {
             if (Convert.ToInt32(lblID.Text) == 0)
@@ -427,6 +439,7 @@ namespace CapaVistaUsuario.Ventas
             txtCliente.Select();
         }
 
+        // Implementa el comportamiento btnGuardaCambios_Click utilizado por el formulario y sus controles.
         private void btnGuardaCambios_Click(object sender, EventArgs e)
         {
             if (!DatosValidos() || !Confirmar()) return;
@@ -459,6 +472,7 @@ namespace CapaVistaUsuario.Ventas
             }
         }
 
+        // Implementa el comportamiento btnEliminar_Click utilizado por el formulario y sus controles.
         private void btnEliminar_Click(object sender, EventArgs e)
         {
             if (Convert.ToInt32(lblID.Text) == 0)
@@ -586,6 +600,7 @@ namespace CapaVistaUsuario.Ventas
             lblID.Text = "0";
         }
 
+        // Implementa el comportamiento btnSalir_Click utilizado por el formulario y sus controles.
         private void btnSalir_Click(object sender, EventArgs e)
         {
             this.Close();

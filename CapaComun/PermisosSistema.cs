@@ -28,11 +28,13 @@ namespace CapaComun
         public const string GrupoPropietario = "Propietario";
         public const string GrupoJefeSalon = "Jefe de Salon";
 
+        // Implementa la operación EsAdministrador para los componentes que comparten esta funcionalidad.
         public static bool EsAdministrador()
         {
             return Tiene(AdministracionSistema);
         }
 
+        // Comprueba una condición del sistema y devuelve el resultado para que el componente que lo utiliza decida cómo continuar.
         public static bool Tiene(string funcionalidad)
         {
             if (string.IsNullOrWhiteSpace(funcionalidad))
@@ -52,6 +54,7 @@ namespace CapaComun
             return false;
         }
 
+        // Comprueba una condición del sistema y devuelve el resultado para que el componente que lo utiliza decida cómo continuar.
         public static bool TieneAlguno(params string[] funcionalidades)
         {
             if (EsAdministrador())
@@ -76,11 +79,13 @@ namespace CapaComun
                 || EsGrupo(GrupoGerente, GrupoPropietario);
         }
 
+        // Comprueba una condición del sistema y devuelve el resultado para que el componente que lo utiliza decida cómo continuar.
         public static bool PuedeAsignarRoles()
         {
             return EsAdministrador() || EsGrupo(GrupoGerente, GrupoPropietario);
         }
 
+        // Comprueba una condición del sistema y devuelve el resultado para que el componente que lo utiliza decida cómo continuar.
         public static bool PuedeVerEstadisticas()
         {
             return EsAdministrador() || Tiene(Estadisticas)
@@ -126,6 +131,7 @@ namespace CapaComun
             }
         }
 
+        // Implementa la operación EsGrupo para los componentes que comparten esta funcionalidad.
         private static bool EsGrupo(params string[] grupos)
         {
             if (string.IsNullOrEmpty(UserCache.NombreGrupo))

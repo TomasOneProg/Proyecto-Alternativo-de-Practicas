@@ -7,6 +7,7 @@ using CapaAccesoDatos;
 
 namespace CapaLogicaNegocio
 {
+    /// <summary>CL_clsBitacora: aplica las reglas de negocio de CL clsBitacora y coordina las solicitudes de la interfaz con la capa de acceso a datos.</summary>
     public class CL_clsBitacora
     {
         private string evento;

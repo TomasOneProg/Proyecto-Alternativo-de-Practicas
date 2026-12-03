@@ -43,16 +43,19 @@ namespace CapaComun
             return recursos[idioma].Keys;
         }
 
+        // Implementa la operación Rodear y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         private static string Rodear(Match partes, string frase)
         {
             return frase == null ? null : partes.Groups[1].Value + frase.TrimEnd(':') + partes.Groups[3].Value;
         }
 
+        // Implementa la operación Orden y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         private static IEnumerable<string> Orden(string desde)
         {
             return new[] { desde, Actual, Espanol, Ingles, Portugues }.Distinct().Where(recursos.ContainsKey);
         }
 
+        // Obtiene la información necesaria y la prepara para el componente que la consume.
         private static string BuscarFrase(string frase, string desde)
         {
             if (frase.Length == 0)

@@ -10,6 +10,7 @@ using CapaAccesoDatos.Administrador;
 
 namespace CapaAccesoDatos.Administrador
 {
+    /// <summary>CD_Provincias: concentra las consultas y operaciones de persistencia relacionadas con Provincias en la base de datos.</summary>
     public class CD_Provincias
     {
 
@@ -36,6 +37,7 @@ namespace CapaAccesoDatos.Administrador
 
         #region METODOS
 
+        // Consulta la información necesaria y la devuelve al componente que la solicita mediante la capa de acceso a datos.
         public DataTable Mostrar()
         {
             
@@ -46,6 +48,7 @@ namespace CapaAccesoDatos.Administrador
 
         }
         
+            // Registra la información recibida y coordina su persistencia en la capa de acceso a datos.
             public void InsertarProvincia()
         {
             string sSql = "INSERT INTO Provincias " +
@@ -56,6 +59,7 @@ namespace CapaAccesoDatos.Administrador
             Ejecutar.Ejecutar(sSql);
         }
 
+        // Actualiza los datos o el estado indicado y mantiene la información sincronizada con los componentes relacionados.
         public void ModificarProvincia()
         {
             string sSql = "UPDATE Provincias set " +
@@ -65,6 +69,7 @@ namespace CapaAccesoDatos.Administrador
             Ejecutar.Ejecutar(sSql);
         }
 
+        // Implementa la operación EliminarProvincia dentro de la capa de acceso a datos y procesa los parámetros recibidos para los componentes que la utilizan.
         public void EliminarProvincia()
         {
             string sSql = "DELETE FROM Provincias WHERE IdProvincia =" + idprovincia;

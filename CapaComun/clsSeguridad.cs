@@ -39,6 +39,7 @@ namespace CapaComun
             return result;
         }
 
+        // Implementa la operación SHA256 para los componentes que comparten esta funcionalidad.
         public static string SHA256(string str)
         {
             SHA256 sha256 = SHA256Managed.Create();

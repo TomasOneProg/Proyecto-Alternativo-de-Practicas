@@ -8,6 +8,7 @@ namespace CapaVistaUsuario
     class CV_Botonera
     {
 
+        // Implementa el comportamiento btnFormularios utilizado por los formularios de la aplicación.
         public static void btnFormularios(Form fAux, Button btn)
         {
             string nombre = btn.Name;

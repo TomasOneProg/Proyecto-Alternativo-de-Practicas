@@ -25,6 +25,7 @@ namespace CapaAccesoDatos
         private static string cadenaCache;
         private static readonly object bloqueo = new object();
 
+        // Implementa la operación GetConexion y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         protected SqlConnection GetConexion()
         {
             return new SqlConnection(ObtenerCadena());
@@ -73,6 +74,7 @@ namespace CapaAccesoDatos
             }
         }
 
+        // Implementa la operación LeerArchivoLocal y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         private static string LeerArchivoLocal()
         {
             try

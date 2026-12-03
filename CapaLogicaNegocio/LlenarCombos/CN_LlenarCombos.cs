@@ -7,6 +7,7 @@ using System.Windows.Forms;
 namespace CapaLogicaNegocio
 
 {
+    /// <summary>CN_LlenarCombos: implementa las reglas de negocio de LlenarCombos y conecta la interfaz con la capa de acceso a datos.</summary>
     public class CN_LlenarCombos
     {
         private CD_LlenarCombos llenar = new CD_LlenarCombos();

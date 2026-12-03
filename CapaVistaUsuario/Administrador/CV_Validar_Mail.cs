@@ -7,6 +7,7 @@ using System.Text.RegularExpressions;
 
 namespace CapaVistaUsuario
 {
+    /// <summary>CV_Validar_Mail: utilidad de presentación que centraliza validaciones y comportamientos reutilizables de los formularios.</summary>
     class CV_Validar_Mail
     {
         private string correo;
@@ -19,6 +20,7 @@ namespace CapaVistaUsuario
             }
         }
 
+        // Implementa el comportamiento Valid utilizado por el formulario y sus controles.
         public  bool Valid()
         {
             String validacion;

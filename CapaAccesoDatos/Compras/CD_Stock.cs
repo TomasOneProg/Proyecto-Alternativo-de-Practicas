@@ -6,6 +6,7 @@ using CapaComun;
 
 namespace CapaAccesoDatos.Compras
 {
+    /// <summary>CD_Stock: reúne las operaciones de Stock y conecta el resto del sistema con los datos almacenados en SQL Server.</summary>
     public class CD_Stock
     {
         #region PROPERTIES
@@ -20,6 +21,7 @@ namespace CapaAccesoDatos.Compras
         /// <summary>Proveedor del lote (0 = sin proveedor).</summary>
         public int IdProveedor { get; set; }
 
+        // Implementa la operación Proveedor dentro de la capa de acceso a datos y procesa los parámetros recibidos.
         private string Proveedor()
         {
             return IdProveedor > 0 ? IdProveedor.ToString() : "NULL";
@@ -27,6 +29,7 @@ namespace CapaAccesoDatos.Compras
         #endregion
 
         #region METODOS
+        // Consulta o carga la información necesaria y la devuelve al componente que la solicita desde la capa de acceso a datos.
         public DataTable Mostrar()
         {
             string sSql = "SELECT * FROM Stock ORDER BY IdStock";
@@ -50,6 +53,7 @@ namespace CapaAccesoDatos.Compras
             Ejecutar.EjecucionDirecta(sSql);
         }
 
+        // Actualiza los datos o el estado indicado y mantiene sincronizada la información relacionada.
         public void ModificarStock()
         {
             string sSql = "SET XACT_ABORT ON; BEGIN TRAN; " +
@@ -68,6 +72,7 @@ namespace CapaAccesoDatos.Compras
             Ejecutar.EjecucionDirecta(sSql);
         }
 
+        // Implementa la operación EliminarStock dentro de la capa de acceso a datos y procesa los parámetros recibidos.
         public void EliminarStock()
         {
             string sSql = "SET XACT_ABORT ON; BEGIN TRAN; " +

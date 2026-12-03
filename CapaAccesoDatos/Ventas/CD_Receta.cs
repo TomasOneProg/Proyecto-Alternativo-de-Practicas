@@ -12,6 +12,7 @@ namespace CapaAccesoDatos.Ventas
             "ISNULL((SELECT SUM(s.Cantidad) FROM Stock s WHERE s.IdProducto = r.IdProducto " +
             "AND (s.FechaVencimiento IS NULL OR s.FechaVencimiento >= CAST(GETDATE() AS DATE))), 0)";
 
+        // Consulta la información solicitada y la entrega al componente que utiliza esta clase.
         public DataTable Listar(int idMenu)
         {
             string sSql = "SELECT r.IdProducto, p.Nombre AS Ingrediente, ISNULL(p.Medida, '') AS Medida, " +
@@ -45,6 +46,7 @@ namespace CapaAccesoDatos.Ventas
             Ejecutar.EjecucionDirecta(sSql);
         }
 
+        // Implementa la operación Quitar y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         public void Quitar(int idMenu, int idProducto)
         {
             string sSql = "DELETE FROM RecetaIngrediente WHERE IdMenu = " + idMenu + " AND IdProducto = " + idProducto;

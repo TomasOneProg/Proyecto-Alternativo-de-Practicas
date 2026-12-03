@@ -5,6 +5,7 @@ namespace CapaVistaUsuario
 {
     public static class CV_ABM_Permisos
     {
+        // Implementa el comportamiento AplicarModoLectura utilizado por los formularios de la aplicación.
         public static void AplicarModoLectura(Form formulario, string permisoModulo)
         {
             if (!PermisosSistema.SoloLectura(permisoModulo))
@@ -21,6 +22,7 @@ namespace CapaVistaUsuario
             }
         }
 
+        // Implementa el comportamiento OcultarBotonesEdicion utilizado por los formularios de la aplicación.
         private static void OcultarBotonesEdicion(Control contenedor)
         {
             foreach (Control c in contenedor.Controls)

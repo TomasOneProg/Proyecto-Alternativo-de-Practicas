@@ -9,12 +9,14 @@ using CapaAccesoDatos.Loguin;
 
 namespace CapaLogicaNegocio.Loguin
 {
+    /// <summary>CL_clsCambioPass: implementa las reglas de negocio de clsCambioPass y conecta la interfaz con la capa de acceso a datos.</summary>
     public class CL_clsCambioPass
     {
         clsConectarUsuario VerificaPass = new clsConectarUsuario();
         
 
         private bool existe;
+        // Coordina la operación CambioPass y procesa los parámetros recibidos para los componentes de la aplicación.
         public bool CambioPass(string Usuario, string passVieja, string PassNueva, string PassNueva1)
         {
 

@@ -5,6 +5,7 @@ using CapaAccesoDatos.Compras;
 
 namespace CapaLogicaNegocio.Compras
 {
+    /// <summary>CN_Stock: implementa las reglas de negocio de Stock y conecta la interfaz con la capa de acceso a datos.</summary>
     public class CN_Stock
     {
         private CD_Stock stock = new CD_Stock();
@@ -22,11 +23,13 @@ namespace CapaLogicaNegocio.Compras
         #endregion
 
         #region METODOS
+        // Obtiene la información necesaria mediante la capa de acceso a datos y la prepara para el componente que la consume.
         public DataTable MostrarStock()
         {
             return stock.Mostrar();
         }
 
+        // Valida y coordina el registro de la información mediante la capa de acceso a datos.
         public void InsertarStock()
         {
             Validar();
@@ -34,6 +37,7 @@ namespace CapaLogicaNegocio.Compras
             stock.InsertarStock();
         }
 
+        // Aplica la actualización solicitada y delega su persistencia a la capa de acceso a datos.
         public void ModificarStock()
         {
             Validar();
@@ -41,6 +45,7 @@ namespace CapaLogicaNegocio.Compras
             stock.ModificarStock();
         }
 
+        // Coordina la operación EliminarStock y procesa los parámetros recibidos para los componentes de la aplicación.
         public void EliminarStock()
         {
             stock.IdStock = IdStock;
@@ -72,6 +77,7 @@ namespace CapaLogicaNegocio.Compras
             }
         }
 
+        // Coordina la operación PasarDatos y procesa los parámetros recibidos para los componentes de la aplicación.
         private void PasarDatos()
         {
             stock.IdStock = IdStock;

@@ -7,6 +7,7 @@ using CapaLogicaNegocio.Administrador;
 
 namespace CapaVistaUsuario.Administrador
 {
+    /// <summary>frmAsignarRol: formulario de administración que presenta los datos al usuario y coordina las acciones con la capa de lógica de negocio.</summary>
     public partial class frmAsignarRol : Form
     {
         CN_UsuariosGrupos Roles = new CN_UsuariosGrupos();
@@ -17,6 +18,7 @@ namespace CapaVistaUsuario.Administrador
             BuscadorGrilla.Agregar(dgvUsuarios, "Usuario", "Grupo");
         }
 
+        // Inicializa el formulario y prepara los controles y dependencias que participan en la operación.
         private void frmAsignarRol_Load(object sender, EventArgs e)
         {
             dgvUsuarios.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
@@ -33,11 +35,13 @@ namespace CapaVistaUsuario.Administrador
             MostrarUsuarios();
         }
 
+        // Obtiene y presenta la información necesaria para el funcionamiento del formulario.
         private void MostrarUsuarios()
         {
             dgvUsuarios.DataSource = Roles.MostrarUsuariosConRol();
         }
 
+        // Implementa el comportamiento dgvUsuarios_CellClick utilizado por el formulario y sus controles.
         private void dgvUsuarios_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0 || dgvUsuarios.SelectedRows.Count == 0) return;
@@ -53,6 +57,7 @@ namespace CapaVistaUsuario.Administrador
             }
         }
 
+        // Implementa el comportamiento btnGuardar_Click utilizado por el formulario y sus controles.
         private void btnGuardar_Click(object sender, EventArgs e)
         {
             if (Convert.ToInt32(lblIdUsuario.Text) == 0)
@@ -81,6 +86,7 @@ namespace CapaVistaUsuario.Administrador
             }
         }
 
+        // Implementa el comportamiento btnSalir_Click utilizado por el formulario y sus controles.
         private void btnSalir_Click(object sender, EventArgs e)
         {
             Close();

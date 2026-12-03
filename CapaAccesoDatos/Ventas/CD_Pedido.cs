@@ -34,6 +34,7 @@ namespace CapaAccesoDatos.Ventas
         #endregion
 
         #region CONSULTAS
+        // Consulta la información solicitada y la entrega al componente que utiliza esta clase.
         public DataTable Mostrar()
         {
             string sSql = "SELECT p.IdPedido, p.NombreCliente, p.IdMenu, p.Cantidad, p.FormaPago, " +
@@ -44,6 +45,7 @@ namespace CapaAccesoDatos.Ventas
             return Ejecutar.Ejecutar(sSql);
         }
 
+        // Implementa la operación Detalle y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         public DataTable Detalle(int idPedido)
         {
             string sSql = "SELECT d.IdMenu, m.Nombre AS Platillo, d.Cantidad, d.PrecioUnitario " +
@@ -172,6 +174,7 @@ namespace CapaAccesoDatos.Ventas
             }
         }
 
+        // Implementa la operación EliminarPedido y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         public void EliminarPedido()
         {
             using (SqlConnection cn = GetConexion())
@@ -245,6 +248,7 @@ namespace CapaAccesoDatos.Ventas
         #endregion
 
         #region STOCK
+        /// <summary>CD_Pedido: implementa la funcionalidad de Pedido y sirve de apoyo a los componentes de la aplicación que la necesitan.</summary>
         private class Lote
         {
             public int IdStock;
@@ -252,6 +256,7 @@ namespace CapaAccesoDatos.Ventas
             public decimal Cantidad;
         }
 
+        /// <summary>CD_Pedido: implementa la funcionalidad de Pedido y sirve de apoyo a los componentes de la aplicación que la necesitan.</summary>
         private class Ingrediente
         {
             public int IdProducto;
@@ -281,6 +286,7 @@ namespace CapaAccesoDatos.Ventas
             }
         }
 
+        // Implementa la operación CalcularNecesidad y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         private Dictionary<int, decimal> CalcularNecesidad(SqlConnection cn, SqlTransaction tx, List<ItemPedido> items)
         {
             Dictionary<int, decimal> necesidad = new Dictionary<int, decimal>();
@@ -299,6 +305,7 @@ namespace CapaAccesoDatos.Ventas
             return necesidad;
         }
 
+        // Comprueba las condiciones necesarias y devuelve el resultado al componente que invoca el método.
         private void VerificarStock(SqlConnection cn, SqlTransaction tx, List<ItemPedido> items)
         {
             Dictionary<int, decimal> necesidad = CalcularNecesidad(cn, tx, items);
@@ -400,6 +407,7 @@ namespace CapaAccesoDatos.Ventas
             }
         }
 
+        // Implementa la operación NombreProducto y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         private string NombreProducto(SqlConnection cn, SqlTransaction tx, int idProducto)
         {
             using (SqlCommand cmd = new SqlCommand(
@@ -441,11 +449,13 @@ namespace CapaAccesoDatos.Ventas
             }
         }
 
+        // Implementa la operación EsCancelado y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         private static bool EsCancelado(string estado)
         {
             return string.Equals((estado ?? "").Trim(), EstadoCancelado, StringComparison.OrdinalIgnoreCase);
         }
 
+        // Comprueba las condiciones necesarias y devuelve el resultado al componente que invoca el método.
         private static void ValidarItems(List<ItemPedido> items)
         {
             if (items == null || items.Count == 0)
@@ -458,6 +468,7 @@ namespace CapaAccesoDatos.Ventas
             }
         }
 
+        // Implementa la operación ParametrosPedido y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         private void ParametrosPedido(SqlCommand cmd, List<ItemPedido> items)
         {
             cmd.Parameters.AddWithValue("@cli", NombreCliente ?? "");
@@ -475,6 +486,7 @@ namespace CapaAccesoDatos.Ventas
             cmd.Parameters.Add("@fecha", SqlDbType.Date).Value = Fecha.Date;
         }
 
+        // Registra o envía la información recibida y coordina la operación con el servicio correspondiente.
         private void GuardarDetalle(SqlConnection cn, SqlTransaction tx, int idPedido, List<ItemPedido> items)
         {
             using (SqlCommand cmd = new SqlCommand("DELETE FROM PedidoDetalle WHERE IdPedido = @p", cn, tx))
@@ -500,6 +512,7 @@ namespace CapaAccesoDatos.Ventas
             }
         }
 
+        // Implementa la operación LeerEstado y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         private string LeerEstado(SqlConnection cn, SqlTransaction tx, int idPedido)
         {
             using (SqlCommand cmd = new SqlCommand("SELECT Estado FROM Pedido WITH (UPDLOCK) WHERE IdPedido = @p", cn, tx))
@@ -514,6 +527,7 @@ namespace CapaAccesoDatos.Ventas
             }
         }
 
+        // Implementa la operación LeerDetalle y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         private List<ItemPedido> LeerDetalle(SqlConnection cn, SqlTransaction tx, int idPedido)
         {
             List<ItemPedido> lista = new List<ItemPedido>();
@@ -539,6 +553,7 @@ namespace CapaAccesoDatos.Ventas
             return lista;
         }
 
+        // Implementa la operación MismoDetalle y procesa los parámetros recibidos para los componentes que utilizan esta clase.
         private static bool MismoDetalle(List<ItemPedido> a, List<ItemPedido> b)
         {
             Func<List<ItemPedido>, Dictionary<int, int>> agrupar = l => l

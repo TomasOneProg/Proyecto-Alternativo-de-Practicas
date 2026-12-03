@@ -10,16 +10,19 @@ namespace CapaAccesoDatos.Administrador
     /// </summary>
     public class CD_GestionUsuarios
     {
+        // Implementa la operación T dentro de la capa de acceso a datos y procesa los parámetros recibidos para los componentes que la utilizan.
         private static string T(string valor)
         {
             return (valor ?? "").Replace("'", "''");
         }
 
+        // Actualiza los datos o el estado indicado y mantiene sincronizada la información relacionada.
         private static void Recalcular()
         {
             new CD_Seguridad().RecalcularDigitos();
         }
 
+        // Consulta la información necesaria y la devuelve al componente que la solicita a través de la capa de acceso a datos.
         public DataTable Listar()
         {
             string sSql =
@@ -32,6 +35,7 @@ namespace CapaAccesoDatos.Administrador
             return new clsEjecutarComando().Ejecutar(sSql);
         }
 
+        // Comprueba las condiciones necesarias antes de continuar y comunica el resultado al componente que invoca el método.
         public bool ExisteUsuario(string usuario, int excluirIdUsuario)
         {
             DataTable dt = new clsEjecutarComando().Ejecutar(
@@ -39,6 +43,7 @@ namespace CapaAccesoDatos.Administrador
             return dt.Rows.Count > 0;
         }
 
+        // Actualiza los datos o el estado indicado y mantiene sincronizada la información relacionada.
         public void Modificar(int idUsuario, string usuario, int cambiaCada)
         {
             new clsEjecutarComando().EjecucionDirecta(
@@ -109,6 +114,7 @@ namespace CapaAccesoDatos.Administrador
             return Convert.ToInt32(dt.Rows[0][0]);
         }
 
+        // Consulta la información necesaria y la devuelve al componente que la solicita a través de la capa de acceso a datos.
         public string RolDelUsuario(int idUsuario)
         {
             DataTable dt = new clsEjecutarComando().Ejecutar(

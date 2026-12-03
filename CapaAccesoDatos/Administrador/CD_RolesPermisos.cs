@@ -8,11 +8,13 @@ namespace CapaAccesoDatos.Administrador
     /// <summary>Roles (grupos) y los permisos de cada uno.</summary>
     public class CD_RolesPermisos
     {
+        // Implementa la operación T dentro de la capa de acceso a datos y procesa los parámetros recibidos para los componentes que la utilizan.
         private static string T(string valor)
         {
             return (valor ?? "").Replace("'", "''");
         }
 
+        // Consulta la información necesaria y la devuelve al componente que la solicita a través de la capa de acceso a datos.
         public DataTable Roles()
         {
             return new clsEjecutarComando().Ejecutar(
@@ -27,6 +29,7 @@ namespace CapaAccesoDatos.Administrador
                 "SELECT IdPermiso, Funcionalidad FROM Permisos WHERE Funcionalidad <> N'Sin cargo' ORDER BY IdPermiso");
         }
 
+        // Implementa la operación PermisosDelRol dentro de la capa de acceso a datos y procesa los parámetros recibidos para los componentes que la utilizan.
         public List<int> PermisosDelRol(int idGrupo)
         {
             DataTable dt = new clsEjecutarComando().Ejecutar("SELECT IdPermiso FROM PermisosGrupos WHERE IdGrupo = " + idGrupo);
@@ -45,11 +48,13 @@ namespace CapaAccesoDatos.Administrador
             new clsEjecutarComando().EjecucionDirecta(sSql);
         }
 
+        // Comprueba las condiciones necesarias antes de continuar y comunica el resultado al componente que invoca el método.
         public bool ExisteRol(string nombre)
         {
             return new clsEjecutarComando().Ejecutar("SELECT 1 FROM Grupos WHERE Grupo = N'" + T(nombre.Trim()) + "'").Rows.Count > 0;
         }
 
+        // Registra la información recibida y coordina su persistencia en la capa de acceso a datos.
         public int CrearRol(string nombre)
         {
             object id = new clsEjecutarComando().EjecutarEscalar(
@@ -57,6 +62,7 @@ namespace CapaAccesoDatos.Administrador
             return Convert.ToInt32(id);
         }
 
+        // Implementa la operación EliminarRol dentro de la capa de acceso a datos y procesa los parámetros recibidos para los componentes que la utilizan.
         public void EliminarRol(int idGrupo)
         {
             new clsEjecutarComando().EjecucionDirecta(
@@ -64,6 +70,7 @@ namespace CapaAccesoDatos.Administrador
                 "; DELETE FROM Grupos WHERE IdGrupo = " + idGrupo + "; COMMIT;");
         }
 
+        // Implementa la operación UsuariosDelRol dentro de la capa de acceso a datos y procesa los parámetros recibidos para los componentes que la utilizan.
         public int UsuariosDelRol(int idGrupo)
         {
             return Convert.ToInt32(new clsEjecutarComando()

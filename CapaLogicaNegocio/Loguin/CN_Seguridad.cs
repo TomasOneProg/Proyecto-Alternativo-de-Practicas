@@ -47,6 +47,7 @@ namespace CapaLogicaNegocio.Loguin
                 "frmLoguin");
         }
 
+        // Coordina la operación LiberarTerminal y procesa los parámetros recibidos para los componentes de la aplicación.
         public void LiberarTerminal()
         {
             datos.LiberarTerminal(Terminal);
@@ -92,6 +93,7 @@ namespace CapaLogicaNegocio.Loguin
             }
         }
 
+        // Coordina la operación CerrarSesion y procesa los parámetros recibidos para los componentes de la aplicación.
         public void CerrarSesion()
         {
             if (UserCache.IdUsuario > 0)
