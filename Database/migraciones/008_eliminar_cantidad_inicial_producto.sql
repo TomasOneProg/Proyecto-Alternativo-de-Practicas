@@ -8,6 +8,8 @@ GO
 IF COL_LENGTH(N'dbo.Producto', N'CantidadInicial') IS NOT NULL
 BEGIN
     DECLARE @defaultConstraint SYSNAME;
+    DECLARE @sql NVARCHAR(MAX);
+
     SELECT @defaultConstraint = dc.name
     FROM sys.default_constraints dc
     INNER JOIN sys.columns c
@@ -18,7 +20,8 @@ BEGIN
 
     IF @defaultConstraint IS NOT NULL
     BEGIN
-        EXEC(N'ALTER TABLE dbo.Producto DROP CONSTRAINT ' + QUOTENAME(@defaultConstraint));
+        SET @sql = N'ALTER TABLE dbo.Producto DROP CONSTRAINT ' + QUOTENAME(@defaultConstraint) + N';';
+        EXEC sys.sp_executesql @sql;
     END;
 
     ALTER TABLE dbo.Producto DROP COLUMN CantidadInicial;
