@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.Windows.Forms;
 using CapaComun;
 using CapaLogicaNegocio;
@@ -171,7 +172,7 @@ namespace CapaVistaUsuario.Compras
                 return false;
             }
             decimal cant;
-            if (!decimal.TryParse(txtCantidad.Text.Trim(), out cant) || cant < 0m)
+            if (!TryParseDecimalUsuario(txtCantidad.Text, out cant) || cant < 0m)
             {
                 obligatorios.Marcar(txtCantidad);
                 MessageBox.Show(Idioma.Texto("Msg_CantidadInvalida"));
@@ -179,7 +180,7 @@ namespace CapaVistaUsuario.Compras
                 return false;
             }
             decimal precio;
-            if (!decimal.TryParse(txtPrecio.Text.Trim(), out precio) || precio < 0)
+            if (!TryParseDecimalUsuario(txtPrecio.Text, out precio) || precio < 0m)
             {
                 obligatorios.Marcar(txtPrecio);
                 MessageBox.Show(Idioma.Texto("Msg_PrecioInvalido"));
@@ -202,14 +203,45 @@ namespace CapaVistaUsuario.Compras
             return true;
         }
 
+        // Acepta coma o punto como separador decimal, sin depender de la cultura de Windows.
+        // Ejemplos: 2,5 / 2.5 / 1.234,5 / 1,234.5.
+        private bool TryParseDecimalUsuario(string texto, out decimal valor)
+        {
+            valor = 0m;
+            if (string.IsNullOrWhiteSpace(texto)) return false;
+
+            string numero = texto.Trim().Replace(" ", "");
+            int ultimaComa = numero.LastIndexOf(',');
+            int ultimoPunto = numero.LastIndexOf('.');
+            if (ultimaComa >= 0 && ultimoPunto >= 0)
+            {
+                char separadorDecimal = ultimaComa > ultimoPunto ? ',' : '.';
+                char separadorMiles = separadorDecimal == ',' ? '.' : ',';
+                numero = numero.Replace(separadorMiles.ToString(), "");
+                numero = numero.Replace(separadorDecimal, '.');
+            }
+            else if (ultimaComa >= 0)
+            {
+                numero = numero.Replace(',', '.');
+            }
+
+            return decimal.TryParse(numero, NumberStyles.Number, CultureInfo.InvariantCulture, out valor);
+        }
+
         private void PasarDatos(bool modificar)
         {
             Stk.IdStock = modificar ? Convert.ToInt32(lblID.Text) : 0;
             Stk.IdProducto = Convert.ToInt32(cmbProducto.SelectedValue);
             Stk.NumeroLote = txtNumeroLote.Text.Trim();
-            Stk.Cantidad = Convert.ToDecimal(txtCantidad.Text.Trim());
+            decimal cantidad;
+            if (!TryParseDecimalUsuario(txtCantidad.Text, out cantidad))
+                throw new FormatException(Idioma.Texto("Msg_CantidadInvalida"));
+            Stk.Cantidad = cantidad;
             Stk.FechaVencimiento = dtpVencimiento.Value;
-            Stk.Precio = Convert.ToDecimal(txtPrecio.Text.Trim());
+            decimal precio;
+            if (!TryParseDecimalUsuario(txtPrecio.Text, out precio))
+                throw new FormatException(Idioma.Texto("Msg_PrecioInvalido"));
+            Stk.Precio = precio;
             Stk.IdProveedor = Convert.ToInt32(cmbProveedorLote.SelectedValue);
             Stk.StockMinimo = txtMinimo.Text.Trim().Length == 0 ? 0 : Convert.ToInt32(txtMinimo.Text.Trim());
             Stk.StockMaximo = txtMaximo.Text.Trim().Length == 0 ? 0 : Convert.ToInt32(txtMaximo.Text.Trim());
