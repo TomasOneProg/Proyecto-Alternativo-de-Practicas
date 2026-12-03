@@ -10,9 +10,9 @@ using CapaComun;
 namespace CapaAccesoDatos.Ventas
 {
     /// <summary>
-    /// Pedidos. Un pedido tiene un detalle de uno o mas platillos. Al confirmarlo se verifica que
-    /// el stock alcance para preparar todo y se descuentan los insumos segun las recetas
-    /// (primero los lotes que vencen antes); al cancelarlo se devuelven. Todo en una transaccion.
+    /// Pedidos. El stock se valida al agregar/guardar y se descuenta al cobrar,
+    /// tomando exclusivamente el primer lote de cada ingrediente. El cobro y sus movimientos
+    /// se confirman juntos en una unica transaccion.
     /// </summary>
     public class CD_Pedido : clsConexion
     {
@@ -72,6 +72,8 @@ namespace CapaAccesoDatos.Ventas
         public int InsertarPedido(List<ItemPedido> items)
         {
             ValidarItems(items);
+            if (string.Equals(Estado, "Cobrado", StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("El estado Cobrado solo se asigna mediante el boton Cobrar.");
             using (SqlConnection cn = GetConexion())
             {
                 cn.Open();
@@ -114,6 +116,11 @@ namespace CapaAccesoDatos.Ventas
                 {
                     try
                     {
+                        string estadoActual = LeerEstado(cn, tx, IdPedido);
+                        if (string.Equals(estadoActual, "Cobrado", StringComparison.OrdinalIgnoreCase))
+                            throw new InvalidOperationException("No se puede modificar un pedido que ya fue cobrado.");
+                        if (string.Equals(Estado, "Cobrado", StringComparison.OrdinalIgnoreCase))
+                            throw new InvalidOperationException("El estado Cobrado solo se asigna mediante el boton Cobrar.");
                         List<ItemPedido> anteriores = LeerDetalle(cn, tx, IdPedido);
                         VerificarDisponibles(cn, tx, items, anteriores);
                         VerificarStock(cn, tx, items);

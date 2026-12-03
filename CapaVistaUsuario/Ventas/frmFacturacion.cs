@@ -320,6 +320,12 @@ namespace CapaVistaUsuario.Ventas
                 txtMesa.Select();
                 return false;
             }
+            if (string.Equals(cmbEstado.Text, "Cobrado", StringComparison.OrdinalIgnoreCase))
+            {
+                MessageBox.Show("Para cobrar un pedido, seleccione el registro y utilice el boton Cobrar.");
+                cmbEstado.Select();
+                return false;
+            }
             if (items.Count == 0 && !AgregarItemElegido())
             {
                 return false;
@@ -410,6 +416,11 @@ namespace CapaVistaUsuario.Ventas
                 return;
             }
             CargarSeleccion();
+            if (string.Equals(estadoAnterior, "Cobrado", StringComparison.OrdinalIgnoreCase))
+            {
+                MessageBox.Show("No se puede modificar un pedido que ya fue cobrado.");
+                return;
+            }
             CV_Utiles.DesbloquearControles(this);
             HabilitarDetalle(true);
             CV_Botonera.btnFormularios(this, btnModificar);
