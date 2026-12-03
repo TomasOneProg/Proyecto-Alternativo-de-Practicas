@@ -188,14 +188,23 @@ namespace CapaVistaUsuario.Ventas
                 return false;
             }
 
-            ItemPedido existente = items.FirstOrDefault(i => i.IdMenu == idMenu);
-            if (existente != null)
+            // Se valida el detalle completo incluyendo esta nueva cantidad antes de modificar la grilla.
+            List<ItemPedido> propuesta = items.Select(i => new ItemPedido
             {
-                existente.Cantidad += cant;
+                IdMenu = i.IdMenu,
+                Platillo = i.Platillo,
+                Cantidad = i.Cantidad,
+                PrecioUnitario = i.PrecioUnitario
+            }).ToList();
+
+            ItemPedido existentePropuesto = propuesta.FirstOrDefault(i => i.IdMenu == idMenu);
+            if (existentePropuesto != null)
+            {
+                existentePropuesto.Cantidad += cant;
             }
             else
             {
-                items.Add(new ItemPedido
+                propuesta.Add(new ItemPedido
                 {
                     IdMenu = idMenu,
                     Platillo = Convert.ToString(filas[0]["Nombre"]),
@@ -203,6 +212,22 @@ namespace CapaVistaUsuario.Ventas
                     PrecioUnitario = Convert.ToDecimal(filas[0]["Precio"])
                 });
             }
+
+            try
+            {
+                Ped.ValidarStockPedido(propuesta);
+            }
+            catch (StockInsuficienteException ex)
+            {
+                AvisarStockInsuficiente(ex);
+                return false;
+            }
+
+            ItemPedido existente = items.FirstOrDefault(i => i.IdMenu == idMenu);
+            if (existente != null)
+                existente.Cantidad += cant;
+            else
+                items.Add(propuesta.Last());
             items.ResetBindings();
             RecalcularTotal();
             return true;
@@ -471,6 +496,10 @@ namespace CapaVistaUsuario.Ventas
                     new CL_clsBitacora("Cobro de Pedido", "Cobra id " + lblID.Text, "frmFacturacion");
                     MessageBox.Show(Idioma.Texto("Msg_CobroOk"), Idioma.Texto("Fact_Titulo"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                     MostrarPedidos();
+                }
+                catch (StockInsuficienteException ex)
+                {
+                    AvisarStockInsuficiente(ex);
                 }
                 catch (InvalidOperationException ex)
                 {

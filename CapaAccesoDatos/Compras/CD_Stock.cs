@@ -12,7 +12,7 @@ namespace CapaAccesoDatos.Compras
         public int IdStock { get; set; }
         public int IdProducto { get; set; }
         public string NumeroLote { get; set; }
-        public int Cantidad { get; set; }
+        public decimal Cantidad { get; set; }
         public DateTime FechaVencimiento { get; set; }
         public decimal Precio { get; set; }
         public int StockMinimo { get; set; }
@@ -39,11 +39,11 @@ namespace CapaAccesoDatos.Compras
         {
             string sSql = "SET XACT_ABORT ON; BEGIN TRAN; " +
                 "INSERT INTO Stock (IdProducto, NumeroLote, Cantidad, FechaVencimiento, Precio, StockMinimo, StockMaximo, IdProveedor) VALUES (" +
-                IdProducto + ",'" + T(NumeroLote) + "'," + Cantidad + ",'" + Fecha() + "'," + Num(Precio) + "," +
+                IdProducto + ",'" + T(NumeroLote) + "'," + Num(Cantidad) + ",'" + Fecha() + "'," + Num(Precio) + "," +
                 StockMinimo + "," + StockMaximo + "," + Proveedor() + "); " +
                 "DECLARE @id INT = SCOPE_IDENTITY(); " +
                 "INSERT INTO MovimientoStock (Tipo, IdStock, IdProducto, NumeroLote, Cantidad, CantidadResultante, IdUsuario, Detalle) VALUES (" +
-                "N'Ingreso', @id, " + IdProducto + ",'" + T(NumeroLote) + "'," + Cantidad + "," + Cantidad + "," +
+                "N'Ingreso', @id, " + IdProducto + ",'" + T(NumeroLote) + "'," + Num(Cantidad) + "," + Num(Cantidad) + "," +
                 UserCache.IdUsuario + ", N'Alta de lote'); " +
                 "COMMIT;";
             clsEjecutarComando Ejecutar = new clsEjecutarComando();
@@ -53,15 +53,15 @@ namespace CapaAccesoDatos.Compras
         public void ModificarStock()
         {
             string sSql = "SET XACT_ABORT ON; BEGIN TRAN; " +
-                "DECLARE @ant INT = (SELECT Cantidad FROM Stock WITH (UPDLOCK) WHERE IdStock=" + IdStock + "); " +
+                "DECLARE @ant DECIMAL(18,3) = (SELECT Cantidad FROM Stock WITH (UPDLOCK) WHERE IdStock=" + IdStock + "); " +
                 "UPDATE Stock SET " +
-                "IdProducto=" + IdProducto + ", NumeroLote='" + T(NumeroLote) + "', Cantidad=" + Cantidad +
+                "IdProducto=" + IdProducto + ", NumeroLote='" + T(NumeroLote) + "', Cantidad=" + Num(Cantidad) +
                 ", FechaVencimiento='" + Fecha() + "', Precio=" + Num(Precio) +
                 ", StockMinimo=" + StockMinimo + ", StockMaximo=" + StockMaximo + ", IdProveedor=" + Proveedor() + " " +
                 "WHERE IdStock=" + IdStock + "; " +
-                "IF @ant IS NOT NULL AND @ant <> " + Cantidad + " " +
+                "IF @ant IS NOT NULL AND @ant <> " + Num(Cantidad) + " " +
                 "INSERT INTO MovimientoStock (Tipo, IdStock, IdProducto, NumeroLote, Cantidad, CantidadResultante, IdUsuario, Detalle) VALUES (" +
-                "N'Ajuste', " + IdStock + ", " + IdProducto + ",'" + T(NumeroLote) + "'," + Cantidad + " - @ant," + Cantidad + "," +
+                "N'Ajuste', " + IdStock + ", " + IdProducto + ",'" + T(NumeroLote) + "'," + Num(Cantidad) + " - @ant," + Num(Cantidad) + "," +
                 UserCache.IdUsuario + ", N'Modificacion manual del lote'); " +
                 "COMMIT;";
             clsEjecutarComando Ejecutar = new clsEjecutarComando();

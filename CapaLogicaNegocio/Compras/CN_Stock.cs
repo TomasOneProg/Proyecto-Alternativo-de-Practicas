@@ -13,7 +13,7 @@ namespace CapaLogicaNegocio.Compras
         public int IdStock { get; set; }
         public int IdProducto { get; set; }
         public string NumeroLote { get; set; }
-        public int Cantidad { get; set; }
+        public decimal Cantidad { get; set; }
         public DateTime FechaVencimiento { get; set; }
         public decimal Precio { get; set; }
         public int StockMinimo { get; set; }

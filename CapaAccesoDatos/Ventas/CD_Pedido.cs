@@ -68,7 +68,7 @@ namespace CapaAccesoDatos.Ventas
         #endregion
 
         #region ALTA / MODIFICACION / BAJA
-        /// <summary>Da de alta el pedido con su detalle. Devuelve el numero de pedido.</summary>
+        /// <summary>Da de alta el pedido y guarda su detalle sin descontar stock.</summary>
         public int InsertarPedido(List<ItemPedido> items)
         {
             ValidarItems(items);
@@ -79,8 +79,8 @@ namespace CapaAccesoDatos.Ventas
                 {
                     try
                     {
-                        // Se valida antes de insertar nada: si algun platillo no se puede pedir, ni se toca la tabla.
                         VerificarDisponibles(cn, tx, items, new List<ItemPedido>());
+                        VerificarStock(cn, tx, items);
                         int id;
                         using (SqlCommand cmd = new SqlCommand(
                             "INSERT INTO Pedido (NombreCliente, IdMenu, Cantidad, FormaPago, InstruccionesEspeciales, Estado, PrecioTotal, Fecha, IdUsuario, Canal, Mesa) " +
@@ -90,12 +90,7 @@ namespace CapaAccesoDatos.Ventas
                             cmd.Parameters.AddWithValue("@usr", UserCache.IdUsuario > 0 ? (object)UserCache.IdUsuario : DBNull.Value);
                             id = (int)cmd.ExecuteScalar();
                         }
-
                         GuardarDetalle(cn, tx, id, items);
-                        if (!EsCancelado(Estado))
-                        {
-                            Descontar(cn, tx, id, items);
-                        }
                         tx.Commit();
                         return id;
                     }
@@ -108,10 +103,7 @@ namespace CapaAccesoDatos.Ventas
             }
         }
 
-        /// <summary>
-        /// Modifica el pedido. El stock solo se toca si cambia el detalle o si el pedido pasa
-        /// a/desde Cancelado: cambiar la forma de pago de un pedido ya servido no mueve stock.
-        /// </summary>
+        /// <summary>Modifica el pedido sin mover stock; los ingredientes se descuentan al cobrar.</summary>
         public void ModificarPedido(List<ItemPedido> items)
         {
             ValidarItems(items);
@@ -122,10 +114,9 @@ namespace CapaAccesoDatos.Ventas
                 {
                     try
                     {
-                        string estadoAnterior = LeerEstado(cn, tx, IdPedido);
                         List<ItemPedido> anteriores = LeerDetalle(cn, tx, IdPedido);
                         VerificarDisponibles(cn, tx, items, anteriores);
-
+                        VerificarStock(cn, tx, items);
                         using (SqlCommand cmd = new SqlCommand(
                             "UPDATE Pedido SET NombreCliente=@cli, IdMenu=@menu, Cantidad=@cant, FormaPago=@pago, " +
                             "InstruccionesEspeciales=@instr, Estado=@estado, PrecioTotal=@total, Fecha=@fecha, Canal=@canal, Mesa=@mesa WHERE IdPedido=@id", cn, tx))
@@ -134,29 +125,7 @@ namespace CapaAccesoDatos.Ventas
                             cmd.Parameters.AddWithValue("@id", IdPedido);
                             cmd.ExecuteNonQuery();
                         }
-
                         GuardarDetalle(cn, tx, IdPedido, items);
-
-                        // Que pasa con el stock segun como cambio el pedido:
-                        // - pasa a Cancelado: se devuelve todo lo descontado
-                        // - estaba Cancelado y vuelve a estar activo: se descuenta de nuevo
-                        // - sigue activo pero cambio el detalle: se devuelve todo y se descuenta con el detalle nuevo
-                        // - sigue activo con el mismo detalle: no se toca el stock (por ejemplo, solo cambio la forma de pago)
-                        bool eraCancelado = EsCancelado(estadoAnterior);
-                        bool esCancelado = EsCancelado(Estado);
-                        if (!eraCancelado && esCancelado)
-                        {
-                            Reponer(cn, tx, IdPedido);
-                        }
-                        else if (eraCancelado && !esCancelado)
-                        {
-                            Descontar(cn, tx, IdPedido, items);
-                        }
-                        else if (!esCancelado && !MismoDetalle(anteriores, items))
-                        {
-                            Reponer(cn, tx, IdPedido);
-                            Descontar(cn, tx, IdPedido, items);
-                        }
                         tx.Commit();
                     }
                     catch
@@ -168,7 +137,7 @@ namespace CapaAccesoDatos.Ventas
             }
         }
 
-        /// <summary>Cambia solo el estado (lo usa Elaboracion). Cancelar devuelve el stock.</summary>
+        /// <summary>Cambia el estado del pedido sin descontar ni reponer stock.</summary>
         public void CambiarEstado(int idPedido, string nuevoEstado)
         {
             using (SqlConnection cn = GetConexion())
@@ -178,21 +147,12 @@ namespace CapaAccesoDatos.Ventas
                 {
                     try
                     {
-                        string anterior = LeerEstado(cn, tx, idPedido);
+                        LeerEstado(cn, tx, idPedido);
                         using (SqlCommand cmd = new SqlCommand("UPDATE Pedido SET Estado=@e WHERE IdPedido=@id", cn, tx))
                         {
                             cmd.Parameters.AddWithValue("@e", nuevoEstado);
                             cmd.Parameters.AddWithValue("@id", idPedido);
                             cmd.ExecuteNonQuery();
-                        }
-
-                        if (!EsCancelado(anterior) && EsCancelado(nuevoEstado))
-                        {
-                            Reponer(cn, tx, idPedido);
-                        }
-                        else if (EsCancelado(anterior) && !EsCancelado(nuevoEstado))
-                        {
-                            Descontar(cn, tx, idPedido, LeerDetalle(cn, tx, idPedido));
                         }
                         tx.Commit();
                     }
@@ -210,19 +170,43 @@ namespace CapaAccesoDatos.Ventas
             using (SqlConnection cn = GetConexion())
             {
                 cn.Open();
+                using (SqlCommand cmd = new SqlCommand("DELETE FROM Pedido WHERE IdPedido=@id", cn))
+                {
+                    cmd.Parameters.AddWithValue("@id", IdPedido);
+                    cmd.ExecuteNonQuery();
+                }
+            }
+        }
+
+        /// <summary>
+        /// Cobra el pedido y descuenta todos sus ingredientes en una unica transaccion.
+        /// Si falla el stock o el cambio de estado, no se aplica ninguna modificacion.
+        /// </summary>
+        public void CobrarPedido(int idCaja)
+        {
+            using (SqlConnection cn = GetConexion())
+            {
+                cn.Open();
                 using (SqlTransaction tx = cn.BeginTransaction())
                 {
                     try
                     {
-                        // Solo un pedido que todavia no se empezo a preparar devuelve sus insumos.
-                        if (LeerEstado(cn, tx, IdPedido) == "Pendiente")
+                        string estado = LeerEstado(cn, tx, IdPedido);
+                        if (EsCancelado(estado) || string.Equals(estado, "Cobrado", StringComparison.OrdinalIgnoreCase))
+                            throw new InvalidOperationException(Idioma.Texto("Msg_PedidoNoCobrable"));
+
+                        List<ItemPedido> items = LeerDetalle(cn, tx, IdPedido);
+                        ValidarItems(items);
+                        Descontar(cn, tx, IdPedido, items);
+
+                        using (SqlCommand cmd = new SqlCommand(
+                            "UPDATE Pedido SET Estado=N'Cobrado', IdCaja=@caja, FechaCobro=SYSDATETIME() " +
+                            "WHERE IdPedido=@id AND Estado NOT IN (N'Cancelado', N'Cobrado')", cn, tx))
                         {
-                            Reponer(cn, tx, IdPedido);
-                        }
-                        using (SqlCommand cmd = new SqlCommand("DELETE FROM Pedido WHERE IdPedido=@id", cn, tx))
-                        {
+                            cmd.Parameters.AddWithValue("@caja", idCaja);
                             cmd.Parameters.AddWithValue("@id", IdPedido);
-                            cmd.ExecuteNonQuery();
+                            if (cmd.ExecuteNonQuery() == 0)
+                                throw new InvalidOperationException(Idioma.Texto("Msg_PedidoNoCobrable"));
                         }
                         tx.Commit();
                     }
@@ -230,26 +214,6 @@ namespace CapaAccesoDatos.Ventas
                     {
                         tx.Rollback();
                         throw;
-                    }
-                }
-            }
-        }
-
-        /// <summary>Cobra el pedido en la caja indicada. Un pedido cancelado o ya cobrado no se puede cobrar.</summary>
-        public void CobrarPedido(int idCaja)
-        {
-            using (SqlConnection cn = GetConexion())
-            {
-                cn.Open();
-                using (SqlCommand cmd = new SqlCommand(
-                    "UPDATE Pedido SET Estado = N'Cobrado', IdCaja = @caja, FechaCobro = SYSDATETIME() " +
-                    "WHERE IdPedido = @id AND Estado NOT IN (N'Cancelado', N'Cobrado')", cn))
-                {
-                    cmd.Parameters.AddWithValue("@caja", idCaja);
-                    cmd.Parameters.AddWithValue("@id", IdPedido);
-                    if (cmd.ExecuteNonQuery() == 0)
-                    {
-                        throw new InvalidOperationException(Idioma.Texto("Msg_PedidoNoCobrable"));
                     }
                 }
             }
@@ -278,7 +242,7 @@ namespace CapaAccesoDatos.Ventas
         {
             public int IdStock;
             public string NumeroLote;
-            public int Cantidad;
+            public decimal Cantidad;
         }
 
         private class Ingrediente
@@ -287,17 +251,37 @@ namespace CapaAccesoDatos.Ventas
             public decimal Cantidad;
         }
 
-        // Verifica que el stock alcance para todo el pedido y descuenta los insumos.
-        private void Descontar(SqlConnection cn, SqlTransaction tx, int idPedido, List<ItemPedido> items)
+        /// <summary>Valida el detalle completo usando solamente el primer lote de cada producto.</summary>
+        public void ValidarStockPedido(List<ItemPedido> items)
+        {
+            ValidarItems(items);
+            using (SqlConnection cn = GetConexion())
+            {
+                cn.Open();
+                using (SqlTransaction tx = cn.BeginTransaction())
+                {
+                    try
+                    {
+                        VerificarStock(cn, tx, items);
+                        tx.Commit();
+                    }
+                    catch
+                    {
+                        tx.Rollback();
+                        throw;
+                    }
+                }
+            }
+        }
+
+        private Dictionary<int, decimal> CalcularNecesidad(SqlConnection cn, SqlTransaction tx, List<ItemPedido> items)
         {
             Dictionary<int, decimal> necesidad = new Dictionary<int, decimal>();
             Dictionary<int, List<Ingrediente>> recetas = new Dictionary<int, List<Ingrediente>>();
             foreach (ItemPedido item in items)
             {
                 if (!recetas.ContainsKey(item.IdMenu))
-                {
                     recetas[item.IdMenu] = LeerReceta(cn, tx, item.IdMenu);
-                }
                 foreach (Ingrediente ing in recetas[item.IdMenu])
                 {
                     decimal actual;
@@ -305,148 +289,119 @@ namespace CapaAccesoDatos.Ventas
                     necesidad[ing.IdProducto] = actual + ing.Cantidad * item.Cantidad;
                 }
             }
+            return necesidad;
+        }
 
-            // Los platillos sin receta no tienen ingredientes que descontar.
-            if (necesidad.Count == 0)
-            {
-                return;
-            }
-
-            // Primero se junta todo lo que falta y recien despues se descuenta: asi un pedido nunca queda descontado a medias.
-            Dictionary<int, List<Lote>> lotes = new Dictionary<int, List<Lote>>();
-            Dictionary<int, int> disponible = new Dictionary<int, int>();
+        private void VerificarStock(SqlConnection cn, SqlTransaction tx, List<ItemPedido> items)
+        {
+            Dictionary<int, decimal> necesidad = CalcularNecesidad(cn, tx, items);
             List<string> faltantes = new List<string>();
             foreach (KeyValuePair<int, decimal> n in necesidad)
             {
-                List<Lote> lista = LeerLotes(cn, tx, n.Key);
-                lotes[n.Key] = lista;
-                int hay = lista.Sum(l => l.Cantidad);
-                disponible[n.Key] = hay;
-                // El stock se maneja en enteros: si la receta pide fracciones (0,5 de lechuga) la necesidad se redondea hacia arriba.
-                int necesita = (int)Math.Ceiling(n.Value);
+                Lote lote = LeerPrimerLote(cn, tx, n.Key);
+                decimal hay = lote == null ? 0m : lote.Cantidad;
+                decimal necesita = n.Value;
                 if (hay < necesita)
                 {
-                    faltantes.Add(string.Format(Idioma.Texto("Stock_Falta"), NombreProducto(cn, tx, n.Key), necesita, hay));
+                    string nombre = NombreProducto(cn, tx, n.Key);
+                    faltantes.Add(string.Format(Idioma.Texto("Stock_Falta"), nombre, necesita, hay));
                 }
             }
-
             if (faltantes.Count > 0)
-            {
-                throw new StockInsuficienteException(ArmarMensaje(items, recetas, disponible, faltantes));
-            }
+                throw new StockInsuficienteException(Idioma.Texto("Stock_NoAlcanza") + Environment.NewLine + string.Join(Environment.NewLine, faltantes));
+        }
+
+        /// <summary>Descuenta cada ingrediente del primer lote de ese producto, registrando el movimiento.</summary>
+        private void Descontar(SqlConnection cn, SqlTransaction tx, int idPedido, List<ItemPedido> items)
+        {
+            Dictionary<int, decimal> necesidad = CalcularNecesidad(cn, tx, items);
+            VerificarStock(cn, tx, items);
 
             foreach (KeyValuePair<int, decimal> n in necesidad)
             {
-                int restante = (int)Math.Ceiling(n.Value);
-                // LeerLotes ya los trae ordenados por vencimiento, o sea que se gasta primero lo que vence antes (FIFO).
-                foreach (Lote lote in lotes[n.Key])
-                {
-                    if (restante <= 0)
-                    {
-                        break;
-                    }
-                    int toma = Math.Min(lote.Cantidad, restante);
-                    using (SqlCommand cmd = new SqlCommand(
-                        "UPDATE Stock SET Cantidad = Cantidad - @t WHERE IdStock = @s; " +
-                        "INSERT INTO MovimientoStock (Tipo, IdStock, IdProducto, NumeroLote, Cantidad, CantidadResultante, IdUsuario, IdPedido, Detalle) " +
-                        "VALUES (N'Egreso', @s, @p, @lote, -@t, @res, @u, @ped, @det)", cn, tx))
-                    {
-                        cmd.Parameters.AddWithValue("@t", toma);
-                        cmd.Parameters.AddWithValue("@s", lote.IdStock);
-                        cmd.Parameters.AddWithValue("@p", n.Key);
-                        cmd.Parameters.AddWithValue("@lote", lote.NumeroLote ?? "");
-                        cmd.Parameters.AddWithValue("@res", lote.Cantidad - toma);
-                        cmd.Parameters.AddWithValue("@u", UserCache.IdUsuario);
-                        cmd.Parameters.AddWithValue("@ped", idPedido);
-                        cmd.Parameters.AddWithValue("@det", "Pedido #" + idPedido);
-                        cmd.ExecuteNonQuery();
-                    }
-                    restante -= toma;
-                }
-            }
-        }
-
-        // Devuelve al stock lo que el pedido habia descontado (segun los movimientos registrados).
-        private void Reponer(SqlConnection cn, SqlTransaction tx, int idPedido)
-        {
-            List<int[]> aDevolver = new List<int[]>();   // {IdStock, IdProducto, cantidad}
-            List<string> nombres = new List<string>();
-            using (SqlCommand cmd = new SqlCommand(
-                // Se devuelve exactamente lo que dejaron registrado los movimientos del pedido, lote por lote.
-                "SELECT IdStock, IdProducto, MAX(NumeroLote), -SUM(Cantidad) FROM MovimientoStock " +
-                // Egresos (negativos) mas devoluciones anteriores (positivas): si ya se devolvio, la suma da 0 y no se repone dos veces.
-                "WHERE IdPedido = @p AND IdStock IS NOT NULL GROUP BY IdStock, IdProducto HAVING SUM(Cantidad) < 0", cn, tx))
-            {
-                cmd.Parameters.AddWithValue("@p", idPedido);
-                using (SqlDataReader dr = cmd.ExecuteReader())
-                {
-                    while (dr.Read())
-                    {
-                        aDevolver.Add(new[] { dr.GetInt32(0), dr.GetInt32(1), dr.GetInt32(3) });
-                        nombres.Add(dr.IsDBNull(2) ? "" : dr.GetString(2));
-                    }
-                }
-            }
-
-            for (int i = 0; i < aDevolver.Count; i++)
-            {
-                int[] d = aDevolver[i];
-                int resultante;
-                using (SqlCommand cmd = new SqlCommand(
-                    "UPDATE Stock SET Cantidad = Cantidad + @c OUTPUT INSERTED.Cantidad WHERE IdStock = @s", cn, tx))
-                {
-                    cmd.Parameters.AddWithValue("@c", d[2]);
-                    cmd.Parameters.AddWithValue("@s", d[0]);
-                    object r = cmd.ExecuteScalar();
-                    if (r == null)
-                    {
-                        continue;   // el lote ya no existe
-                    }
-                    resultante = Convert.ToInt32(r);
-                }
+                decimal toma = n.Value;
+                if (toma <= 0m) continue;
+                Lote lote = LeerPrimerLote(cn, tx, n.Key);
+                if (lote == null || lote.Cantidad < toma)
+                    throw new StockInsuficienteException(string.Format(Idioma.Texto("Stock_Falta"), NombreProducto(cn, tx, n.Key), toma, lote == null ? 0m : lote.Cantidad));
 
                 using (SqlCommand cmd = new SqlCommand(
+                    "UPDATE Stock SET Cantidad = Cantidad - @t WHERE IdStock = @s AND Cantidad >= @t; " +
+                    "IF @@ROWCOUNT = 0 THROW 51001, 'Stock insuficiente para completar el cobro.', 1; " +
                     "INSERT INTO MovimientoStock (Tipo, IdStock, IdProducto, NumeroLote, Cantidad, CantidadResultante, IdUsuario, IdPedido, Detalle) " +
-                    "VALUES (N'Devolucion', @s, @p, @lote, @c, @res, @u, @ped, @det)", cn, tx))
+                    "VALUES (N'Egreso', @s, @p, @lote, -@t, @res, @u, @ped, @det)", cn, tx))
                 {
-                    cmd.Parameters.AddWithValue("@s", d[0]);
-                    cmd.Parameters.AddWithValue("@p", d[1]);
-                    cmd.Parameters.AddWithValue("@lote", nombres[i]);
-                    cmd.Parameters.AddWithValue("@c", d[2]);
-                    cmd.Parameters.AddWithValue("@res", resultante);
+                    cmd.Parameters.AddWithValue("@t", toma);
+                    cmd.Parameters.AddWithValue("@s", lote.IdStock);
+                    cmd.Parameters.AddWithValue("@p", n.Key);
+                    cmd.Parameters.AddWithValue("@lote", lote.NumeroLote ?? "");
+                    cmd.Parameters.AddWithValue("@res", lote.Cantidad - toma);
                     cmd.Parameters.AddWithValue("@u", UserCache.IdUsuario);
                     cmd.Parameters.AddWithValue("@ped", idPedido);
-                    cmd.Parameters.AddWithValue("@det", "Devolucion del pedido #" + idPedido);
+                    cmd.Parameters.AddWithValue("@det", "Pedido #" + idPedido);
                     cmd.ExecuteNonQuery();
                 }
             }
         }
 
-        private string ArmarMensaje(List<ItemPedido> items, Dictionary<int, List<Ingrediente>> recetas,
-            Dictionary<int, int> disponible, List<string> faltantes)
+        // La receta vigente se encuentra en dbo.Recetas y se vincula desde Menu.IdReceta.
+        // Se leen las columnas Ingrediente1..30 y sus respectivas cantidades requeridas.
+        private List<Ingrediente> LeerReceta(SqlConnection cn, SqlTransaction tx, int idMenu)
         {
-            StringBuilder sb = new StringBuilder();
-            sb.AppendLine(Idioma.Texto("Stock_NoAlcanza"));
-            foreach (string f in faltantes)
+            StringBuilder valores = new StringBuilder();
+            for (int i = 1; i <= 30; i++)
             {
-                sb.AppendLine("- " + f);
+                if (i > 1) valores.Append(", ");
+                valores.Append("(r.Ingrediente").Append(i).Append(", r.[Cantidad Requerida ").Append(i).Append("])");
             }
 
-            sb.AppendLine();
-            sb.AppendLine(Idioma.Texto("Stock_Puede"));
-            HashSet<int> vistos = new HashSet<int>();
-            foreach (ItemPedido item in items)
+            List<Ingrediente> lista = new List<Ingrediente>();
+            string sql = "SELECT v.IdProducto, v.Cantidad FROM Menu m " +
+                "INNER JOIN dbo.Recetas r ON r.IdReceta = m.IdReceta " +
+                "CROSS APPLY (VALUES " + valores + ") v(IdProducto, Cantidad) " +
+                "WHERE m.IdMenu = @m AND v.IdProducto IS NOT NULL AND v.Cantidad IS NOT NULL";
+            using (SqlCommand cmd = new SqlCommand(sql, cn, tx))
             {
-                if (!vistos.Add(item.IdMenu) || recetas[item.IdMenu].Count == 0)
+                cmd.Parameters.AddWithValue("@m", idMenu);
+                using (SqlDataReader dr = cmd.ExecuteReader())
                 {
-                    continue;
+                    while (dr.Read())
+                        lista.Add(new Ingrediente { IdProducto = Convert.ToInt32(dr.GetValue(0)), Cantidad = Convert.ToDecimal(dr.GetValue(1)) });
                 }
-                // Cuantos platos se pueden hacer con lo que hay: manda el insumo mas escaso.
-                int capacidad = recetas[item.IdMenu]
-                    .Min(ing => (int)Math.Floor(disponible[ing.IdProducto] / ing.Cantidad));
-                sb.AppendLine("- " + string.Format(Idioma.Texto("Stock_PuedeLinea"), item.Platillo, capacidad));
             }
-            return sb.ToString().TrimEnd();
+            return lista;
+        }
+
+        // Se toma el primer lote registrado (menor IdStock), sin saltar al siguiente lote.
+        private Lote LeerPrimerLote(SqlConnection cn, SqlTransaction tx, int idProducto)
+        {
+            using (SqlCommand cmd = new SqlCommand(
+                "SELECT TOP 1 IdStock, NumeroLote, Cantidad FROM Stock WITH (UPDLOCK, ROWLOCK) " +
+                "WHERE IdProducto = @p ORDER BY IdStock ASC", cn, tx))
+            {
+                cmd.Parameters.AddWithValue("@p", idProducto);
+                using (SqlDataReader dr = cmd.ExecuteReader())
+                {
+                    if (!dr.Read()) return null;
+                    return new Lote
+                    {
+                        IdStock = dr.GetInt32(0),
+                        NumeroLote = dr.IsDBNull(1) ? "" : dr.GetString(1),
+                        Cantidad = dr.GetDecimal(2)
+                    };
+                }
+            }
+        }
+
+        private string NombreProducto(SqlConnection cn, SqlTransaction tx, int idProducto)
+        {
+            using (SqlCommand cmd = new SqlCommand(
+                "SELECT Nombre + CASE WHEN ISNULL(Medida, '') = '' THEN '' ELSE ' (' + Medida + ')' END FROM Producto WHERE IdProducto = @p", cn, tx))
+            {
+                cmd.Parameters.AddWithValue("@p", idProducto);
+                object r = cmd.ExecuteScalar();
+                return r == null ? "#" + idProducto : Convert.ToString(r);
+            }
         }
         #endregion
 
@@ -586,56 +541,6 @@ namespace CapaAccesoDatos.Ventas
             return x.Count == y.Count && x.All(kv => y.ContainsKey(kv.Key) && y[kv.Key] == kv.Value);
         }
 
-        private List<Ingrediente> LeerReceta(SqlConnection cn, SqlTransaction tx, int idMenu)
-        {
-            List<Ingrediente> lista = new List<Ingrediente>();
-            using (SqlCommand cmd = new SqlCommand("SELECT IdProducto, Cantidad FROM RecetaIngrediente WHERE IdMenu = @m", cn, tx))
-            {
-                cmd.Parameters.AddWithValue("@m", idMenu);
-                using (SqlDataReader dr = cmd.ExecuteReader())
-                {
-                    while (dr.Read())
-                    {
-                        lista.Add(new Ingrediente { IdProducto = dr.GetInt32(0), Cantidad = dr.GetDecimal(1) });
-                    }
-                }
-            }
-            return lista;
-        }
-
-        // Lotes utilizables (no vencidos) de un producto, los que vencen antes primero.
-        private List<Lote> LeerLotes(SqlConnection cn, SqlTransaction tx, int idProducto)
-        {
-            List<Lote> lista = new List<Lote>();
-            using (SqlCommand cmd = new SqlCommand(
-                // UPDLOCK + ROWLOCK: dentro de la transaccion reservan los lotes que se leen, asi un pedido simultaneo espera
-                // en lugar de gastar el mismo stock.
-                "SELECT IdStock, NumeroLote, Cantidad FROM Stock WITH (UPDLOCK, ROWLOCK) " +
-                "WHERE IdProducto = @p AND Cantidad > 0 AND (FechaVencimiento IS NULL OR FechaVencimiento >= CAST(GETDATE() AS DATE)) " +
-                // Orden FIFO: primero los que vencen antes; los que no tienen vencimiento van al final.
-                "ORDER BY CASE WHEN FechaVencimiento IS NULL THEN 1 ELSE 0 END, FechaVencimiento, IdStock", cn, tx))
-            {
-                cmd.Parameters.AddWithValue("@p", idProducto);
-                using (SqlDataReader dr = cmd.ExecuteReader())
-                {
-                    while (dr.Read())
-                    {
-                        lista.Add(new Lote { IdStock = dr.GetInt32(0), NumeroLote = dr.IsDBNull(1) ? "" : dr.GetString(1), Cantidad = dr.GetInt32(2) });
-                    }
-                }
-            }
-            return lista;
-        }
-
-        private string NombreProducto(SqlConnection cn, SqlTransaction tx, int idProducto)
-        {
-            using (SqlCommand cmd = new SqlCommand("SELECT Nombre + CASE WHEN ISNULL(Medida, '') = '' THEN '' ELSE ' (' + Medida + ')' END FROM Producto WHERE IdProducto = @p", cn, tx))
-            {
-                cmd.Parameters.AddWithValue("@p", idProducto);
-                object r = cmd.ExecuteScalar();
-                return r == null ? "#" + idProducto : Convert.ToString(r);
-            }
-        }
         #endregion
     }
 }

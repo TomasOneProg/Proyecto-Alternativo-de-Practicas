@@ -93,8 +93,9 @@ namespace CapaVistaUsuario.Compras
         {
             if (e.RowIndex < 0 || !dgvStock.Columns.Contains("StockMinimo")) return;
             DataGridViewRow fila = dgvStock.Rows[e.RowIndex];
-            int cant, min, max;
-            if (!int.TryParse(Convert.ToString(fila.Cells["Cantidad"].Value), out cant)) return;
+            decimal cant;
+            int min, max;
+            if (!decimal.TryParse(Convert.ToString(fila.Cells["Cantidad"].Value), out cant)) return;
             int.TryParse(Convert.ToString(fila.Cells["StockMinimo"].Value), out min);
             int.TryParse(Convert.ToString(fila.Cells["StockMaximo"].Value), out max);
             if (min > 0 && cant <= min)
@@ -169,8 +170,8 @@ namespace CapaVistaUsuario.Compras
             {
                 return false;
             }
-            int cant;
-            if (!int.TryParse(txtCantidad.Text.Trim(), out cant) || cant < 0)
+            decimal cant;
+            if (!decimal.TryParse(txtCantidad.Text.Trim(), out cant) || cant < 0m)
             {
                 obligatorios.Marcar(txtCantidad);
                 MessageBox.Show(Idioma.Texto("Msg_CantidadInvalida"));
@@ -206,7 +207,7 @@ namespace CapaVistaUsuario.Compras
             Stk.IdStock = modificar ? Convert.ToInt32(lblID.Text) : 0;
             Stk.IdProducto = Convert.ToInt32(cmbProducto.SelectedValue);
             Stk.NumeroLote = txtNumeroLote.Text.Trim();
-            Stk.Cantidad = Convert.ToInt32(txtCantidad.Text.Trim());
+            Stk.Cantidad = Convert.ToDecimal(txtCantidad.Text.Trim());
             Stk.FechaVencimiento = dtpVencimiento.Value;
             Stk.Precio = Convert.ToDecimal(txtPrecio.Text.Trim());
             Stk.IdProveedor = Convert.ToInt32(cmbProveedorLote.SelectedValue);

@@ -33,6 +33,12 @@ namespace CapaLogicaNegocio.Ventas
         #endregion
 
         #region METODOS
+        /// <summary>Valida la disponibilidad de ingredientes para el detalle completo, sin descontarlos.</summary>
+        public void ValidarStockPedido(List<ItemPedido> items)
+        {
+            pedido.ValidarStockPedido(items);
+        }
+
         public DataTable MostrarPedido()
         {
             return pedido.Mostrar();
@@ -67,8 +73,7 @@ namespace CapaLogicaNegocio.Ventas
         }
 
         /// <summary>
-        /// Confirma el pedido. Si el stock no alcanza lanza StockInsuficienteException con el detalle
-        /// de lo que falta y lo que se puede producir; si alcanza descuenta los insumos.
+        /// Guarda el pedido. La disponibilidad se valida, pero el stock se descuenta al cobrar.
         /// </summary>
         public int InsertarPedido()
         {
@@ -114,7 +119,7 @@ namespace CapaLogicaNegocio.Ventas
             pedido.CobrarPedido(Convert.ToInt32(caja["IdCaja"]));
         }
 
-        /// <summary>Cancela un pedido (CU-PED-003): solo los pendientes; devuelve los insumos al stock.</summary>
+        /// <summary>Cancela un pedido (CU-PED-003): solo los pendientes.</summary>
         public void CancelarPedido(int idPedido)
         {
             if (!EsEstado(pedido.EstadoDe(idPedido), "Pendiente"))
